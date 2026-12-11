@@ -1,6 +1,6 @@
 # Clueless: your own website
 
-This folder is the full Clueless game plus a small server and database, ready for **Vercel** (hosting) and **Neon Postgres** (database). Both are free for a friends-sized game. A Neon free database never gets deleted for being quiet: it sleeps when nobody plays and wakes up in about a second.
+This folder is the full Clueless game plus a small server and database, ready for **Vercel** (hosting) and **Supabase Postgres** (database). Both are free for a friends-sized game. Note: Supabase pauses a free project after about a week with nobody playing. If online saving stops, open supabase.com → your project → **Restore**. The game keeps working on each phone meanwhile.
 
 ## What's inside
 
@@ -30,8 +30,8 @@ This folder is the full Clueless game plus a small server and database, ready fo
 4. When it finishes you get a link like `clueless-yourname.vercel.app`. The game already works there, saving on each phone.
 
 ### 3. Connect the database
-1. In your Vercel project, open the **Storage** tab → **Create Database** → **Neon** (Serverless Postgres) → **Continue**.
-2. Pick the **Free** plan and the region closest to you (Mumbai / `ap-south-1` if offered, otherwise Singapore). Click **Create**.
+1. In your Vercel project, open the **Storage** tab → **Create Database** → **Supabase** → **Continue**.
+2. Pick the **Free** plan and the region closest to you (South Asia / Mumbai). Click **Create**.
 3. When it asks which project to connect, choose `clueless` and keep all environments ticked. Click **Connect**.
 4. Go to the **Deployments** tab → the **⋯** on the latest deployment → **Redeploy**.
 
@@ -65,7 +65,7 @@ Exactly like now: **tick your name** on the welcome screen. No passwords, no sig
 Same as before, anyone with the link can tick any name, so only share it with friends.
 
 ## See or edit your data
-In Vercel → **Storage** → your Neon database → **Open in Neon Console** → **Tables**:
+In Vercel → **Storage** → your Supabase database → **Open in Supabase** → **Table Editor**:
 
 | Table | What's in it |
 |---|---|
