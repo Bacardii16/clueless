@@ -51,6 +51,47 @@
   }
   H.ready = session();
   H.online = () => !offline && !!uid;
+  // Last Seen (live hide and seek) talks to /api/hunt.
+  H.hunt = async (b) => { await H.ready; return call(() => api("/api/hunt", { method: "POST", body: b })); };
+
+  // ---- Game alerts (web push) ----
+  let swReg = null;
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").then((r) => (swReg = r)).catch(() => {});
+  const b64 = (s) => { const p = "=".repeat((4 - (s.length % 4)) % 4), r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  H.push = {
+    // "on" | "off" | "denied" | "install" (iPhone: add to Home Screen first) | "unsupported" | "nokey"
+    async state() {
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return isIOS && !((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) ? "install" : "unsupported";
+      if (Notification.permission === "denied") return "denied";
+      await H.ready; if (!H.online()) return "unsupported";
+      try {
+        const r = await call(() => api("/api/push"));
+        if (!r.key) return "nokey";
+        const reg = swReg || (await navigator.serviceWorker.ready);
+        const sub = await reg.pushManager.getSubscription();
+        return sub && r.on ? "on" : "off";
+      } catch (e) { return "unsupported"; }
+    },
+    async on() {
+      const r = await call(() => api("/api/push"));
+      if (!r.key) throw new Error("Alerts aren't set up on the server yet");
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") throw new Error("Notifications are blocked for this site");
+      const reg = swReg || (await navigator.serviceWorker.ready);
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(r.key) });
+      await call(() => api("/api/push", { method: "POST", body: { action: "sub", sub: sub.toJSON(), test: true } }));
+      return "on";
+    },
+    async off() {
+      const reg = swReg || (await navigator.serviceWorker.ready);
+      const sub = reg && (await reg.pushManager.getSubscription());
+      await call(() => api("/api/push", { method: "POST", body: { action: "unsub", endpoint: sub ? sub.endpoint : undefined } }));
+      if (sub) await sub.unsubscribe().catch(() => {});
+      return "off";
+    },
+  };
 
   async function call(fn) {
     try { return await fn(); }
@@ -225,7 +266,7 @@
     if (lbBusy) return lbBusy;
     lbBusy = (async () => {
       await H.ready; if (!H.online()) return null;
-      try { lbCache = (await call(() => api("/api/leaderboard"))).rows; lbAt = Date.now(); } catch (e) {}
+      try { const r = await call(() => api("/api/leaderboard")); lbCache = r.rows; H.champ = r.champ || null; lbAt = Date.now(); } catch (e) {}
       lbBusy = null; return lbCache;
     })();
     return lbBusy;
@@ -296,13 +337,18 @@
         const draw = (rows) => {
           const me = curWho().replace(/[^a-z0-9]/g, "");
           const pav = (id, n) => (typeof window.pAv === "function" ? window.pAv(id, n) : "");
-          let html = `<div class="lbh"><b>LEADERBOARD</b>${tabs()}</div>`;
-          if (!rows) html += `<p class="lbe">Loading…</p>`;
-          else if (!rows.length) html += `<p class="lbe">No scores yet. Play a round to be first on the board.</p>`;
-          else html += rows.slice(0, 10).map((x, i) =>
-            `<div class="lbr${i === 0 && x.score > 0 ? " top" : ""}${x.player === me ? " me" : ""}" data-pid="${esc(x.player)}" data-sc="${x.score}" role="button" tabindex="0"><span class="n">${i + 1}</span>${pav(x.player, x.nick)}<b>${esc(x.nick)}</b><em>${x.score}</em></div>`
+          const wk = typeof window.lbSpan === "function" ? window.lbSpan() === "week" : false;
+          const val = (x) => (wk ? x.week || 0 : x.score);
+          let html = `<div class="lbh"><b>LEADERBOARD</b>${tabs()}</div>` + (typeof window.lbSpanBar === "function" ? window.lbSpanBar() : "");
+          if (wk && H.champ) html += `<p class="lbchamp">👑 Last week: <b>${esc(H.champ.nick)}</b> · ${H.champ.pts} pts</p>`;
+          const list = rows ? rows.slice().sort((a, b) => val(b) - val(a)).filter((x) => !wk || val(x) > 0 || x.player === me) : null;
+          if (!list) html += `<p class="lbe">Loading…</p>`;
+          else if (!list.length) html += `<p class="lbe">${wk ? "Nobody's scored this week yet. Be first!" : "No scores yet. Play a round to be first on the board."}</p>`;
+          else html += list.slice(0, 10).map((x, i) =>
+            `<div class="lbr${i === 0 && val(x) > 0 ? " top" : ""}${x.player === me ? " me" : ""}" data-pid="${esc(x.player)}" data-sc="${x.score}" role="button" tabindex="0"><span class="n">${i + 1}</span>${pav(x.player, x.nick)}<b>${esc(x.nick)}${typeof window.crownOf === "function" ? window.crownOf(x.player) : ""}</b><em>${val(x)}</em></div>`
           ).join("");
           box.innerHTML = html; bind(box);
+          if (typeof window.lbSpanBind === "function") window.lbSpanBind(box);
         };
         draw(lbCache);
         online().then((r) => { if (tab === "friends") draw(r || []); });

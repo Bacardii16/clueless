@@ -78,3 +78,14 @@ To reset a player, delete their `data/users/group/p_<name>` row in `docs`.
 
 ## Updating the game later
 When the game gets new features, replace `index.html` in your GitHub repo (open it → pencil icon, or **Add file → Upload files** to overwrite). Vercel redeploys by itself in about a minute.
+
+## Game alerts (push notifications)
+
+Alerts are optional. Without these keys the site works and the alerts row is simply hidden.
+
+1. On your Mac, in this folder, run: `npx web-push generate-vapid-keys`
+2. In Vercel → your project → Settings → Environment Variables, add:
+   - `VAPID_PUBLIC_KEY` = the Public Key it printed
+   - `VAPID_PRIVATE_KEY` = the Private Key it printed (keep this secret, never commit it)
+   - `VAPID_SUBJECT` = `mailto:you@example.com` (optional)
+3. Redeploy. On iPhone, players must add Clueless to the Home Screen first; then tap "Turn on" in any live-game lobby.
