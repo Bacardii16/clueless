@@ -191,7 +191,13 @@
       if (names.has(n)) return; // same name added on two phones: keep one tile
       names.add(n); byId.set(p.id, p);
     });
-    return { players: Array.from(byId.values()), pcustom: Object.assign({}, remote.pcustom || {}, local.pcustom || {}), removed };
+    // Avatars and renamed names: per player, the newest change wins (so an old phone can't undo a rename).
+    const rp = remote.pcustom || {}, lp = local.pcustom || {}, pcustom = {};
+    new Set(Object.keys(rp).concat(Object.keys(lp))).forEach((id) => {
+      const a = rp[id], b = lp[id];
+      pcustom[id] = !a ? b : !b ? a : ((b.t || 0) >= (a.t || 0) ? b : a);
+    });
+    return { players: Array.from(byId.values()), pcustom, removed };
   }
   let writingRoster = false;
   function applyRoster(m) {
@@ -334,7 +340,9 @@
           if (box && H.online()) { const h = box.querySelector(".lbh span"); if (h) h.outerHTML = tabs(); bind(box); }
           return;
         }
+        const nm = (x) => { try { if (typeof window.playersAll === "function" && window.playersAll().some((p) => p.id === x.player)) return window.playerName(x.player); } catch (e) {} return x.nick; };
         const draw = (rows) => {
+          if (rows) rows = rows.map((x) => Object.assign({}, x, { nick: nm(x) }));
           const me = curWho().replace(/[^a-z0-9]/g, "");
           const pav = (id, n) => (typeof window.pAv === "function" ? window.pAv(id, n) : "");
           const wk = typeof window.lbSpan === "function" ? window.lbSpan() === "week" : false;

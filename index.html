@@ -2727,6 +2727,13 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
  #tab-play .modes.topics>.mode:last-child:nth-child(odd)>small{grid-column:2;grid-row:3;margin:0 12px 0 0}
  #tab-play .modes.topics>.mode:last-child:nth-child(odd)>.prog{grid-column:2;grid-row:4;margin:4px 12px 12px 0;align-self:start}
 }
+
+.avname{margin:0 0 14px}
+.avname label{display:block;font:800 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.avname div{display:flex;gap:8px}
+.avname input{flex:1;min-width:0;height:46px;border:2.5px solid var(--ol);border-radius:12px;padding:0 12px;font:700 17px var(--f-body);background:var(--surface);color:var(--ink)}
+.avname button{flex:none;border:2.5px solid var(--ol);border-radius:12px;background:var(--sun);color:#1b1b1b;font-weight:800;padding:0 16px;box-shadow:2px 2px 0 var(--ol)}
+.mhren{display:inline-block;margin:0 0 6px;border:2px solid var(--ol);border-radius:999px;background:rgba(255,255,255,.95);color:#1b1b1b;font:800 12px var(--f-body);padding:4px 10px;box-shadow:2px 2px 0 var(--ol)}
 </style>
 
 <div class="deco" aria-hidden="true">
@@ -2892,7 +2899,7 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
     <div class="tab" id="tab-me" hidden>
       <div class="tab-head"><h2>Me</h2><span id="meSince"></span></div>
       <div class="card mehero" id="meHero">
-        <div class="mhtop"><button type="button" class="mhav" id="mhAv" aria-label="Edit your avatar"></button><div class="mhid"><span class="mhrank" id="mhRank"></span><h2 id="mhName"></h2></div><button type="button" class="mhsw" id="mhSwitch">Switch</button></div>
+        <div class="mhtop"><button type="button" class="mhav" id="mhAv" aria-label="Edit your avatar"></button><div class="mhid"><span class="mhrank" id="mhRank"></span><h2 id="mhName"></h2><button type="button" class="mhren" id="mhRename">✏️ Edit name</button></div><button type="button" class="mhsw" id="mhSwitch">Switch</button></div>
         <div class="mhxp"><div class="mhlv"><b id="mhLvl">1</b><small>LEVEL</small></div><div><div class="xp"><i id="mhXp"></i></div><div class="xp-txt" id="mhXpTxt"></div></div></div>
         <div class="mhstats" id="mhStats"></div>
       </div>
@@ -5315,7 +5322,7 @@ const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PLAYERS_DEF=[["suku","Suku"],["tiger","Tiger"],["sector5","Sector 5"],["simp","Simp"],["2min","2 Min"],["dahisar","Dahisar ki D"],["me","Me"]];
-const isGlobalKey=k=>k==="who"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
+const isGlobalKey=k=>k==="who"||k==="me_name"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
 const pfxOf=id=>id==="me"?"iaw_":"iaw_p_"+id+"_";
 var PFX="iaw_";
 try{const w=JSON.parse(localStorage.getItem("iaw_who"));if(w)PFX=pfxOf(w)}catch(e){}
@@ -5971,9 +5978,11 @@ applyTheme();
 /* ---------- Tick login (progress saved per player) ---------- */
 let who=store.get("who",null);
 let acct=store.get("acct",{on:false,nick:""});
-function playersAll(){const extra=(store.get("players",[])||[]).filter(x=>x&&x.id&&x.name);return PLAYERS_DEF.map(([id,name])=>({id,name})).concat(extra)}
+function playersAll(){const extra=(store.get("players",[])||[]).filter(x=>x&&x.id&&x.name),cu=store.get("pcustom",{})||{},meN=store.get("me_name","");
+ return PLAYERS_DEF.map(([id,name])=>({id,name})).concat(extra).map(p=>{const n=p.id==="me"?meN:(cu[p.id]&&cu[p.id].n);return n?{id:p.id,name:n}:p})}
 function playerName(id){const p=playersAll().find(x=>x.id===id);return p?p.name:"Me"}
 if(who){acct={on:true,nick:playerName(who)}}
+function nickNow(){if(who&&who!=="me"){const n=playerName(who);if(n&&n!==acct.nick){acct.nick=n;store.set("acct",acct)}}return acct.nick}
 let dbH=null,uid=null,syncSt=acct.on?"pending":"off",lastPushed="",pushing=false,pushT=null,remoteSeen=null;
 const cleanNick=s=>(s||"").replace(/[^A-Za-z0-9 _.-]/g,"").replace(/\s+/g," ").trim().slice(0,16);
 function snap(){const kv={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(PFX))continue;
@@ -5987,7 +5996,7 @@ const profRef=()=>dbH.doc("data/users/"+uid+"/"+(who&&who!=="me"?"p_"+who.replac
 async function pushNow(){
  if(!acct.on||!dbH||!uid)return;
  if(pushing){clearTimeout(pushT);pushT=setTimeout(pushNow,800);return}
- const kv=packSnap(),sig=acct.nick+"|"+kv;
+ nickNow();const kv=packSnap(),sig=acct.nick+"|"+kv;
  if(sig===lastPushed){setSync("ok");return}
  pushing=true;
  try{await profRef().set({nick:acct.nick,kv:kv,updated:Date.now(),v:1});lastPushed=sig;setSync("ok")}
@@ -6196,15 +6205,27 @@ function avFaceUI(id,cu){const f=avOk(cu.f)?cu.f:avRand(id),o=avDec(f);
    return '<button type="button" class="'+(on?"on":"")+'" style="background:'+pColor(id)+'" data-fp="'+k+'" data-fv="'+v+'" aria-label="'+lbl+' '+(v+1)+'">'+avSVG(avEnc(q))+'</button>'}).join("")+'</div></div>').join("")}
 function avRender(){
  const id=lPick,cu=pCustom(id)||{},col=PCOLS.indexOf(pColor(id));if(!avMode)avMode=cu.e&&!avOk(cu.f)?"emoji":"face";
- $("lAved").innerHTML='<h3>'+pAv(id,playerName(id))+'<span>'+esc(playerName(id))+'\'s avatar</span></h3>'+
+ $("lAved").innerHTML='<h3>'+pAv(id,playerName(id))+'<span>Edit '+esc(playerName(id))+'</span></h3>'+
+  '<form class="avname" id="avNameF"><label for="avNameIn">Name</label><div><input id="avNameIn" maxlength="16" autocomplete="off" enterkeyhint="done" value="'+esc(playerName(id))+'"><button type="submit">Save</button></div></form>'+
   '<div class="avmode" role="tablist"><button type="button" data-am="face" class="'+(avMode==="face"?"on":"")+'">🧑 Build a face</button><button type="button" data-am="emoji" class="'+(avMode==="emoji"?"on":"")+'">😀 Emoji</button></div>'+
   (avMode==="face"?avFaceUI(id,cu):'<div class="avemo">'+AV_EMO.map(e=>'<button type="button" data-e="'+e+'" class="'+(cu.e===e?"on":"")+'" aria-label="Avatar '+e+'">'+e+'</button>').join("")+'</div>')+'<div class="avpart"><small>Background</small></div>'+
   (()=>{const Q=[0,1,2,3,4,6],hex=typeof cu.c==="string"?cu.c:null,custom=hex||(cu.c!=null&&!Q.includes(cu.c));return '<div class="avcol">'+Q.map(i=>'<button type="button" data-c="'+i+'" class="'+(!hex&&i===col?"on":"")+'" style="--pg:'+PCOLS[i]+'" aria-label="Colour '+(i+1)+'"></button>').join("")+'<label class="avwheel'+(custom?" on":"")+'" title="Pick any colour"'+(custom?' style="--pg:'+pColor(id)+'"':'')+'><input type="color" id="avWheel" value="'+(hex||"#ff6f61")+'" aria-label="Pick any colour"><span>🎨</span></label></div>'})()+
   '<div class="avrow"><button type="button" class="reset" data-act="reset">Use initials</button><button type="button" class="done" data-act="done">Done</button></div>';
 }
-function avSet(patch){const all=store.get("pcustom",{})||{},cur=Object.assign({},all[lPick]||{},patch);all[lPick]=cur;store.set("pcustom",all);
+function pRename(id,raw){const n=cleanNick(raw);if(!n){toast("Type a name first");sfx.err();return false}
+ const old=playerName(id);if(n===old)return true;
+ if(playersAll().some(p=>p.id!==id&&p.name.toLowerCase()===n.toLowerCase())){toast("Someone's already called "+n);sfx.err();return false}
+ const def=(PLAYERS_DEF.find(x=>x[0]===id)||[])[1],extra=store.get("players",[])||[],ex=extra.find(x=>x&&x.id===id);
+ if(id==="me")store.set("me_name",n==="Me"?"":n);
+ else if(ex&&!def){ex.name=n;store.set("players",extra)}
+ else{const all=store.get("pcustom",{})||{},cur=Object.assign({},all[id]||{},{t:Date.now()});if(n===def)delete cur.n;else cur.n=n;all[id]=cur;store.set("pcustom",all)}
+ if(who===id||(id==="me"&&(!who||who==="me"))){acct.nick=n;store.set("acct",acct);_sync()}
+ renderWho();if(typeof renderLanding==="function")renderLanding();if(curTab==="me")renderMe();if(typeof renderLb==="function")renderLb();
+ sfx.badge();toast("Name changed to "+n);return true}
+function avSet(patch){const all=store.get("pcustom",{})||{},cur=Object.assign({},all[lPick]||{},patch,{t:Date.now()});all[lPick]=cur;store.set("pcustom",all);
  const t=$("lGrid").querySelector('.ptile[data-id="'+(window.CSS&&CSS.escape?CSS.escape(lPick):lPick)+'"] .pav');if(t)t.outerHTML=pAv(lPick,playerName(lPick));avRender();renderWho()}
 document.addEventListener("click",e=>{if(e.target.closest("#acAv")&&acct.on){sfx.tap();openLanding();avMode=null;$("lEdit").click()}});
+$("lAved").addEventListener("submit",e=>{if(e.target.id!=="avNameF")return;e.preventDefault();if(pRename(lPick,$("avNameIn").value))avRender()});
 $("lEdit").addEventListener("click",()=>{if(!lPick)return;sfx.tap();avTab=-1;avMode=null;$("lEdit").hidden=true;$("lAved").hidden=false;avRender();$("lAved").scrollIntoView({block:"nearest",behavior:"smooth"})});
 $("lAved").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!lPick)return;sfx.tap();
  if(b.dataset.tab!=null){avTab=+b.dataset.tab;avRender();return}
@@ -7274,9 +7295,10 @@ function meBuild(){if(meBuilt)return;meBuilt=true;
  const pr=document.querySelector("#tab-me .card.prefs");if(!pr.querySelector(":scope>.label")){const l=document.createElement("div");l.className="label";l.textContent="Settings";pr.insertBefore(l,pr.firstChild)}
  $("mhAv").addEventListener("click",()=>{sfx.tap();openLanding();avMode=null;$("lEdit").click()});
  $("mhSwitch").addEventListener("click",()=>{sfx.tap();openLanding()});
+ $("mhRename").addEventListener("click",()=>{sfx.tap();openLanding();avMode=null;$("lEdit").click();setTimeout(()=>{const i=$("avNameIn");if(i){i.focus();i.select()}},120)});
  $("meCollect").addEventListener("click",e=>{if(e.target.closest(".colmore")){meColOpen=!meColOpen;sfx.tap();renderMe()}});
  $("meBadges").addEventListener("click",e=>{if(e.target.closest("[data-seeb]")){sfx.tap();setTab("badges")}});}
-function meRender(){meBuild();const id=who||"me",nm=acct.on?acct.nick:playerName(id);
+function meRender(){meBuild();const id=who||"me",nm=playerName(id);
  $("mhAv").innerHTML=pAv(id,nm)+'<i aria-hidden="true">✏️</i>';$("mhName").textContent=nm||"You";xpFill("mh");
  const rate=stats.played?Math.round(stats.wins/stats.played*100):0;
  $("mhStats").innerHTML=[["🏆","Points",stats.score],["✅","Wins",stats.wins],["🎮","Played",stats.played],["📈","Win rate",rate+"%"],["🔥","Best streak",stats.best],["📅","Daily best",store.get("dbest",0)]].map(([e,k,v])=>'<div><b>'+v+'</b><span data-e="'+e+'">'+k+'</span></div>').join("");
