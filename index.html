@@ -2734,6 +2734,12 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
 .avname input{flex:1;min-width:0;height:46px;border:2.5px solid var(--ol);border-radius:12px;padding:0 12px;font:700 17px var(--f-body);background:var(--surface);color:var(--ink)}
 .avname button{flex:none;border:2.5px solid var(--ol);border-radius:12px;background:var(--sun);color:#1b1b1b;font-weight:800;padding:0 16px;box-shadow:2px 2px 0 var(--ol)}
 .mhren{display:inline-block;margin:0 0 6px;border:2px solid var(--ol);border-radius:999px;background:rgba(255,255,255,.95);color:#1b1b1b;font:800 12px var(--f-body);padding:4px 10px;box-shadow:2px 2px 0 var(--ol)}
+
+/* v94 · switch knob stays inside its track */
+.switch span{box-sizing:border-box}
+.switch span::after{box-sizing:border-box;top:2px;left:2px;width:22px;height:22px}
+.switch input:checked + span::after{transform:translateX(22px)}
+.pref,.settings .row{padding-right:2px}
 </style>
 
 <div class="deco" aria-hidden="true">
