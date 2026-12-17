@@ -6,14 +6,14 @@ import { route, HttpError, body, caller } from "../lib/http.js";
 import { NEW, INIT, HOST_ROLE, joinRole, validRole, shuffleRoles, fixTeams, startNew, tickNew, endNew, viewNew, actionNew, gallery, alertRoom, titleOf } from "../lib/live.js";
 
 const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ";
-const OPTS = { variant: ["classic", "mrx", "out", "assassin", "treasure", "territory", "photo", "spy"], mode: ["outdoor", "indoor"], zone: [200, 500, 1000, 2000],
+const OPTS = { variant: ["classic", "mrx", "out", "assassin", "treasure", "territory", "photo", "spy", "zombie", "ctf", "potato"], mode: ["outdoor", "indoor"], zone: [200, 500, 1000, 2000],
   mins: [5, 10, 15, 20, 30, 45, 60, 90], head: [1, 2, 3], ping: [30, 60, 120, 180, 300], items: ["off", "few", "lots"],
   dur: [1, 24, 72, 168], teams: [2, 3, 4], verify: ["gps", "code"], hints: ["on", "off"], cap: [20, 30, 60],
-  pack: ["house", "outdoor", "college", "party", "mix"], count: [6, 8, 10], spies: [1, 2],
+  pack: ["house", "outdoor", "college", "party", "mix"], count: [6, 8, 10], spies: [1, 2], caps: [1, 3, 5], lives: [1, 2, 3],
   top: Array.from({ length: 41 }, (_, i) => i), base: [0, 1, 2, 3] };
 // variant "mrx" = Mr. X chase: one runner, everyone else hunts, no power-ups, Mr. X sees the detectives live.
 const DEF = { variant: "classic", mode: "outdoor", zone: 500, mins: 20, head: 2, ping: 60, items: "few", top: 4, base: 0,
-  dur: 24, teams: 2, verify: "gps", hints: "on", cap: 30, pack: "mix", count: 8, spies: 1 };
+  dur: 24, teams: 2, verify: "gps", hints: "on", cap: 30, pack: "mix", count: 8, spies: 1, caps: 3, lives: 2 };
 // Indoor: spots everyone picks from. Floors run from -base (basements) to top (0 = ground).
 const AREAS = ["Lift", "Stairs", "Corridor", "Lobby", "Room / flat", "Washroom", "Terrace", "Parking", "Other"];
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -59,7 +59,8 @@ function settingsOf(h) {
   const s = Object.assign({}, DEF, h.settings || {});
   for (const k in OPTS) if (!OPTS[k].includes(s[k])) s[k] = DEF[k];
   if (s.variant !== "classic") s.items = "off";
-  if (s.variant === "territory") s.mode = "outdoor";
+  if (["territory", "zombie", "ctf", "potato"].includes(s.variant)) s.mode = "outdoor";
+  if (s.variant === "ctf") s.teams = 2;
   return s;
 }
 
@@ -299,7 +300,7 @@ export default route(["POST"], async (req) => {
     const s0 = settingsOf(h), indoor = s0.mode === "indoor";
     let lat = num(b.lat), lng = num(b.lng);
     if (NEW.includes(s0.variant) && s0.variant !== "out") {
-      const needGps = s0.variant === "territory";
+      const needGps = ["territory", "zombie", "ctf", "potato"].includes(s0.variant);
       if (needGps && !okLatLng(lat, lng)) throw new HttpError(400, "Turn on location so the map can be set around you");
       if (!okLatLng(lat, lng)) { lat = null; lng = null; }
       if (ps.length < 2) throw new HttpError(400, "You need at least 2 players");

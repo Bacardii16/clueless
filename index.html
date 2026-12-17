@@ -2765,6 +2765,122 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
  .tabbar .sidelogo:hover{transform:rotate(-2deg) scale(1.04)}
  .tabbar .sidelogo:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:8px}
 }
+#hgModal{--fgc:#FF6FB5}
+.hgbw{display:flex;justify-content:center;gap:4px;margin:0 0 14px}
+.hgbw span{width:32px;height:40px;display:grid;place-items:center;border:2.5px solid var(--ol);border-radius:9px;background:var(--sun);color:#1b1b1b;font:400 22px var(--f-display);box-shadow:2px 2px 0 var(--ol);position:relative;transition:background .2s,color .2s}
+.hgbw span.x{background:var(--surface-2);color:var(--muted);box-shadow:none}
+.hgbw span.x::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:3px;background:#FF4B3E;transform:rotate(-24deg);border-radius:2px}
+.hgbw.shake{animation:hgsh .4s}
+@keyframes hgsh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hgcat{text-align:center;font:400 15px var(--f-display);letter-spacing:.14em;color:var(--muted);margin:0 0 8px}
+.hghints{display:grid;gap:6px;margin:0 0 10px}
+.hghints:empty{display:none}
+.hghints div{background:var(--surface-2);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;line-height:1.35}
+.hgword{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin:4px 0 12px;min-height:56px}
+.hgword .w{display:flex;gap:4px}
+.hgword i{font-style:normal;width:30px;height:40px;display:grid;place-items:center;border-bottom:4px solid var(--ink);font:400 26px/1 var(--f-display);color:var(--ink)}
+.hgword i.v{color:var(--muted)}
+.hgword i.k{animation:hgpop .3s}
+.hgword i.m{color:#FF4B3E}
+.hgword i.p{border:0;width:auto;min-width:8px}
+@keyframes hgpop{0%{transform:scale(.4)}70%{transform:scale(1.2)}}
+@media (max-width:420px){.hgword{gap:8px 12px}.hgword i{width:24px;height:34px;font-size:21px}.hgword .w{gap:3px}.hgbw span{width:28px;height:36px;font-size:19px}}
+.hgmsg{text-align:center;font-weight:700;margin:0 0 12px;min-height:1.4em;line-height:1.4}
+.hgkeys{display:grid;gap:6px;margin:0 0 12px}
+.hgkeys .r{display:flex;justify-content:center;gap:5px}
+.hgkeys button{flex:1 1 0;max-width:40px;min-width:0;height:46px;border:2.5px solid var(--ol);border-radius:10px;background:var(--surface);color:var(--ink);font:400 20px var(--f-display);box-shadow:2px 2px 0 var(--ol);padding:0}
+.hgkeys button:active{transform:translate(2px,2px);box-shadow:none}
+.hgkeys button.ok{background:#2BD67B;color:#1b1b1b}
+.hgkeys button.no{background:var(--surface-2);color:var(--muted);box-shadow:none;text-decoration:line-through}
+.hgkeys button.v{background:var(--surface-2);color:var(--muted);box-shadow:none;opacity:.55}
+.hgset{display:grid;gap:10px;margin:0 0 12px}
+.hginp{width:100%;box-sizing:border-box;border:3px solid var(--ol);border-radius:14px;background:var(--surface);color:var(--ink);font:700 17px var(--f-body);padding:12px 14px}
+.hginp.sec{-webkit-text-security:disc}
+.hgpeek{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;color:var(--muted)}
+
+
+.mode.hgcard{--g:#FF6FB5}
+#blModal{--fgc:#4D7CFE}
+.blppl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px}
+.blppl div{display:flex;align-items:center;gap:6px;border:2.5px solid var(--line);border-radius:99px;background:var(--surface);padding:3px 10px 3px 3px;font-weight:800;font-size:13px;max-width:100%;min-width:0}
+.blppl div .pav{width:26px;height:26px;font-size:10px;flex:none}.blppl div .pav.em{font-size:15px}
+.blppl div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:90px}
+.blppl div b{font:400 15px var(--f-display);color:var(--muted)}
+.blppl div.on{border-color:var(--ol);background:var(--sun);color:#1b1b1b;box-shadow:2px 2px 0 var(--ol)}.blppl div.on b{color:#1b1b1b}
+.bltable{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#1E7A4F;border:3px solid var(--ol);border-radius:20px;padding:14px;color:#fff;margin:0 0 10px;box-shadow:4px 4px 0 var(--ol)}
+.blpile{position:relative;width:64px;height:82px}
+.blpile i{position:absolute;inset:0;width:52px;height:72px;border:2.5px solid #1b1b1b;border-radius:9px;background:repeating-linear-gradient(45deg,#4D7CFE 0 6px,#3A66E0 6px 12px)}
+.blpile b{position:absolute;right:-6px;bottom:-6px;background:var(--sun);color:#1b1b1b;border:2.5px solid #1b1b1b;border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;font:400 16px var(--f-display);padding:0 4px}
+.blpile.empty i{background:none;border-style:dashed;border-color:rgba(255,255,255,.5)}
+.blclaim small{display:block;font:800 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.blclaim b{display:block;font:400 24px/1.1 var(--f-display);letter-spacing:.02em;margin:4px 0 0;overflow-wrap:anywhere}
+.bllog{display:grid;gap:4px;margin:0 0 12px}
+.bllog div{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.blhand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 14px;padding-top:8px}
+.blc{width:46px;height:64px;border:2.5px solid #1b1b1b;border-radius:9px;background:#fff;color:#1b1b1b;display:grid;place-items:center;align-content:center;gap:2px;padding:0;box-shadow:2px 2px 0 #1b1b1b;transition:transform .15s,background .15s}
+.blc b{font:400 21px/1 var(--f-display)}.blc i{font-style:normal;font-size:17px;line-height:1}
+.blc.r{color:#E0322B}
+.blc.on{transform:translateY(-10px);background:#FFE58A;box-shadow:2px 6px 0 #1b1b1b}
+.blc.flip{animation:blflip .5s both}
+.blc.bad{background:#FFD6D2;outline:3px solid #FF4B3E}
+.blc.good{background:#D6F5E3;outline:3px solid #2BD67B}
+@keyframes blflip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+@media (max-width:420px){.blc{width:40px;height:56px}.blc b{font-size:18px}.blc i{font-size:15px}.blhand{gap:4px}}
+.blranks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 12px}
+.blranks button{border:2.5px solid var(--ol);border-radius:10px;background:var(--surface);color:var(--ink);font:400 18px var(--f-display);padding:7px 0}
+.blranks button.on{background:var(--sun);color:#1b1b1b;box-shadow:2px 2px 0 var(--ol)}
+.blnote{text-align:center;font-weight:700;font-size:14px;margin:0 0 10px;line-height:1.4}
+.blcall{background:#FF4B3E!important;color:#fff!important}
+.blrev{text-align:center;margin:0 0 12px}
+.blrev .blhand{margin:10px 0}
+.blverd{font:400 26px/1.15 var(--f-display);letter-spacing:.02em;margin:6px 0}
+.blverd.pop{animation:hgpop .35s}
+
+
+.mode.blcard{--g:#4D7CFE}
+#wlModal{--fgc:#7B61FF}
+.wlscore{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font:400 16px var(--f-display);letter-spacing:.06em}
+.wlscore b{background:var(--sun);color:#1b1b1b;border:2.5px solid var(--ol);border-radius:12px;padding:3px 10px;box-shadow:2px 2px 0 var(--ol)}
+.wldial{position:relative;max-width:420px;margin:0 auto}
+.wldial svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.wldial svg.drag{cursor:grab}
+.wlends{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.wlends div{border:3px solid var(--ol);border-radius:14px;padding:8px 10px;font:400 18px/1.15 var(--f-display);letter-spacing:.02em;box-shadow:3px 3px 0 var(--ol);color:#1b1b1b;overflow-wrap:anywhere}
+.wlends div:first-child{background:#9FD3FF}.wlends div:last-child{background:#FFB38A;text-align:right}
+.wlclue{text-align:center;margin:0 0 12px}
+.wlclue small{display:block;font:800 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wlclue b{display:block;font:400 30px/1.1 var(--f-display);margin-top:4px;overflow-wrap:anywhere}
+.wlinp{width:100%;box-sizing:border-box;border:3px solid var(--ol);border-radius:14px;background:var(--surface);color:var(--ink);font:700 17px var(--f-body);padding:12px 14px;margin:0 0 12px}
+.wlrange{width:100%;margin:6px 0 12px;accent-color:#7B61FF}
+.wlpts{text-align:center;font:400 34px/1.1 var(--f-display);margin:8px 0 2px}
+.wlpts.pop{animation:hgpop .4s}
+.wlnote{text-align:center;font-weight:700;font-size:14px;margin:0 0 12px;line-height:1.4}
+
+
+.mode.wlcard{--g:#7B61FF}
+#joModal{--fgc:#2BD67B}
+.joword{background:var(--sun);color:#1b1b1b;border:3px solid var(--ol);border-radius:22px;box-shadow:6px 6px 0 var(--ol);padding:22px 14px;text-align:center;margin:0 0 14px}
+.joword small{display:block;font:800 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.joword b{display:block;font:400 40px/1.05 var(--f-display);letter-spacing:.02em;margin-top:6px;overflow-wrap:anywhere}
+.joclues{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.joclues button,.joclues div{border:3px solid var(--ol);border-radius:14px;background:var(--surface);color:var(--ink);padding:10px 8px;text-align:center;box-shadow:3px 3px 0 var(--ol);min-width:0}
+.joclues b{display:block;font:400 22px/1.1 var(--f-display);overflow-wrap:anywhere}
+.joclues small{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.joclues .x{background:var(--surface-2);box-shadow:none;opacity:.7}
+.joclues .x b{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#FF4B3E}
+.joclues .x small{color:#FF4B3E}
+.joinp{width:100%;box-sizing:border-box;border:3px solid var(--ol);border-radius:14px;background:var(--surface);color:var(--ink);font:700 18px var(--f-body);padding:12px 14px;margin:0 0 10px}
+.jonote{text-align:center;font-weight:700;font-size:14px;margin:0 0 12px;line-height:1.4}
+.joscore{display:flex;justify-content:space-between;gap:8px;margin:0 0 10px;font:400 16px var(--f-display);letter-spacing:.06em}
+.joscore b{background:var(--sun);color:#1b1b1b;border:2.5px solid var(--ol);border-radius:12px;padding:3px 10px;box-shadow:2px 2px 0 var(--ol)}
+.jores{font:400 30px/1.15 var(--f-display);text-align:center;margin:4px 0 6px}
+.jores.pop{animation:hgpop .4s}
+
+
+.mode.jocard{--g:#2BD67B}
+.zbcard{--g:#5BBF3A}.cfcard{--g:#FF9F43}.hpcard{--g:#FF4B3E}
+.lsflag{width:44px;height:44px;display:grid;place-items:center;font-size:26px;border-radius:50%;background:var(--fc);border:3px solid #1b1b1b;box-shadow:2px 2px 0 #1b1b1b}
+.lsflag.gone{opacity:.45;filter:grayscale(1)}
 </style>
 
 <div class="deco" aria-hidden="true">
@@ -2871,6 +2987,10 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
         <button class="mode chcard" id="chCard0" type="button"></button>
         <button class="mode nhcard" id="nhCard0" type="button"></button>
         <button class="mode hucard" id="huCard0" type="button"></button>
+        <button class="mode jocard" id="joCard0" type="button"></button>
+        <button class="mode wlcard" id="wlCard0" type="button"></button>
+        <button class="mode blcard" id="blCard0" type="button"></button>
+        <button class="mode hgcard" id="hgCard0" type="button"></button>
         <button class="mode imcard" id="imCard0" type="button"></button>
         <button class="mode rmcard" id="rmCard0" type="button"></button>
         <button class="mode tbcard" id="tbCard0" type="button"></button>
@@ -2897,6 +3017,9 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
         <button class="mode twcard" id="twCard0" type="button"></button>
         <button class="mode phcard" id="phCard0" type="button"></button>
         <button class="mode spcard" id="spCard0" type="button"></button>
+        <button class="mode zbcard" id="zbCard0" type="button"></button>
+        <button class="mode cfcard" id="cfCard0" type="button"></button>
+        <button class="mode hpcard" id="hpCard0" type="button"></button>
         <button class="mode ppcard" id="ppCard" type="button"></button>
       </div>
       </div>
@@ -4134,6 +4257,87 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
   </div>
   <div class="lssplash" id="lsSplash" hidden role="alert"><div class="ssp-rays"></div><div class="ssp-in"><div class="ssp-e" id="sspE"></div><div class="ssp-t" id="sspT"></div><div class="ssp-s" id="sspS"></div></div><div class="ssp-tap">Tap to close</div></div>
   <div class="qkov" id="qk" hidden><div class="qkbox" role="dialog" aria-modal="true" aria-label="Search games"><label class="gsbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="qkIn" type="search" placeholder="Search games and topics…" autocomplete="off" aria-label="Search games and topics"><kbd>esc</kbd></label><div class="qkres" id="qkRes" role="listbox"></div><div class="qkfoot">↑ ↓ to move · Enter to play · Esc to close</div></div></div>
+  <!-- HANGMAN: BOLLYWOOD -->
+  <div class="overlay" id="hgModal" hidden>
+    <div class="modal ooo" role="dialog" aria-modal="true" aria-labelledby="hgTitle">
+      <div id="hgPick">
+        <h2 id="hgTitle">Hangman: Bollywood</h2>
+        <p class="ci-txt">The school-desk classic. Guess the name one letter at a time. Vowels are already filled in. Every wrong letter cuts one letter of <b>BOLLYWOOD</b>. Cut all 9 and you lose.</p>
+        <div class="label aklbl">Who picks the name?</div>
+        <div class="seg akseg" id="hgModeSeg" style="--n:2"><button type="button" data-v="cpu">🤖 Cluey</button><button type="button" data-v="2p">👥 A friend</button></div>
+        <div id="hgCatWrap"><div class="label aklbl">Guess a…</div>
+        <div class="seg akseg" id="hgCatSeg" style="--n:3"><button type="button" data-v="movies">🎬 Movie</button><button type="button" data-v="songs">🎵 Song</button><button type="button" data-v="stars">⭐ Star</button></div></div>
+        <button class="btn" type="button" id="hgStart">START ▶</button>
+        <p class="lssum" id="hgBest"></p>
+      </div>
+      <div id="hgSet" hidden>
+        <div class="wkpass"><small>SECRET NAME</small><b>Setter only 🤫</b><p>Type a Bollywood movie, song or star. The guesser looks away!</p></div>
+        <form id="hgSetF" class="hgset" autocomplete="off">
+          <input class="hginp sec" id="hgSetIn" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. Kuch Kuch Hota Hai" aria-label="Secret name">
+          <label class="hgpeek"><input type="checkbox" id="hgPeek"> Show what I typed</label>
+          <input class="hginp" id="hgClueIn" type="text" maxlength="60" autocomplete="off" placeholder="A small clue (optional)" aria-label="Clue">
+          <button class="btn" type="submit">LOCK IT ▶</button>
+        </form>
+        <button class="ghost" type="button" id="hgSetBack">Back</button>
+      </div>
+      <div id="hgPlay" hidden>
+        <div class="hgbw" id="hgBw" aria-label="Lives"></div>
+        <div class="hgcat" id="hgCat"></div>
+        <div class="hghints" id="hgHints"></div>
+        <div class="hgword" id="hgWord"></div>
+        <p class="hgmsg" id="hgMsg" aria-live="polite"></p>
+        <div class="hgkeys" id="hgKeys"></div>
+        <div class="lsbar" id="hgBar"><button class="ghost" type="button" id="hgHint">💡 Hint</button><button class="ghost" type="button" id="hgQuit">Give up</button></div>
+        <div class="lsbar" id="hgEndBar" hidden></div>
+      </div>
+    </div>
+  </div>
+  <!-- BLUFF -->
+  <div class="overlay" id="blModal" hidden>
+    <div class="modal ooo" role="dialog" aria-modal="true" aria-labelledby="blTitle">
+      <div id="blPick">
+        <h2 id="blTitle">Bluff</h2>
+        <p class="ci-txt">The card game of shameless lying. Put cards face down and say what they are. True or not! The next player can call <b>BLUFF</b>. Get caught lying and you pick up the whole pile. First to empty their hand wins.</p>
+        <div class="label aklbl" id="blWhoLbl">Who's playing?</div>
+        <div class="akplayers" id="blPlayers"></div>
+        <button class="btn" type="button" id="blStart">DEAL THE CARDS ▶</button>
+        <p class="lssum" id="blBest"></p>
+      </div>
+      <div id="blPlay" hidden></div>
+    </div>
+  </div>
+  <!-- WAVELENGTH -->
+  <div class="overlay" id="wlModal" hidden>
+    <div class="modal ooo" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+      <div id="wlPick">
+        <h2 id="wlTitle">Wavelength</h2>
+        <p class="ci-txt">One player, the <b>Psychic</b>, secretly sees where a target sits between two ideas, like <b>Cold ↔ Hot</b>. They give one clue. Everyone else turns the dial to where they think it is. Closer = more points. You all play as one team.</p>
+        <div class="label aklbl" id="wlWhoLbl">Who's playing?</div>
+        <div class="akplayers" id="wlPlayers"></div>
+        <div class="label aklbl">Rounds</div>
+        <div class="seg akseg" id="wlRSeg" style="--n:3"><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8">8</button></div>
+        <button class="btn" type="button" id="wlStart">START ▶</button>
+        <p class="lssum" id="wlBest"></p>
+      </div>
+      <div id="wlPlay" hidden></div>
+    </div>
+  </div>
+  <!-- JUST ONE -->
+  <div class="overlay" id="joModal" hidden>
+    <div class="modal ooo" role="dialog" aria-modal="true" aria-labelledby="joTitle">
+      <div id="joPick">
+        <h2 id="joTitle">Just One</h2>
+        <p class="ci-txt">Team game. One player guesses a secret word. Everyone else writes a <b>one-word clue</b> without seeing each other's. The twist: <b>clues that match get cancelled!</b> So be clever, not obvious.</p>
+        <div class="label aklbl" id="joWhoLbl">Who's playing?</div>
+        <div class="akplayers" id="joPlayers"></div>
+        <div class="label aklbl">Words</div>
+        <div class="seg akseg" id="joNSeg" style="--n:3"><button type="button" data-v="5">5</button><button type="button" data-v="8">8</button><button type="button" data-v="13">13</button></div>
+        <button class="btn" type="button" id="joStart">START ▶</button>
+        <p class="lssum" id="joBest"></p>
+      </div>
+      <div id="joPlay" hidden></div>
+    </div>
+  </div>
   <!-- PASS & PLAY -->
   <div class="overlay" id="ppModal" hidden>
     <div class="modal ooo" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
@@ -5354,7 +5558,7 @@ const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PLAYERS_DEF=[["suku","Suku"],["tiger","Tiger"],["sector5","Sector 5"],["simp","Simp"],["2min","2 Min"],["dahisar","Dahisar ki D"],["me","Me"]];
-const isGlobalKey=k=>k==="who"||k==="me_name"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
+const isGlobalKey=k=>k==="who"||k==="me_name"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="jo_sel"||k==="jo_n"||k==="jo_seen"||k==="jo_best"||k==="wl_sel"||k==="wl_rounds"||k==="wl_best"||k==="bl_sel"||k==="bl_wins"||k==="hg_mode"||k==="hg_cat"||k==="hg_seen"||k==="hg_stats"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
 const pfxOf=id=>id==="me"?"iaw_":"iaw_p_"+id+"_";
 var PFX="iaw_";
 try{const w=JSON.parse(localStorage.getItem("iaw_who"));if(w)PFX=pfxOf(w)}catch(e){}
@@ -5715,6 +5919,12 @@ return {
   d:'<circle cx="43" cy="35" r="3" fill="'+IK+'"/><circle cx="57" cy="35" r="3" fill="'+IK+'"/><path d="M42 45q8 6 16 0" fill="none"/><path d="M28 70c2-10 10-14 22-14s20 4 22 14" fill="'+PK+'"/><g fill="'+IK+'" stroke="none" font-family="Anton,Impact,sans-serif" font-size="14" text-anchor="middle"><text x="103" y="37">A</text><text x="118" y="37">B</text><text x="133" y="37">C?</text></g>'},
  ml:{b:'<circle cx="40" cy="46" r="13" fill="'+W+'"/><circle cx="80" cy="42" r="15" fill="'+PK+'"/><circle cx="120" cy="46" r="13" fill="'+W+'"/><path d="M66 22l6-12 8 8 8-8 6 12z" fill="'+RD+'"/>',
   d:'<path d="M26 70c2-8 7-12 14-12s12 4 14 12M64 70c2-9 8-13 16-13s14 4 16 13M106 70c2-8 7-12 14-12s12 4 14 12" fill="none"/><path d="M52 30l14 6M108 30l-14 6" fill="none" stroke-width="3"/>'+pstar(80,42,6,SN)},
+ zb:{b:'<circle cx="80" cy="38" r="26" fill="#8BD86B"/><path d="M40 72c4-14 18-20 40-20s36 6 40 20z" fill="'+LL+'"/>',
+  d:'<circle cx="70" cy="34" r="6" fill="'+W+'"/><circle cx="91" cy="32" r="4" fill="'+W+'"/><circle cx="70" cy="34" r="2" fill="'+IK+'"/><circle cx="91" cy="32" r="1.6" fill="'+IK+'"/><path d="M68 48l5-3 4 3 4-3 4 3 4-3 4 3" fill="none"/><path d="M62 20l6 5M96 18l-4 6" fill="none"/><path d="M24 44c6-4 12-2 16 2M136 44c-6-4-12-2-16 2" fill="none" stroke="'+W+'"/>'},
+ cf:{b:'<path d="M44 18h34l-6 10 6 10H44z" fill="'+PK+'"/><path d="M116 18H82l6 10-6 10h34z" fill="'+BL+'"/><ellipse cx="80" cy="66" rx="52" ry="6" fill="'+MN+'"/>',
+  d:'<path d="M44 12v54M116 12v54" fill="none" stroke-width="4"/><circle cx="44" cy="11" r="3" fill="'+SN+'"/><circle cx="116" cy="11" r="3" fill="'+SN+'"/>'},
+ hp:{b:'<path d="M52 44c0-16 14-24 30-22 18 2 28 12 26 26-2 14-16 18-30 18-16 0-26-8-26-22z" fill="#C8894A"/>',
+  d:'<circle cx="68" cy="40" r="2.5" fill="'+IK+'"/><circle cx="86" cy="52" r="2.5" fill="'+IK+'"/><circle cx="96" cy="36" r="2.5" fill="'+IK+'"/><path d="M104 30c6-8 10-10 16-12" fill="none"/><path d="M120 10l4 8 8-2-5 7 6 6-9-1-2 8-3-8-8 1 6-6z" fill="'+SN+'"/><path d="M36 30l8 4M32 44h9M36 58l8-4" fill="none" stroke="'+RD+'"/>'},
  sp:{b:'<path d="M40 30h80l-4 6H44z" fill="'+IK+'"/><circle cx="62" cy="46" r="15" fill="'+IK+'"/><circle cx="98" cy="46" r="15" fill="'+IK+'"/><path d="M58 30c2-18 42-18 44 0z" fill="'+IK+'"/>',
   d:'<path d="M77 44h6" fill="none" stroke-width="4"/><path d="M55 41l6-4M91 41l6-4" fill="none" stroke="'+W+'" stroke-width="3"/><path d="M62 66c6 5 30 5 36 0" fill="none"/>'},
  ph:{b:'<rect x="44" y="22" width="72" height="50" rx="9" fill="'+W+'"/><rect x="62" y="13" width="24" height="11" rx="3" fill="'+W+'"/>',
@@ -5767,6 +5977,14 @@ return {
   d:'<circle cx="62" cy="62" r="5" fill="'+RD+'" stroke="none"/><circle cx="44" cy="64" r="3.5" fill="'+TL+'" stroke="none"/><circle cx="80" cy="64" r="3.5" fill="'+TL+'" stroke="none"/><text x="115" y="58" fill="'+IK+'" stroke="none" font-family="Anton,Impact,sans-serif" font-size="22" text-anchor="middle">?</text>'+pstar(20,24,5,PK)},
  im:{b:'<path d="M34 46c0-18 12-30 28-30s28 12 28 30v28l-8-5-8 6-8-6-8 6-8-6-8 6-8-5z" fill="'+W+'"/>',
   d:'<path d="M50 42h6M68 42h6" fill="none" stroke="'+IK+'" stroke-width="4"/><path d="M52 56q10 6 20 0" fill="none"/><text x="118" y="44" fill="'+RD+'" stroke="none" font-family="Anton,Impact,sans-serif" font-size="30">?</text>'+pstar(128,66,6,SN)+pstar(22,24,5,PK)},
+ hg:{b:'<rect x="28" y="18" width="22" height="30" rx="4" fill="'+SN+'"/><rect x="55" y="18" width="22" height="30" rx="4" fill="'+W+'"/><rect x="82" y="18" width="22" height="30" rx="4" fill="'+SN+'"/><rect x="109" y="18" width="22" height="30" rx="4" fill="'+W+'"/>',
+  d:'<path d="M28 58h22M55 58h22M82 58h22M109 58h22" fill="none"/><text x="39" y="41" font-family="Anton,Impact,sans-serif" font-size="20" text-anchor="middle" stroke="none" fill="'+IK+'">B</text><text x="93" y="41" font-family="Anton,Impact,sans-serif" font-size="20" text-anchor="middle" stroke="none" fill="'+IK+'">L</text><path d="M111 20l18 26M129 20l-18 26" fill="none" stroke="'+RD+'" stroke-width="4"/>'},
+ bl:{b:'<rect x="46" y="16" width="34" height="48" rx="5" fill="'+W+'" transform="rotate(-16 63 40)"/><rect x="80" y="16" width="34" height="48" rx="5" fill="'+BL+'" transform="rotate(16 97 40)"/><rect x="63" y="10" width="34" height="48" rx="5" fill="'+W+'"/>',
+  d:'<path d="M80 44l-9-9c-4-5 0-11 5-9 2 1 3 2 4 4 1-2 2-3 4-4 5-2 9 4 5 9z" fill="'+RD+'"/><text x="73" y="25" font-family="Anton,Impact,sans-serif" font-size="12" text-anchor="middle" stroke="none" fill="'+RD+'">7</text><text x="130" y="26" font-family="Anton,Impact,sans-serif" font-size="22" text-anchor="middle" stroke="none" fill="'+SN+'">?</text>'},
+ wl:{b:'<path d="M34 64a46 46 0 0 1 92 0z" fill="'+W+'"/><path d="M80 64L103 24.2A46 46 0 0 1 112.5 31.5z" fill="'+RD+'"/><path d="M80 64L95.7 20.8A46 46 0 0 1 103 24.2zM80 64L112.5 31.5A46 46 0 0 1 118 39z" fill="'+OR+'"/>',
+  d:'<path d="M80 64L58 26" fill="none" stroke-width="4"/><circle cx="80" cy="64" r="6" fill="'+IK+'"/>'},
+ jo:{b:'<rect x="24" y="20" width="34" height="26" rx="6" fill="'+W+'"/><rect x="63" y="14" width="34" height="26" rx="6" fill="'+SN+'"/><rect x="102" y="20" width="34" height="26" rx="6" fill="'+W+'"/>',
+  d:'<path d="M32 33h18M71 27h18M110 33h18" fill="none"/><path d="M28 22l26 22M54 22l-26 22M106 22l26 22M132 22l-26 22" fill="none" stroke="'+RD+'" stroke-width="3"/><path d="M80 46v10" fill="none"/><circle cx="80" cy="62" r="5" fill="'+MN+'"/>'},
  hu:{b:'<circle cx="62" cy="58" r="22" fill="'+W+'"/><rect x="40" y="10" width="44" height="30" rx="6" fill="'+W+'"/>',
   d:'<text x="62" y="32" fill="'+IK+'" stroke="none" font-family="Anton,Impact,sans-serif" font-size="18" text-anchor="middle">???</text><circle cx="54" cy="58" r="2.5" fill="'+IK+'" stroke="none"/><circle cx="70" cy="58" r="2.5" fill="'+IK+'" stroke="none"/><path d="M55 68q7 5 14 0" fill="none"/><path d="M104 22v20m-6-6 6 6 6-6M128 50V30m-6 6 6-6 6 6" fill="none" stroke="'+RD+'" stroke-width="3.5"/>'+pstar(112,66,6,SN)},
  nh:{b:'<path d="M58 70V40a6 6 0 0 1 12 0v-8a6 6 0 0 1 12 0v4a6 6 0 0 1 12 0v6a6 6 0 0 1 12 0v22c0 10-8 18-20 18H74c-8 0-12-4-16-12z" fill="'+W+'"/>',
@@ -5846,6 +6064,9 @@ function renderDtop(){
 function renderHome(){
  $("bosCard").innerHTML='<span class="art">'+artSVG("bos")+'</span><b>Bigger or Smaller</b><small>Easy, endless, 3 lives</small><span class="prog"><i style="width:0"></i></span>';
  $("ppCard").innerHTML='<span class="art">'+artSVG("pp")+'</span><b>Pass & Play</b><small>Battle friends on one phone</small><span class="prog"><i style="width:0"></i></span>';
+ $("zbCard0").innerHTML='<span class="art">'+artSVG("zb")+'</span><b>Zombie Tag</b><small>Get bitten, become one. Outlast them</small><span class="prog"><i style="width:0"></i></span>';
+ $("cfCard0").innerHTML='<span class="art">'+artSVG("cf")+'</span><b>Capture the Flag</b><small>Steal their flag, bring it home</small><span class="prog"><i style="width:0"></i></span>';
+ $("hpCard0").innerHTML='<span class="art">'+artSVG("hp")+'</span><b>Hot Potato</b><small>Pass it on before it blows</small><span class="prog"><i style="width:0"></i></span>';
  $("spCard0").innerHTML='<span class="art">'+artSVG("sp")+'</span><b>Spyfall</b><small>Everyone knows the place but one</small><span class="prog"><i style="width:0"></i></span>';
  $("phCard0").innerHTML='<span class="art">'+artSVG("ph")+'</span><b>Photo Hunt</b><small>Snap the list, vote the best</small><span class="prog"><i style="width:0"></i></span>';
  $("twCard0").innerHTML='<span class="art">'+artSVG("tw")+'</span><b>Territory Wars</b><small>Stand on it, it\'s yours</small><span class="prog"><i style="width:0"></i></span>';
@@ -5872,6 +6093,10 @@ function renderHome(){
  $("tbCard0").innerHTML='<span class="art">'+artSVG("tb")+'</span><b>Taboo</b><small>Don\'t say it!</small><span class="prog"><i style="width:0"></i></span>';
  $("rmCard0").innerHTML='<span class="art">'+artSVG("rm")+'</span><b>Raja Mantri Chor Sipahi</b><small>Chor ko pakdo!</small><span class="prog"><i style="width:0"></i></span>';
  $("imCard0").innerHTML='<span class="art">'+artSVG("im")+'</span><b>Imposter</b><small>Who\'s faking it?</small><span class="prog"><i style="width:0"></i></span>';
+ $("hgCard0").innerHTML='<span class="art">'+artSVG("hg")+'</span><b>Hangman: Bollywood</b><small>Save BOLLYWOOD, one letter at a time</small><span class="prog"><i style="width:0"></i></span>';
+ $("blCard0").innerHTML='<span class="art">'+artSVG("bl")+'</span><b>Bluff</b><small>The card game of shameless lying</small><span class="prog"><i style="width:0"></i></span>';
+ $("wlCard0").innerHTML='<span class="art">'+artSVG("wl")+'</span><b>Wavelength</b><small>Read your friend\'s mind on a dial</small><span class="prog"><i style="width:0"></i></span>';
+ $("joCard0").innerHTML='<span class="art">'+artSVG("jo")+'</span><b>Just One</b><small>One-word clues. Matching ones vanish</small><span class="prog"><i style="width:0"></i></span>';
  $("huCard0").innerHTML='<span class="art">'+artSVG("hu")+'</span><b>Heads Up</b><small>Phone on your forehead</small><span class="prog"><i style="width:0"></i></span>';
  $("nhCard0").innerHTML='<span class="art">'+artSVG("nh")+'</span><b>Never Have I Ever</b><small>Fingers down, secrets out</small><span class="prog"><i style="width:0"></i></span>';
  $("chCard0").innerHTML='<span class="art">'+artSVG("ch")+'</span><b>Dumb Charades</b><small>Act it, don\'t say it</small><span class="prog"><i style="width:0"></i></span>';
@@ -7144,7 +7369,7 @@ $("nowCard").addEventListener("click",()=>$("playBtn").click());
 $("rankCard").addEventListener("click",()=>{sfx.tap();setTab("me")});
 /* ---------- v6: full-screen mini-games ---------- */
 function fgBack(ov){if(ov.id==="lsModal"){lsClose();return}const m=ov.querySelector(".modal");const sec=[...m.children].find(c=>!c.hidden);const gs=sec?[...sec.querySelectorAll("button.ghost")].filter(b=>!b.hidden):[];const g=gs[gs.length-1];if(g)g.click();else ov.hidden=true}
-[["imModal","Imposter"],["rmModal","Raja Mantri Chor Sipahi"],["tbModal","Taboo"],["npModal","Name Place Animal Thing"],["pcModal","Pictionary"],["tdModal","Truth or Dare"],["bmModal","Pass the Bomb"],["ttModal","Two Truths and a Lie"],["tmModal","Tambola"],["mfModal","Mafia"],["c4Modal","Connect Four"],["dxModal","Dots and Boxes"],["rxModal","Reaction Duel"],["wcModal","Word Chain"],["fbModal","Fishbowl"],["txModal","Tic Tac Toe+"],["mxModal","Memory Match"],["lsModal","Last Seen"],["hcModal","Hand Cricket"],["huModal","Heads Up"],["nhModal","Never Have I Ever"],["chModal","Dumb Charades"],["mlModal","Most Likely To"],["wkModal","Who Knows You Better"],["totModal","Train of Thought"],["s7Modal","7 Up 7 Down"],["akModal","Antakshari"],["dcModal","Deep Cut"],["oooModal","Odd One Out"],["bosModal","Bigger or Smaller"],["mpModal","Match the Pair"],["anaModal","Anagram Scramble"],["ppModal","Pass & Play"]].forEach(([id,t])=>{
+[["imModal","Imposter"],["rmModal","Raja Mantri Chor Sipahi"],["tbModal","Taboo"],["npModal","Name Place Animal Thing"],["pcModal","Pictionary"],["tdModal","Truth or Dare"],["bmModal","Pass the Bomb"],["ttModal","Two Truths and a Lie"],["tmModal","Tambola"],["mfModal","Mafia"],["c4Modal","Connect Four"],["dxModal","Dots and Boxes"],["rxModal","Reaction Duel"],["wcModal","Word Chain"],["fbModal","Fishbowl"],["txModal","Tic Tac Toe+"],["mxModal","Memory Match"],["lsModal","Last Seen"],["hcModal","Hand Cricket"],["hgModal","Hangman: Bollywood"],["blModal","Bluff"],["wlModal","Wavelength"],["joModal","Just One"],["huModal","Heads Up"],["nhModal","Never Have I Ever"],["chModal","Dumb Charades"],["mlModal","Most Likely To"],["wkModal","Who Knows You Better"],["totModal","Train of Thought"],["s7Modal","7 Up 7 Down"],["akModal","Antakshari"],["dcModal","Deep Cut"],["oooModal","Odd One Out"],["bosModal","Bigger or Smaller"],["mpModal","Match the Pair"],["anaModal","Anagram Scramble"],["ppModal","Pass & Play"]].forEach(([id,t])=>{
  const ov=$(id);if(!ov)return;ov.classList.add("fullgame");
  const h=document.createElement("div");h.className="fghead";
  h.innerHTML='<button class="icon-btn fgback" type="button" aria-label="Back">'+I.home+'</button><b>'+t+'</b><span class="fgtag">ARCADE</span>';
@@ -7154,9 +7379,9 @@ function fgBack(ov){if(ov.id==="lsModal"){lsClose();return}const m=ov.querySelec
 });
 
 /* ---------- v78: how to play + player cards ---------- */
-const HTP={"hcModal":["Call odd or even, then both throw a number from 1 to 6. The total decides the toss. The winner picks bat or bowl.", "The batter and bowler throw a number at the same time. Different numbers? The batter scores their number.", "Same number? OUT! When the overs or wickets run out, the other side chases. Most runs wins."],"lsModal":["Everyone opens Last Seen on their own phone. One person creates a game, friends join with the 4-letter code. Outdoors uses GPS; inside one building, pick Indoor mode and tap your floor and spot instead.", "Pick hunters and hiders. Hiders get a head start to hide inside the zone. Hunters only see where each hider was LAST SEEN, updated every ping.", "Walk to power-ups to grab them. Hunters: get close and tap CATCH. Survive till the timer ends and hiders win."],"imModal": ["Everyone gets the same secret word, except the Imposter, who gets a different one (or nothing).", "Go round the circle. Each person says one word linked to their word. Don't make it too obvious!", "Vote for who you think is faking it. Catch the Imposter and the group wins. Just 2 of you? Guess if there's an Imposter at all."], "rmModal": ["Pass the phone. Each person secretly sees their role: Raja, Mantri, Chor or Sipahi.", "The Raja and Mantri reveal themselves. The Mantri now has to point out the Chor.", "Right guess and everyone keeps their points. Wrong, and the Chor steals the Mantri's 800."], "tbModal": ["Split into two teams. One player describes the word to their own team. Just 2 of you? Describe for each other.", "You can't say the word or any of the red words on the card. Someone from the other team watches.", "Slip up and they hit TABOO. Most cards guessed by the end wins."], "npModal": ["The app picks a letter. Pass the phone round: each person types a Name, Place, Animal and Thing starting with it.", "Beat the timer and don't peek at anyone else's answers! (Prefer paper? Pick Pen & paper.)", "The app shows everyone's answers and scores them: unique 10, same as someone 5, blank or wrong 0. Tap ✗ on fake answers."], "pcModal": ["The artist secretly sees a word, then draws it on the phone. No letters or numbers!", "Everyone else shouts guesses while the timer runs.", "Tap who guessed it. The artist and the guesser both score."], "tdModal": ["Spin the bottle. Whoever it points at is up.", "They pick Truth or Dare and the app gives them one.", "Truth done +1, dare done +2. Chicken out and everyone sees the 🐔."], "bmModal": ["Sit in a circle. The bomb has a secret timer and a category.", "Say something that fits, tap PASS and hand the phone on. No repeats!", "Holding it when it blows? You lose a life. Last one standing wins."], "ttModal": ["One player says three things about themselves. Two are true, one is a lie.", "Everyone else secretly votes on which one is the lie.", "Spot the lie for +1. The teller gets +1 for every person they fooled."], "tmModal": ["Everyone gets a ticket: on this phone, or on their own phone with the room code.", "Numbers 1 to 90 get called out with their classic calls. Mark yours off.", "First to finish a pattern claims it: Early Five, Lines, Four Corners and Full House."], "mfModal": ["Pass the phone. Everyone secretly sees their role: Mafia, Doctor, Detective or Villager.", "At night the Mafia pick a target, the Doctor saves someone and the Detective checks someone.", "By day, talk it out and vote someone out. Village wins when the Mafia are gone."], "c4Modal": ["Take turns dropping a disc into any column.", "Get four in a row across, down or diagonally.", "Play a friend on one phone, or take on Cluey."], "dxModal": ["Take turns drawing one line between two dots.", "Close the fourth side of a box to claim it, then go again.", "When the board is full, most boxes wins."], "rxModal": ["Put the phone flat between two players, one at each end.", "Wait for your half to turn green, then tap it as fast as you can.", "Tap too early and your rival gets the point. On a computer, use A and L."], "wcModal": ["Type a word that starts with the last letter of the word before.", "Beat the timer. No repeats allowed!", "Too slow, stuck or caught making up words? You lose a life."], "fbModal": ["Everyone secretly adds famous names to the bowl. Split into two teams. Just 2 of you? One each.", "Round 1: describe it. Round 2: one word only. Round 3: act it out.", "Same names every round. Most names guessed across all three rounds wins."], "txModal": ["Classic: get 3 in a row on one board.", "Ultimate: 9 small boards. The square you pick sends your rival to that board.", "Win small boards to claim squares on the big one. Play a friend or Cluey."], "mxModal": ["Tap two cards to flip them over.", "Match a pair and they stay face up. No match, they flip back.", "Solo: beat your best time and moves. With friends: find a pair to score and go again."], "huModal": ["The guesser holds the phone on their forehead, screen facing out.", "Friends give clues without saying the word.", "Tilt down (or tap the bottom) if you got it, tilt up (or tap the top) to pass."], "nhModal": ["Everyone holds up their fingers. Someone reads the card out loud.", "If you've done it, put a finger down. Everyone gets one free pass.", "Run out of fingers and you're out. Nobody has to share details."], "chModal": ["One player sees a movie name and acts it out. No talking!", "Everyone else guesses before the timer runs out.", "Guessed it? The actor and the guesser both score. Skip or time out and you do a dare."], "mlModal": ["A \"Most likely to...\" question pops up.", "Everyone secretly votes for the player who fits it best.", "Vote with the majority and you score a point."], "wkModal": ["One player is the Main Player. They secretly pick their answer.", "Everyone else predicts what the Main Player chose.", "Guess right and score a point. Take turns being the Main Player."], "totModal": ["Take turns drawing a question card.", "Answer it honestly. Others can ask follow-ups.", "No scores and no winners. It just keeps going for as long as you like."], "s7Modal": ["Two dice get rolled. Bet on the total: under 7, exactly 7 or over 7.", "Right bet wins you free chips.", "Wrong bet? Do a dare, or confess something instead."], "akModal": ["Sing a Hindi film song.", "The next song must start with the last letter of the one before.", "Beat the clock and don't repeat a song!"], "dcModal": ["A prompt pops up. Anyone can name the obvious answer, so don't!", "Give up to 3 answers. Your rarest one is the one that scores.", "Rarer means fewer other players said it. Play today's 7 or go Endless."], "oooModal": ["Four things show up. Three of them belong together.", "Tap the one that doesn't fit.", "Faster answers score more. Play as long as you like."], "bosModal": ["Two things show up.", "Pick the bigger one, or the smaller one when asked.", "You get 3 lives. Keep that streak going!"], "mpModal": ["Songs on the left, movies on the right.", "Tap a song, then the movie it's from.", "A clean round with no mistakes scores a bonus."], "anaModal": ["A word shows up with its letters jumbled.", "Tap the letters in the right order before time runs out.", "3 lives and endless words. How far can you go?"], "ppModal": ["Add the players, then pass the phone round. No peeking!", "Everyone gets their own puzzle to solve.", "Fewer guesses and fewer hints score more. Top score takes the crown 👑."]};
+const HTP={"hgModal": ["Pick who chooses the name: Cluey picks a random movie, song or star, or a friend types a secret one.", "Vowels are already filled in. Tap a letter. Right letters fill the blanks. Every wrong letter cuts one letter of BOLLYWOOD.", "Fill in the whole name before all 9 letters of BOLLYWOOD are cut. Stuck? A hint costs one letter."], "blModal": ["Pick 2 to 6 players. All cards are dealt out. Pass the phone so each person sees only their own cards.", "Start a round: put down 1 to 4 cards face down and say what they are, like 'three 7s'. Lying is allowed! The next players add cards and say the same rank, or pass.", "Think someone lied? Call BLUFF. If they lied, they pick up the whole pile. If not, you do. First to get rid of all their cards wins."], "wlModal": ["Everyone plays as one team. Each round one player is the Psychic and secretly sees a target on a dial between two ideas, like Cold and Hot.", "The Psychic gives ONE clue that fits that spot. For example, 'chai' for a little left of Hot.", "The team turns the dial to where they think the target is. Bullseye 4 points, close 3, near 2. Most points together wins."], "joModal": ["Everyone plays as one team. One player guesses each word and looks away.", "Everyone else secretly writes ONE word as a clue. Clues that match each other are cancelled, so avoid the obvious one!", "The guesser sees the clues left and gets one guess. Right = 1 point. A wrong guess also throws away the next word, so skipping is fine."],"hcModal":["Call odd or even, then both throw a number from 1 to 6. The total decides the toss. The winner picks bat or bowl.", "The batter and bowler throw a number at the same time. Different numbers? The batter scores their number.", "Same number? OUT! When the overs or wickets run out, the other side chases. Most runs wins."],"lsModal":["Everyone opens Last Seen on their own phone. One person creates a game, friends join with the 4-letter code. Outdoors uses GPS; inside one building, pick Indoor mode and tap your floor and spot instead.", "Pick hunters and hiders. Hiders get a head start to hide inside the zone. Hunters only see where each hider was LAST SEEN, updated every ping.", "Walk to power-ups to grab them. Hunters: get close and tap CATCH. Survive till the timer ends and hiders win."],"imModal": ["Everyone gets the same secret word, except the Imposter, who gets a different one (or nothing).", "Go round the circle. Each person says one word linked to their word. Don't make it too obvious!", "Vote for who you think is faking it. Catch the Imposter and the group wins. Just 2 of you? Guess if there's an Imposter at all."], "rmModal": ["Pass the phone. Each person secretly sees their role: Raja, Mantri, Chor or Sipahi.", "The Raja and Mantri reveal themselves. The Mantri now has to point out the Chor.", "Right guess and everyone keeps their points. Wrong, and the Chor steals the Mantri's 800."], "tbModal": ["Split into two teams. One player describes the word to their own team. Just 2 of you? Describe for each other.", "You can't say the word or any of the red words on the card. Someone from the other team watches.", "Slip up and they hit TABOO. Most cards guessed by the end wins."], "npModal": ["The app picks a letter. Pass the phone round: each person types a Name, Place, Animal and Thing starting with it.", "Beat the timer and don't peek at anyone else's answers! (Prefer paper? Pick Pen & paper.)", "The app shows everyone's answers and scores them: unique 10, same as someone 5, blank or wrong 0. Tap ✗ on fake answers."], "pcModal": ["The artist secretly sees a word, then draws it on the phone. No letters or numbers!", "Everyone else shouts guesses while the timer runs.", "Tap who guessed it. The artist and the guesser both score."], "tdModal": ["Spin the bottle. Whoever it points at is up.", "They pick Truth or Dare and the app gives them one.", "Truth done +1, dare done +2. Chicken out and everyone sees the 🐔."], "bmModal": ["Sit in a circle. The bomb has a secret timer and a category.", "Say something that fits, tap PASS and hand the phone on. No repeats!", "Holding it when it blows? You lose a life. Last one standing wins."], "ttModal": ["One player says three things about themselves. Two are true, one is a lie.", "Everyone else secretly votes on which one is the lie.", "Spot the lie for +1. The teller gets +1 for every person they fooled."], "tmModal": ["Everyone gets a ticket: on this phone, or on their own phone with the room code.", "Numbers 1 to 90 get called out with their classic calls. Mark yours off.", "First to finish a pattern claims it: Early Five, Lines, Four Corners and Full House."], "mfModal": ["Pass the phone. Everyone secretly sees their role: Mafia, Doctor, Detective or Villager.", "At night the Mafia pick a target, the Doctor saves someone and the Detective checks someone.", "By day, talk it out and vote someone out. Village wins when the Mafia are gone."], "c4Modal": ["Take turns dropping a disc into any column.", "Get four in a row across, down or diagonally.", "Play a friend on one phone, or take on Cluey."], "dxModal": ["Take turns drawing one line between two dots.", "Close the fourth side of a box to claim it, then go again.", "When the board is full, most boxes wins."], "rxModal": ["Put the phone flat between two players, one at each end.", "Wait for your half to turn green, then tap it as fast as you can.", "Tap too early and your rival gets the point. On a computer, use A and L."], "wcModal": ["Type a word that starts with the last letter of the word before.", "Beat the timer. No repeats allowed!", "Too slow, stuck or caught making up words? You lose a life."], "fbModal": ["Everyone secretly adds famous names to the bowl. Split into two teams. Just 2 of you? One each.", "Round 1: describe it. Round 2: one word only. Round 3: act it out.", "Same names every round. Most names guessed across all three rounds wins."], "txModal": ["Classic: get 3 in a row on one board.", "Ultimate: 9 small boards. The square you pick sends your rival to that board.", "Win small boards to claim squares on the big one. Play a friend or Cluey."], "mxModal": ["Tap two cards to flip them over.", "Match a pair and they stay face up. No match, they flip back.", "Solo: beat your best time and moves. With friends: find a pair to score and go again."], "huModal": ["The guesser holds the phone on their forehead, screen facing out.", "Friends give clues without saying the word.", "Tilt down (or tap the bottom) if you got it, tilt up (or tap the top) to pass."], "nhModal": ["Everyone holds up their fingers. Someone reads the card out loud.", "If you've done it, put a finger down. Everyone gets one free pass.", "Run out of fingers and you're out. Nobody has to share details."], "chModal": ["One player sees a movie name and acts it out. No talking!", "Everyone else guesses before the timer runs out.", "Guessed it? The actor and the guesser both score. Skip or time out and you do a dare."], "mlModal": ["A \"Most likely to...\" question pops up.", "Everyone secretly votes for the player who fits it best.", "Vote with the majority and you score a point."], "wkModal": ["One player is the Main Player. They secretly pick their answer.", "Everyone else predicts what the Main Player chose.", "Guess right and score a point. Take turns being the Main Player."], "totModal": ["Take turns drawing a question card.", "Answer it honestly. Others can ask follow-ups.", "No scores and no winners. It just keeps going for as long as you like."], "s7Modal": ["Two dice get rolled. Bet on the total: under 7, exactly 7 or over 7.", "Right bet wins you free chips.", "Wrong bet? Do a dare, or confess something instead."], "akModal": ["Sing a Hindi film song.", "The next song must start with the last letter of the one before.", "Beat the clock and don't repeat a song!"], "dcModal": ["A prompt pops up. Anyone can name the obvious answer, so don't!", "Give up to 3 answers. Your rarest one is the one that scores.", "Rarer means fewer other players said it. Play today's 7 or go Endless."], "oooModal": ["Four things show up. Three of them belong together.", "Tap the one that doesn't fit.", "Faster answers score more. Play as long as you like."], "bosModal": ["Two things show up.", "Pick the bigger one, or the smaller one when asked.", "You get 3 lives. Keep that streak going!"], "mpModal": ["Songs on the left, movies on the right.", "Tap a song, then the movie it's from.", "A clean round with no mistakes scores a bonus."], "anaModal": ["A word shows up with its letters jumbled.", "Tap the letters in the right order before time runs out.", "3 lives and endless words. How far can you go?"], "ppModal": ["Add the players, then pass the phone round. No peeking!", "Everyone gets their own puzzle to solve.", "Fewer guesses and fewer hints score more. Top score takes the crown 👑."]};
 let htpFor=null;
-const HOW={"imModal": {"o": "Everyone gets the same word except one faker. Find the faker.", "s": [["📱🔁👥", "Pass the phone. Each person taps to see their secret word."], ["🍕🍕🍕🕵️", "Everyone has the same word. The Imposter has a different word, or none."], ["💬➡️💬", "Go round. Each person says ONE word about their word. Don't make it too easy!"], ["🗳️👉🕵️", "Vote who's faking. Catch the Imposter and everyone else wins."]]}, "rmModal": {"o": "Secret roles. The Mantri has to guess who the Chor is.", "s": [["📱🔁🤫", "Pass the phone. Each person secretly sees their role."], ["👑🧐🦹👮", "Roles: Raja 1000, Mantri 800, Chor 0, Sipahi 500 points."], ["🧐❓🦹", "Raja and Mantri say who they are. Mantri points at the Chor."], ["✅💰 ❌🦹", "Right guess, Mantri keeps 800. Wrong, the Chor takes it."]]}, "tbModal": {"o": "Make your team guess the word without saying the banned words.", "s": [["👥🆚👥", "Make two teams. Just 2 of you? Take turns describing."], ["🗣️🚫📝", "Describe the big word. Don't say it, or the red words under it."], ["🙋✅", "Your team shouts guesses. Got it? Tap ✓ for the next card."], ["🚨⏰🏆", "Said a banned word? The other team hits TABOO. Most cards wins."]]}, "npModal": {"o": "One letter. Fill a Name, Place, Animal and Thing that start with it.", "s": [["🔤 R", "The app picks a letter. Say it's R."], ["🙋🗺️🐘📦", "Write a Name, Place, Animal, Thing: Rahul, Rome, Rabbit, Ring."], ["📱🔁⏱️", "Pass the phone. Each person types theirs before the timer ends."], ["🔟5️⃣0️⃣", "Unique answer 10, same as someone 5, blank 0. Tap ✗ on fake ones."]]}, "pcModal": {"o": "Draw the secret word. Others guess it.", "s": [["🤫🖍️", "The artist secretly sees a word."], ["✏️📱", "They draw it on the phone. No letters or numbers!"], ["🙋🗣️⏱️", "Everyone shouts guesses before time runs out."], ["👆🏆", "Tap who got it. The artist and the guesser both score."]]}, "tdModal": {"o": "Spin the bottle, then pick Truth or Dare.", "s": [["🍾🌀", "Tap to spin the bottle."], ["👉🙋", "Whoever it points at is up."], ["🤔💪", "They pick Truth or Dare. The app gives them one."], ["➕1️⃣ ➕2️⃣", "Truth done +1, dare done +2. Skip it and you get the 🐔."]]}, "bmModal": {"o": "Say a word that fits and pass the bomb before it blows.", "s": [["💣🍎", "The bomb shows a category, like Fruits."], ["🗣️🍌➡️", "Say one that fits, tap PASS and hand the phone on."], ["⏳❓", "The timer is secret. It can blow any second!"], ["💥💔", "Holding it when it blows? You lose a life. Last one left wins."]]}, "ttModal": {"o": "Say 2 truths and 1 lie. Others guess the lie.", "s": [["🗣️✅✅❌", "One person says three things about themselves. One is a lie."], ["🤔🗳️", "Everyone else secretly picks which one is the lie."], ["🎯➕1️⃣", "Spot the lie, +1. The teller gets +1 for each person fooled."]]}, "tmModal": {"o": "Housie! Mark the called numbers and finish a pattern first.", "s": [["🎟️📱", "Everyone gets a ticket, on this phone or their own."], ["📢🔢", "Numbers 1 to 90 are called out. Mark yours."], ["5️⃣➖🔲", "Patterns: Early Five, Top/Middle/Bottom line, Four Corners."], ["🙋🏆", "Done a pattern? Claim it first. Full House wins the game!"]]}, "mfModal": {"o": "The Mafia hide in the village. Vote them out before they win.", "s": [["📱🔁🤫", "Pass the phone. Everyone secretly sees their role."], ["🌙🔪💉🔍", "Night: Mafia pick someone, Doctor saves one, Detective checks one."], ["☀️🗣️🗳️", "Day: talk it out and vote one person out."], ["🏘️🏆", "Village wins when all Mafia are out. Mafia win if they equal the village."]]}, "c4Modal": {"o": "Get 4 of your discs in a row.", "s": [["🔴🟡⬇️", "Take turns dropping a disc into any column."], ["🔴🔴🔴🔴", "Four in a row wins: across, down or slanting."], ["👫🤖", "Play a friend on one phone, or play Cluey."]]}, "dxModal": {"o": "Draw lines. Close a box to own it.", "s": [["•—•", "Take turns drawing one line between two dots."], ["⬜✅🔁", "Close the 4th side of a box? It's yours. Go again."], ["🏁🏆", "Board full? Most boxes wins."]]}, "rxModal": {"o": "Tap faster than your friend when it turns green.", "s": [["📱↔️👫", "Put the phone flat. One player at each end."], ["⏳🟢👆", "Wait for your side to turn green, then tap fast!"], ["🚫👆", "Tap too early and your friend gets the point."]]}, "wcModal": {"o": "Your word must start with the last letter of the previous word.", "s": [["🍎➡️🥚", "Apple ends in E, so next is Egg."], ["⏱️⌨️", "Type yours before the timer ends."], ["🔁🚫💔", "No repeats. Too slow or stuck? You lose a life."]]}, "fbModal": {"o": "Same names, 3 rounds: describe, one word, then act.", "s": [["✍️🥣", "Everyone secretly adds famous names to the bowl."], ["👥🆚👥", "Make two teams. Just 2 of you? One each."], ["1️⃣🗣️ 2️⃣☝️ 3️⃣🎭", "Round 1 describe, Round 2 one word, Round 3 act it out."], ["🏆", "Most names guessed across all rounds wins."]]}, "txModal": {"o": "Tic tac toe. Ultimate mode has 9 small boards.", "s": [["❌⭕❌", "Classic: get 3 in a row."], ["🔲🔲🔲", "Ultimate: 9 small boards inside one big board."], ["👉🔲", "The square you pick tells your rival which board to play next."], ["🏆", "Win small boards to get 3 in a row on the big one."]]}, "mxModal": {"o": "Flip two cards. Find all the matching pairs.", "s": [["🂠🂠👆", "Tap two cards to flip them."], ["🐯🐯✅", "Same picture? They stay open."], ["🐯🦁🔄", "Not a match? They flip back. Remember where they were!"], ["⏱️🏆", "Solo: beat your best time. With friends: most pairs wins."]]}, "huModal": {"o": "Phone on your forehead. Friends give clues, you guess.", "s": [["📱🙆", "Hold the phone on your forehead, screen facing out."], ["🗣️🚫", "Friends give clues without saying the word."], ["⬇️✅ ⬆️⏭️", "Got it? Tilt down. Want to skip? Tilt up."]]}, "nhModal": {"o": "Done it? Put a finger down.", "s": [["🖐️🖐️", "Everyone holds up their fingers."], ["📣🃏", "Someone reads the card out loud."], ["👇😳", "Done it? Put a finger down. No need to explain."], ["✊❌", "No fingers left? You're out."]]}, "chModal": {"o": "Act out the movie. No talking!", "s": [["🤫🎬", "One person secretly sees a movie name."], ["🎭🤐", "They act it out. No talking, no lip-sync!"], ["🙋⏱️", "Everyone else guesses before time runs out."], ["🏆 😬", "Guessed? Both score. Time out? The actor does a dare."]]}, "mlModal": {"o": "Vote who in the group fits the question best.", "s": [["❓😂", "A question pops up: Most likely to be late?"], ["🤫🗳️", "Everyone secretly votes for one person."], ["👥✅", "Vote with the majority and you score."]]}, "wkModal": {"o": "Guess what your friend picked.", "s": [["🙋🤫", "One person secretly picks their answer."], ["🤔👥", "Everyone else guesses what they picked."], ["✅➕1️⃣🔁", "Right guess +1. Then the next person picks."]]}, "totModal": {"o": "Deep questions. Answer honestly. No winners.", "s": [["🃏", "Take turns drawing a question card."], ["💭🗣️", "Answer honestly. Others can ask follow-ups."], ["♾️💛", "No scores. Play as long as you like."]]}, "s7Modal": {"o": "Bet if two dice add up to under 7, 7 or over 7.", "s": [["🎲🎲", "Two dice will roll."], ["⬇️7️⃣⬆️", "Bet: under 7, exactly 7, or over 7."], ["✅🪙 ❌😈", "Right? You win chips. Wrong? Do a dare or confess."]]}, "akModal": {"o": "Sing a song that starts with the last letter of the last song.", "s": [["🎤🎶", "Sing a Hindi film song."], ["🔤➡️🎤", "Next song starts with the last letter of that song."], ["⏱️🔁🚫", "Beat the clock. No repeats!"]]}, "dcModal": {"o": "Give the answer nobody else thinks of.", "s": [["❓", "A prompt shows up, like Name a Bollywood actor."], ["🙅‍♂️🌟", "Skip the obvious one. Everyone will say that!"], ["✍️✍️✍️", "Give up to 3 answers. Your rarest one scores."]]}, "oooModal": {"o": "Four things. Tap the one that doesn't belong.", "s": [["🍎🍌🍇🚗", "Four things show up. Three go together."], ["👆🚗", "Tap the odd one out."], ["⚡🏆", "Faster answers score more."]]}, "bosModal": {"o": "Pick which is bigger, or smaller.", "s": [["🐘🆚🐭", "Two things show up."], ["👆⬆️", "Pick the bigger one (or smaller, when asked)."], ["❤️❤️❤️🔥", "3 lives. Keep your streak going!"]]}, "mpModal": {"o": "Match each song to its movie.", "s": [["🎵⬅️ ➡️🎬", "Songs on the left, movies on the right."], ["👆🎵👆🎬", "Tap a song, then the movie it's from."], ["✨🏆", "No mistakes? Bonus points!"]]}, "anaModal": {"o": "Unjumble the letters to make the word.", "s": [["🔤🌀", "A word shows up with mixed-up letters."], ["👆👆👆", "Tap the letters in the right order."], ["⏱️❤️❤️❤️", "Beat the timer. 3 lives, endless words."]]}, "ppModal": {"o": "Everyone solves a puzzle. Fewest guesses wins.", "s": [["👥➕", "Add all the players."], ["📱🔁🤫", "Pass the phone. Each person solves their own puzzle."], ["🏆👑", "Fewer guesses and hints = more points. Top score wins."]]}, "hcModal": {"o": "Throw a number 1 to 6. Same number = OUT!", "s": [["🪙🔢", "Toss: call odd or even, both throw a number. Winner picks bat or bowl."], ["✊🆚✊", "Batter and bowler throw a number 1 to 6 at the same time."], ["4️⃣🆚2️⃣➕4️⃣", "Different numbers? The batter scores their number."], ["3️⃣🆚3️⃣☝️", "Same number? OUT! Then the other side chases."]]}, "ls:classic": {"o": "Real hide and seek. Hunters only see where you were last seen.", "s": [["📱📱📱🔢", "Everyone opens it on their own phone and joins with the 4-letter code."], ["🙈🏃", "Hiders get a head start to hide inside the zone."], ["🗺️📍⏱️", "Hunters see each hider's last seen spot, updated every ping."], ["🔦🙋", "Hunter close to a hider? Tap CATCH. Survive till time ends to win."]]}, "ls:mrx": {"o": "One person is Mr. X and runs. Everyone else chases.", "s": [["📱📱📱🔢", "Everyone joins with the code. The host picks Mr. X."], ["🏃🎩", "Mr. X gets a head start and sees every detective live."], ["🕵️📍", "Detectives only see Mr. X at each reveal."], ["🙌🔦", "Within about 40 m? Tap CATCH. Time ends first? Mr. X escapes."]]}, "ls:out": {"o": "One hides. Whoever finds them squeezes in too. Last one out loses.", "s": [["📱📱📱🔢", "Everyone joins with the code. The host picks one hider."], ["🙈🏃", "The hider gets a head start."], ["🔥🧊", "Seekers get a hot / cold hint every ping."], ["🤫👥", "Found them? Tap I FOUND THEM and quietly hide with them. Last seeker loses."]]}, "ls:assassin": {"o": "Secretly get your target to hold your object.", "s": [["📱🔢🤫", "Everyone joins. You each get a secret target and an object (a pen, a spoon…)."], ["✍️🤝", "Get your target to take the object from you when nobody's watching."], ["✅🎯", "Tap I GOT THEM. They confirm. You get their target next."], ["🏆", "Last one standing wins."]]}, "ls:treasure": {"o": "Teams follow clues to real spots. First to finish wins.", "s": [["🎯📍", "The host walks to each spot and adds a clue there."], ["👥🆚👥", "Make teams. Each team gets clues in a different order."], ["📜🧭", "Read the clue, work out the place, walk there."], ["🔓🏁", "Reach the spot to unlock the next clue. First team to finish wins."]]}, "ls:territory": {"o": "Stand in squares to capture them for your team.", "s": [["📱📍👥", "Everyone joins with location on and picks a team."], ["🟦🟥🟩", "The area around the host becomes a grid of squares."], ["🧍🟦", "Stand in a square to capture it. Enemy in it too? Nobody gets it."], ["⏱️🏆", "Time up? Team with the most squares wins."]]}, "ls:photo": {"o": "Snap everything on the list, then vote for the best photos.", "s": [["📱🔢📋", "Everyone joins. The host picks a list and starts."], ["📸⏱️", "Snap a photo of each thing on the list before time ends."], ["🗳️🖼️", "Vote for the best photo of each item (not your own)."], ["1️⃣📸 2️⃣🗳️", "1 point per photo, 2 points per vote. Most points wins."]]}, "ls:spy": {"o": "Everyone knows the place except the spy. Find the spy.", "s": [["📱📱📱🔢", "Everyone joins with the code on their own phone."], ["👀🃏🤫", "Tap your card. You see the place and your role, or that you're the spy."], ["🗣️❓", "Take turns asking each other questions about the place."], ["🗳️🕵️", "Vote the spy out. The spy wins by guessing the place."]]}};
+const HOW={"hgModal": {"o": "Guess the Bollywood name before BOLLYWOOD gets cut.", "s": [["🤖👥", "Cluey picks a movie, song or star. Or a friend types one."], ["_A_ _A", "Vowels are already filled in. Guess the other letters."], ["❌✂️", "Wrong letter? One letter of BOLLYWOOD gets cut."], ["🎉🎬", "Fill the whole name before all 9 are gone."]]}, "blModal": {"o": "Lie about your cards. Get caught and you take the pile.", "s": [["🃏📱🔁", "Deal the cards. Pass the phone. Only look at your own."], ["🂠🂠🗣️", "Put down 1 to 4 cards. Say what they are. Lies allowed!"], ["🚨🤥", "Next player can call BLUFF. Liar takes the pile. Wrong call? You do."], ["🙌🏆", "First one with no cards left wins."]]}, "wlModal": {"o": "Give one clue. Your team turns the dial to the target.", "s": [["🔮🎯", "The Psychic secretly sees the target on the dial."], ["❄️↔️🔥", "Two ideas sit at the ends, like Cold and Hot."], ["💬", "The Psychic gives ONE clue that fits that spot."], ["🎛️⭐", "The team turns the dial. Closer = more points."]]}, "joModal": {"o": "Everyone gives one-word clues. Matching clues get cancelled.", "s": [["🙈", "One player guesses. They look away."], ["✍️1️⃣", "Everyone else secretly writes ONE word."], ["🚫🟰", "Same clue as someone else? Both get cancelled."], ["🤔✅", "The guesser sees what's left and gets one guess."]]}, "ls:zombie": {"o": "Zombies bite humans to turn them. Humans try to survive.", "s": [["📱📱📱🔢", "Everyone joins with the code on their own phone, outdoors."], ["🧟🙂", "One player is the zombie. Humans get a head start to run."], ["🧟👉🙂", "Zombies get within 15 m and tap BITE. Bitten humans become zombies."], ["⏱️🏆", "Any human left when time's up? Humans win."]]}, "ls:ctf": {"o": "Steal the other team's flag and bring it home.", "s": [["🩷💙", "Split into two teams. Each has a flag on the map."], ["🚶🚩", "Walk to their flag and tap GRAB."], ["🏃🏠", "Carry it back to your base to score a point."], ["🚨👋", "Enemy has your flag? Get close and TAG them. It goes back."]]}, "ls:potato": {"o": "Pass the potato before it blows up.", "s": [["🥔📱", "One random player starts with the hot potato."], ["🚶‍♂️👉🙂", "Get within 15 m of someone and tap PASS."], ["⏳💥", "It blows at a secret moment. Holder loses a life."], ["❤️🏆", "Last one with lives left wins."]]},"imModal": {"o": "Everyone gets the same word except one faker. Find the faker.", "s": [["📱🔁👥", "Pass the phone. Each person taps to see their secret word."], ["🍕🍕🍕🕵️", "Everyone has the same word. The Imposter has a different word, or none."], ["💬➡️💬", "Go round. Each person says ONE word about their word. Don't make it too easy!"], ["🗳️👉🕵️", "Vote who's faking. Catch the Imposter and everyone else wins."]]}, "rmModal": {"o": "Secret roles. The Mantri has to guess who the Chor is.", "s": [["📱🔁🤫", "Pass the phone. Each person secretly sees their role."], ["👑🧐🦹👮", "Roles: Raja 1000, Mantri 800, Chor 0, Sipahi 500 points."], ["🧐❓🦹", "Raja and Mantri say who they are. Mantri points at the Chor."], ["✅💰 ❌🦹", "Right guess, Mantri keeps 800. Wrong, the Chor takes it."]]}, "tbModal": {"o": "Make your team guess the word without saying the banned words.", "s": [["👥🆚👥", "Make two teams. Just 2 of you? Take turns describing."], ["🗣️🚫📝", "Describe the big word. Don't say it, or the red words under it."], ["🙋✅", "Your team shouts guesses. Got it? Tap ✓ for the next card."], ["🚨⏰🏆", "Said a banned word? The other team hits TABOO. Most cards wins."]]}, "npModal": {"o": "One letter. Fill a Name, Place, Animal and Thing that start with it.", "s": [["🔤 R", "The app picks a letter. Say it's R."], ["🙋🗺️🐘📦", "Write a Name, Place, Animal, Thing: Rahul, Rome, Rabbit, Ring."], ["📱🔁⏱️", "Pass the phone. Each person types theirs before the timer ends."], ["🔟5️⃣0️⃣", "Unique answer 10, same as someone 5, blank 0. Tap ✗ on fake ones."]]}, "pcModal": {"o": "Draw the secret word. Others guess it.", "s": [["🤫🖍️", "The artist secretly sees a word."], ["✏️📱", "They draw it on the phone. No letters or numbers!"], ["🙋🗣️⏱️", "Everyone shouts guesses before time runs out."], ["👆🏆", "Tap who got it. The artist and the guesser both score."]]}, "tdModal": {"o": "Spin the bottle, then pick Truth or Dare.", "s": [["🍾🌀", "Tap to spin the bottle."], ["👉🙋", "Whoever it points at is up."], ["🤔💪", "They pick Truth or Dare. The app gives them one."], ["➕1️⃣ ➕2️⃣", "Truth done +1, dare done +2. Skip it and you get the 🐔."]]}, "bmModal": {"o": "Say a word that fits and pass the bomb before it blows.", "s": [["💣🍎", "The bomb shows a category, like Fruits."], ["🗣️🍌➡️", "Say one that fits, tap PASS and hand the phone on."], ["⏳❓", "The timer is secret. It can blow any second!"], ["💥💔", "Holding it when it blows? You lose a life. Last one left wins."]]}, "ttModal": {"o": "Say 2 truths and 1 lie. Others guess the lie.", "s": [["🗣️✅✅❌", "One person says three things about themselves. One is a lie."], ["🤔🗳️", "Everyone else secretly picks which one is the lie."], ["🎯➕1️⃣", "Spot the lie, +1. The teller gets +1 for each person fooled."]]}, "tmModal": {"o": "Housie! Mark the called numbers and finish a pattern first.", "s": [["🎟️📱", "Everyone gets a ticket, on this phone or their own."], ["📢🔢", "Numbers 1 to 90 are called out. Mark yours."], ["5️⃣➖🔲", "Patterns: Early Five, Top/Middle/Bottom line, Four Corners."], ["🙋🏆", "Done a pattern? Claim it first. Full House wins the game!"]]}, "mfModal": {"o": "The Mafia hide in the village. Vote them out before they win.", "s": [["📱🔁🤫", "Pass the phone. Everyone secretly sees their role."], ["🌙🔪💉🔍", "Night: Mafia pick someone, Doctor saves one, Detective checks one."], ["☀️🗣️🗳️", "Day: talk it out and vote one person out."], ["🏘️🏆", "Village wins when all Mafia are out. Mafia win if they equal the village."]]}, "c4Modal": {"o": "Get 4 of your discs in a row.", "s": [["🔴🟡⬇️", "Take turns dropping a disc into any column."], ["🔴🔴🔴🔴", "Four in a row wins: across, down or slanting."], ["👫🤖", "Play a friend on one phone, or play Cluey."]]}, "dxModal": {"o": "Draw lines. Close a box to own it.", "s": [["•—•", "Take turns drawing one line between two dots."], ["⬜✅🔁", "Close the 4th side of a box? It's yours. Go again."], ["🏁🏆", "Board full? Most boxes wins."]]}, "rxModal": {"o": "Tap faster than your friend when it turns green.", "s": [["📱↔️👫", "Put the phone flat. One player at each end."], ["⏳🟢👆", "Wait for your side to turn green, then tap fast!"], ["🚫👆", "Tap too early and your friend gets the point."]]}, "wcModal": {"o": "Your word must start with the last letter of the previous word.", "s": [["🍎➡️🥚", "Apple ends in E, so next is Egg."], ["⏱️⌨️", "Type yours before the timer ends."], ["🔁🚫💔", "No repeats. Too slow or stuck? You lose a life."]]}, "fbModal": {"o": "Same names, 3 rounds: describe, one word, then act.", "s": [["✍️🥣", "Everyone secretly adds famous names to the bowl."], ["👥🆚👥", "Make two teams. Just 2 of you? One each."], ["1️⃣🗣️ 2️⃣☝️ 3️⃣🎭", "Round 1 describe, Round 2 one word, Round 3 act it out."], ["🏆", "Most names guessed across all rounds wins."]]}, "txModal": {"o": "Tic tac toe. Ultimate mode has 9 small boards.", "s": [["❌⭕❌", "Classic: get 3 in a row."], ["🔲🔲🔲", "Ultimate: 9 small boards inside one big board."], ["👉🔲", "The square you pick tells your rival which board to play next."], ["🏆", "Win small boards to get 3 in a row on the big one."]]}, "mxModal": {"o": "Flip two cards. Find all the matching pairs.", "s": [["🂠🂠👆", "Tap two cards to flip them."], ["🐯🐯✅", "Same picture? They stay open."], ["🐯🦁🔄", "Not a match? They flip back. Remember where they were!"], ["⏱️🏆", "Solo: beat your best time. With friends: most pairs wins."]]}, "huModal": {"o": "Phone on your forehead. Friends give clues, you guess.", "s": [["📱🙆", "Hold the phone on your forehead, screen facing out."], ["🗣️🚫", "Friends give clues without saying the word."], ["⬇️✅ ⬆️⏭️", "Got it? Tilt down. Want to skip? Tilt up."]]}, "nhModal": {"o": "Done it? Put a finger down.", "s": [["🖐️🖐️", "Everyone holds up their fingers."], ["📣🃏", "Someone reads the card out loud."], ["👇😳", "Done it? Put a finger down. No need to explain."], ["✊❌", "No fingers left? You're out."]]}, "chModal": {"o": "Act out the movie. No talking!", "s": [["🤫🎬", "One person secretly sees a movie name."], ["🎭🤐", "They act it out. No talking, no lip-sync!"], ["🙋⏱️", "Everyone else guesses before time runs out."], ["🏆 😬", "Guessed? Both score. Time out? The actor does a dare."]]}, "mlModal": {"o": "Vote who in the group fits the question best.", "s": [["❓😂", "A question pops up: Most likely to be late?"], ["🤫🗳️", "Everyone secretly votes for one person."], ["👥✅", "Vote with the majority and you score."]]}, "wkModal": {"o": "Guess what your friend picked.", "s": [["🙋🤫", "One person secretly picks their answer."], ["🤔👥", "Everyone else guesses what they picked."], ["✅➕1️⃣🔁", "Right guess +1. Then the next person picks."]]}, "totModal": {"o": "Deep questions. Answer honestly. No winners.", "s": [["🃏", "Take turns drawing a question card."], ["💭🗣️", "Answer honestly. Others can ask follow-ups."], ["♾️💛", "No scores. Play as long as you like."]]}, "s7Modal": {"o": "Bet if two dice add up to under 7, 7 or over 7.", "s": [["🎲🎲", "Two dice will roll."], ["⬇️7️⃣⬆️", "Bet: under 7, exactly 7, or over 7."], ["✅🪙 ❌😈", "Right? You win chips. Wrong? Do a dare or confess."]]}, "akModal": {"o": "Sing a song that starts with the last letter of the last song.", "s": [["🎤🎶", "Sing a Hindi film song."], ["🔤➡️🎤", "Next song starts with the last letter of that song."], ["⏱️🔁🚫", "Beat the clock. No repeats!"]]}, "dcModal": {"o": "Give the answer nobody else thinks of.", "s": [["❓", "A prompt shows up, like Name a Bollywood actor."], ["🙅‍♂️🌟", "Skip the obvious one. Everyone will say that!"], ["✍️✍️✍️", "Give up to 3 answers. Your rarest one scores."]]}, "oooModal": {"o": "Four things. Tap the one that doesn't belong.", "s": [["🍎🍌🍇🚗", "Four things show up. Three go together."], ["👆🚗", "Tap the odd one out."], ["⚡🏆", "Faster answers score more."]]}, "bosModal": {"o": "Pick which is bigger, or smaller.", "s": [["🐘🆚🐭", "Two things show up."], ["👆⬆️", "Pick the bigger one (or smaller, when asked)."], ["❤️❤️❤️🔥", "3 lives. Keep your streak going!"]]}, "mpModal": {"o": "Match each song to its movie.", "s": [["🎵⬅️ ➡️🎬", "Songs on the left, movies on the right."], ["👆🎵👆🎬", "Tap a song, then the movie it's from."], ["✨🏆", "No mistakes? Bonus points!"]]}, "anaModal": {"o": "Unjumble the letters to make the word.", "s": [["🔤🌀", "A word shows up with mixed-up letters."], ["👆👆👆", "Tap the letters in the right order."], ["⏱️❤️❤️❤️", "Beat the timer. 3 lives, endless words."]]}, "ppModal": {"o": "Everyone solves a puzzle. Fewest guesses wins.", "s": [["👥➕", "Add all the players."], ["📱🔁🤫", "Pass the phone. Each person solves their own puzzle."], ["🏆👑", "Fewer guesses and hints = more points. Top score wins."]]}, "hcModal": {"o": "Throw a number 1 to 6. Same number = OUT!", "s": [["🪙🔢", "Toss: call odd or even, both throw a number. Winner picks bat or bowl."], ["✊🆚✊", "Batter and bowler throw a number 1 to 6 at the same time."], ["4️⃣🆚2️⃣➕4️⃣", "Different numbers? The batter scores their number."], ["3️⃣🆚3️⃣☝️", "Same number? OUT! Then the other side chases."]]}, "ls:classic": {"o": "Real hide and seek. Hunters only see where you were last seen.", "s": [["📱📱📱🔢", "Everyone opens it on their own phone and joins with the 4-letter code."], ["🙈🏃", "Hiders get a head start to hide inside the zone."], ["🗺️📍⏱️", "Hunters see each hider's last seen spot, updated every ping."], ["🔦🙋", "Hunter close to a hider? Tap CATCH. Survive till time ends to win."]]}, "ls:mrx": {"o": "One person is Mr. X and runs. Everyone else chases.", "s": [["📱📱📱🔢", "Everyone joins with the code. The host picks Mr. X."], ["🏃🎩", "Mr. X gets a head start and sees every detective live."], ["🕵️📍", "Detectives only see Mr. X at each reveal."], ["🙌🔦", "Within about 40 m? Tap CATCH. Time ends first? Mr. X escapes."]]}, "ls:out": {"o": "One hides. Whoever finds them squeezes in too. Last one out loses.", "s": [["📱📱📱🔢", "Everyone joins with the code. The host picks one hider."], ["🙈🏃", "The hider gets a head start."], ["🔥🧊", "Seekers get a hot / cold hint every ping."], ["🤫👥", "Found them? Tap I FOUND THEM and quietly hide with them. Last seeker loses."]]}, "ls:assassin": {"o": "Secretly get your target to hold your object.", "s": [["📱🔢🤫", "Everyone joins. You each get a secret target and an object (a pen, a spoon…)."], ["✍️🤝", "Get your target to take the object from you when nobody's watching."], ["✅🎯", "Tap I GOT THEM. They confirm. You get their target next."], ["🏆", "Last one standing wins."]]}, "ls:treasure": {"o": "Teams follow clues to real spots. First to finish wins.", "s": [["🎯📍", "The host walks to each spot and adds a clue there."], ["👥🆚👥", "Make teams. Each team gets clues in a different order."], ["📜🧭", "Read the clue, work out the place, walk there."], ["🔓🏁", "Reach the spot to unlock the next clue. First team to finish wins."]]}, "ls:territory": {"o": "Stand in squares to capture them for your team.", "s": [["📱📍👥", "Everyone joins with location on and picks a team."], ["🟦🟥🟩", "The area around the host becomes a grid of squares."], ["🧍🟦", "Stand in a square to capture it. Enemy in it too? Nobody gets it."], ["⏱️🏆", "Time up? Team with the most squares wins."]]}, "ls:photo": {"o": "Snap everything on the list, then vote for the best photos.", "s": [["📱🔢📋", "Everyone joins. The host picks a list and starts."], ["📸⏱️", "Snap a photo of each thing on the list before time ends."], ["🗳️🖼️", "Vote for the best photo of each item (not your own)."], ["1️⃣📸 2️⃣🗳️", "1 point per photo, 2 points per vote. Most points wins."]]}, "ls:spy": {"o": "Everyone knows the place except the spy. Find the spy.", "s": [["📱📱📱🔢", "Everyone joins with the code on their own phone."], ["👀🃏🤫", "Tap your card. You see the place and your role, or that you're the spy."], ["🗣️❓", "Take turns asking each other questions about the place."], ["🗳️🕵️", "Vote the spy out. The spy wins by guessing the place."]]}};
 let htpN=0,htpI=0;
 function htpShow(id){if(id==="lsModal"&&typeof lsV==="function"&&LSV[lsV()])HTP.lsModal=LSV[lsV()].htp;const ov=$(id);if(!ov||!HTP[id])return;htpFor=id;
  const key=id==="lsModal"?"ls:"+lsV():id,H=HOW[key]||{o:"",s:HTP[id].map((t,i)=>[["1️⃣","2️⃣","3️⃣","4️⃣"][i]||"👉",t])};
@@ -7226,10 +7451,10 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
 /* ===== v89 · Games tab, quick search, sidebar, Me ===== */
 const GAMES=[
  ["oooCard","quiz",["solo"],"1","odd one out logic"],["bosCard","quiz",["solo"],"1","bigger smaller higher lower numbers"],["mpCard","quiz",["solo"],"1","match pair songs movies"],["anaCard","quiz",["solo"],"1","anagram scramble letters word"],
- ["dcCard","quiz",["party","two"],"2+","deep cut rare answer"],["akCard","quiz",["party","solo","two"],"1+","antakshari songs music bollywood"],["mxCard0","quiz",["solo","duel","two"],"1-2","memory match pairs cards"],["s7Card","quiz",["solo"],"1","7 up 7 down seven dice chips luck"],
- ["ppCard","party",["quiz","two"],"2+","pass play battle quiz"],["imCard0","party",["two"],"2+","imposter spy word fake"],["chCard0","party",["two"],"2+","dumb charades act movies"],["tbCard0","party",["two"],"2+","taboo words describe"],["huCard0","party",["two"],"2+","heads up forehead guess"],["pcCard0","party",["two"],"2+","pictionary draw sketch"],["npCard0","party",["two","solo"],"1+","name place animal thing letter"],["fbCard0","party",["two"],"2+","fishbowl names celebrity"],["wcCard0","party",["two"],"2+","word chain letter"],["bmCard0","party",["two"],"2+","pass the bomb hot potato timer"],["ttCard0","party",["two"],"2+","two truths lie"],["tdCard0","party",["two"],"2+","truth or dare bottle"],["nhCard0","party",["two"],"2+","never have i ever fingers"],["wkCard0","party",["two"],"2+","who knows you better friends"],["totCard0","party",["two"],"2+","train of thought deep talk questions"],["mlCard0","party",[],"3+","most likely to vote"],["tmCard0","party",[],"3+","tambola housie bingo numbers"],["rmCard0","party",[],"4","raja mantri chor sipahi"],["mfCard0","party",[],"5+","mafia werewolf night"],
+ ["dcCard","quiz",["party","two"],"2+","deep cut rare answer"],["akCard","quiz",["party","solo","two"],"1+","antakshari songs music bollywood"],["mxCard0","quiz",["solo","duel","two"],"1-2","memory match pairs cards"],["s7Card","quiz",["solo"],"1","7 up 7 down seven dice chips luck"],["hgCard0","quiz",["solo","two"],"1-2","hangman bollywood movie song star letters"],
+ ["ppCard","party",["quiz","two"],"2+","pass play battle quiz"],["imCard0","party",["two"],"2+","imposter spy word fake"],["chCard0","party",["two"],"2+","dumb charades act movies"],["tbCard0","party",["two"],"2+","taboo words describe"],["huCard0","party",["two"],"2+","heads up forehead guess"],["pcCard0","party",["two"],"2+","pictionary draw sketch"],["npCard0","party",["two","solo"],"1+","name place animal thing letter"],["fbCard0","party",["two"],"2+","fishbowl names celebrity"],["wcCard0","party",["two"],"2+","word chain letter"],["bmCard0","party",["two"],"2+","pass the bomb hot potato timer"],["ttCard0","party",["two"],"2+","two truths lie"],["tdCard0","party",["two"],"2+","truth or dare bottle"],["nhCard0","party",["two"],"2+","never have i ever fingers"],["wkCard0","party",["two"],"2+","who knows you better friends"],["totCard0","party",["two"],"2+","train of thought deep talk questions"],["mlCard0","party",[],"3+","most likely to vote"],["blCard0","party",["two"],"2-6","bluff cheat cards lie"],["wlCard0","party",["two"],"2+","wavelength psychic dial spectrum mind"],["joCard0","party",["two"],"3+","just one clues coop word team"],["tmCard0","party",[],"3+","tambola housie bingo numbers"],["rmCard0","party",[],"4","raja mantri chor sipahi"],["mfCard0","party",[],"5+","mafia werewolf night"],
  ["c4Card0","duel",["two"],"2","connect four 4"],["txCard0","duel",["two"],"2","tic tac toe ultimate xo"],["dxCard0","duel",["two"],"2","dots boxes"],["rxCard0","duel",["two"],"2","reaction duel fastest finger"],["hcCard0","duel",["two","solo"],"1-2","hand cricket odd even bat bowl"],
- ["lsCard0","live",["two"],"2+","last seen hide seek map gps"],["mrxCard0","live",[],"3+","mr x chase detectives gps"],["outCard0","live",[],"3+","last one out sardines hide"],["asCard0","live",[],"3+","assassin target"],["thCard0","live",["two"],"2+","treasure hunt clues"],["twCard0","live",["two"],"2+","territory wars capture squares"],["phCard0","live",["two"],"2+","photo hunt camera snap"],["spCard0","live",[],"3+","spyfall spy place location"]
+ ["lsCard0","live",["two"],"2+","last seen hide seek map gps"],["mrxCard0","live",[],"3+","mr x chase detectives gps"],["outCard0","live",[],"3+","last one out sardines hide"],["asCard0","live",[],"3+","assassin target"],["thCard0","live",["two"],"2+","treasure hunt clues"],["twCard0","live",["two"],"2+","territory wars capture squares"],["phCard0","live",["two"],"2+","photo hunt camera snap"],["spCard0","live",[],"3+","spyfall spy place location"],["zbCard0","live",[],"3+","zombie tag chase bite gps"],["cfCard0","live",[],"4+","capture the flag ctf teams gps"],["hpCard0","live",[],"3+","hot potato pass gps bomb"]
 ].filter(g=>$(g[0]));
 const GSEC=[["quiz","🧠","Guess & quiz","Quick brain games, solo or with friends"],["party","🎉","Party games","Pass one phone around the room"],["duel","⚔️","1 vs 1","Face off on one phone"],["live","📍","Live games","Everyone on their own phone, out in the real world"]];
 const GCHIP=[["all","All"],["fav","★ Favourites"],["quiz","🧠 Guess & quiz"],["party","🎉 Party"],["duel","⚔️ 1 vs 1"],["live","📍 Live"],["solo","🎯 Solo"],["two","👫 Just 2 of us"]];
@@ -7388,13 +7613,13 @@ function navReturn(){if(!navRet||$("home").hidden||curTab!==navRet.tab)return;co
 // phone / browser back button closes the open game or popup
 const NAV={stack:[],skip:0,popping:false};
 function navWatch(el){let was=el.hidden;new MutationObserver(()=>{const now=el.hidden;if(now===was)return;was=now;
-  if(!now){NAV.stack=NAV.stack.filter(x=>x!==el);NAV.stack.push(el);try{history.pushState({clu:NAV.stack.length},"")}catch(e){}}
+  if(!now){NAV.stack=NAV.stack.filter(x=>x!==el);NAV.stack.push(el);if(NAV.ignore>0)NAV.pend=(NAV.pend||0)+1;else if(NAV.skip>0)NAV.skip--;else try{history.pushState({clu:NAV.stack.length},"")}catch(e){}}
   else{const i=NAV.stack.indexOf(el);if(i>=0){NAV.stack.splice(i,1);if(NAV.popping)NAV.popping=false;else NAV.skip++;clearTimeout(NAV.t);NAV.t=setTimeout(()=>{if(NAV.skip>0){const n=NAV.skip;NAV.skip=0;NAV.ignore=(NAV.ignore||0)+1;try{history.go(-n)}catch(e){}}},0)}
    if(el.id==="game"||el.classList.contains("fullgame")||el.id==="lsModal")setTimeout(navReturn,60)}
  }).observe(el,{attributes:true,attributeFilter:["hidden"]})}
 document.querySelectorAll(".overlay").forEach(el=>{if(!["aiLoad","landing","lsSplash"].includes(el.id))navWatch(el)});
 navWatch($("game"));navWatch($("qk"));
-window.addEventListener("popstate",()=>{if(NAV.ignore>0){NAV.ignore--;return}
+window.addEventListener("popstate",()=>{if(NAV.ignore>0){NAV.ignore--;if(!NAV.ignore&&NAV.pend){const k=NAV.pend;NAV.pend=0;for(let i=0;i<k;i++)try{history.pushState({clu:NAV.stack.length},"")}catch(e){}}return}
  const open=navOpenList();const top=open[open.length-1];if(!top)return;NAV.popping=true;navCloseEl(top);
  if(!top.hidden){NAV.popping=false;try{history.pushState({clu:NAV.stack.length},"")}catch(e){}}});
 // Esc on the guessing screen and the result card
@@ -7496,8 +7721,8 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest(".sc");if(b&&su
 document.addEventListener("keydown",e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(!$("landing").hidden){if(e.key==="Enter"&&lPick&&e.target.id!=="lName"){e.preventDefault();choosePlayer(lPick)}return}
- const modal=["settings","dailyDone","chalModal","chalIn","imModal","rmModal","tbModal","npModal","pcModal","tdModal","bmModal","ttModal","tmModal","mfModal","c4Modal","dxModal","rxModal","wcModal","fbModal","txModal","mxModal","lsModal","hcModal","huModal","nhModal","chModal","mlModal","wkModal","totModal","s7Modal","akModal","dcModal","oooModal","bosModal","mpModal","anaModal","ppModal"].find(id=>!$(id).hidden);
- if(modal){if(e.key==="Escape"){if(modal==="settings")closeSettings();else if(modal==="oooModal")oooClose();else if(modal==="bosModal")bosClose();else if(modal==="mpModal")mpClose();else if(modal==="anaModal")anaClose();else if(modal==="dcModal")dcClose();else if(modal==="akModal")akClose();else if(modal==="s7Modal")s7Close();else if(modal==="totModal")totClose();else if(modal==="wkModal")wkClose();else if(modal==="mlModal")mlClose();else if(modal==="chModal")chClose();else if(modal==="nhModal")nhClose();else if(modal==="huModal")huClose();else if(modal==="hcModal")hcClose();else if(modal==="lsModal")lsClose();else if(modal==="mxModal")mxClose();else if(modal==="txModal")txClose();else if(modal==="fbModal")fbClose();else if(modal==="wcModal")wcClose();else if(modal==="rxModal")rxClose();else if(modal==="dxModal")dxClose();else if(modal==="c4Modal")c4Close();else if(modal==="mfModal")mfClose();else if(modal==="tmModal")tmClose();else if(modal==="ttModal")ttClose();else if(modal==="bmModal")bmClose();else if(modal==="tdModal")tdClose();else if(modal==="pcModal")pcClose();else if(modal==="npModal")npClose();else if(modal==="tbModal")tbClose();else if(modal==="rmModal")rmClose();else if(modal==="imModal")imClose();else if(modal==="ppModal"){if(!$("ppSetup").hidden)ppClose()}else $(modal).hidden=true}return}
+ const modal=["settings","dailyDone","chalModal","chalIn","imModal","rmModal","tbModal","npModal","pcModal","tdModal","bmModal","ttModal","tmModal","mfModal","c4Modal","dxModal","rxModal","wcModal","fbModal","txModal","mxModal","lsModal","hcModal","hgModal","blModal","wlModal","joModal","huModal","nhModal","chModal","mlModal","wkModal","totModal","s7Modal","akModal","dcModal","oooModal","bosModal","mpModal","anaModal","ppModal"].find(id=>!$(id).hidden);
+ if(modal){if(e.key==="Escape"){if(modal==="settings")closeSettings();else if(modal==="oooModal")oooClose();else if(modal==="bosModal")bosClose();else if(modal==="mpModal")mpClose();else if(modal==="anaModal")anaClose();else if(modal==="dcModal")dcClose();else if(modal==="akModal")akClose();else if(modal==="s7Modal")s7Close();else if(modal==="totModal")totClose();else if(modal==="wkModal")wkClose();else if(modal==="mlModal")mlClose();else if(modal==="chModal")chClose();else if(modal==="nhModal")nhClose();else if(modal==="huModal")huClose();else if(modal==="joModal")joClose();else if(modal==="wlModal")wlClose();else if(modal==="blModal")blClose();else if(modal==="hgModal")hgClose();else if(modal==="hcModal")hcClose();else if(modal==="lsModal")lsClose();else if(modal==="mxModal")mxClose();else if(modal==="txModal")txClose();else if(modal==="fbModal")fbClose();else if(modal==="wcModal")wcClose();else if(modal==="rxModal")rxClose();else if(modal==="dxModal")dxClose();else if(modal==="c4Modal")c4Close();else if(modal==="mfModal")mfClose();else if(modal==="tmModal")tmClose();else if(modal==="ttModal")ttClose();else if(modal==="bmModal")bmClose();else if(modal==="tdModal")tdClose();else if(modal==="pcModal")pcClose();else if(modal==="npModal")npClose();else if(modal==="tbModal")tbClose();else if(modal==="rmModal")rmClose();else if(modal==="imModal")imClose();else if(modal==="ppModal"){if(!$("ppSetup").hidden)ppClose()}else $(modal).hidden=true}return}
  if(!$("result").hidden){if(e.key==="Enter"){e.preventDefault();newRound()}return}
  if($("game").hidden)return;
  let k=null;
@@ -9877,15 +10102,16 @@ let LS={code:null,st:null,poll:null,clock:null,watch:null,pos:null,geo:null,map:
 const LS_IT={ghost:["👻","Ghost","Your next 2 pings stay hidden"],decoy:["🎭","Decoy","Your next ping shows a fake spot"],radar:["📡","Radar","See every hider live for 20 sec"],fast:["⚡","Fast pings","Hiders ping every 15 sec for 3 min"]};
 const LSV={"classic": {"t": "Last Seen", "c": "#18A999", "d": "Real-life hide and seek. Hiders get a head start to hide nearby. Hunters see them on a live map, but only where each hider was <b>last seen</b>, refreshed every ping. Grab power-ups, stay in the zone, and survive till time runs out.", "htp": ["Everyone opens Last Seen on their own phone. One person creates a game, friends join with the 4-letter code. Outdoors uses GPS; inside one building, pick Indoor mode and tap your floor and spot instead.", "Pick hunters and hiders. Hiders get a head start to hide inside the zone. Hunters only see where each hider was LAST SEEN, updated every ping.", "Walk to power-ups to grab them. Hunters: get close and tap CATCH. Survive till the timer ends and hiders win."]}, "mrx": {"t": "Mr. X", "c": "#6C5CE7", "d": "One player is <b>Mr. X</b> and runs. Everyone else is a detective. Mr. X sees every detective live, but detectives only see where Mr. X was <b>last seen</b>, revealed every few minutes. Catch Mr. X before time runs out.", "htp": ["Everyone opens Mr. X on their own phone and joins with the code. The host taps one player to make them Mr. X.", "Mr. X gets a head start and sees every detective live. Detectives only see Mr. X's spot at each reveal.", "Get within about 40 m and tap CATCH. If time runs out first, Mr. X escapes."]}, "out": {"t": "Last One Out", "c": "#FF9F43", "d": "One player hides. Everyone else searches, getting a hot or cold hint every ping. Find the hider? Quietly <b>squeeze in and hide with them</b>. The last seeker still searching loses.", "htp": ["Everyone joins on their own phone. The host taps one player to be the hider. Everyone else is a seeker.", "The hider gets a head start. Seekers get a 🔥 hot / 🧊 cold hint every ping. Outdoors uses GPS; in one building, tap your floor and spot.", "Found them? Tap I FOUND THEM and hide with them, quietly. The last seeker left is the last one out."]}, "assassin": {"t": "Assassin", "c": "#FF4B3E", "d": "Everyone secretly gets a <b>target</b> and a silly <b>weapon</b> like a spoon. Get your target to take it from your hand when nobody's watching. Take them out and you inherit their target. Last one standing wins. Can run for days.", "htp": ["Everyone joins with the code. When the host starts, you each get a secret target and a weapon (a spoon, a pen…). Tell nobody.", "Get your target to take the weapon from your hand, or tag them with it, when nobody else is watching. Then tap I GOT THEM; they confirm.", "You get their target and weapon. Last one standing wins. If time runs out, most kills wins."]}, "treasure": {"t": "Treasure Hunt", "c": "#FFC53D", "d": "The host hides clue spots around you and writes a clue for each. Teams race through them in a different order. Reach a spot (GPS) or find the <b>code word</b> written there to unlock the next clue. First team to finish wins.", "htp": ["The host is the game master: walk to each spot and add a clue there (or write a code word on paper at each spot).", "Split into teams. Each team gets the clues in a different order. Read the clue and work out where to go.", "Reach the spot (or type the code word you find there) to unlock the next clue. First team through all clues wins."]}, "territory": {"t": "Territory Wars", "c": "#4D7CFE", "d": "The area around you becomes a grid of squares. Stand inside a square for 30 seconds to <b>capture it</b> for your team. Enemies inside block you. Steal theirs back. Most squares when time runs out wins.", "htp": ["Everyone joins with location on and picks a team. The host starts, and the area around them becomes a grid of squares.", "Stand in a square to capture it for your team. If an enemy is in the same square, nobody captures it.", "Steal squares from other teams. When time runs out, the team with the most squares wins."]}, "photo": {"t": "Photo Hunt", "c": "#FF6FB5", "d": "Everyone gets the same list, like 'a red car' or 'the weirdest thing in the fridge'. <b>Snap them all</b> before time's up. Then everyone votes for the best photo of each one. 1 point per photo, 2 per vote.", "htp": ["Everyone joins with the code on their own phone. The host picks a list and starts.", "Snap a photo for each thing on the list before the timer ends. You can retake any photo.", "Then vote for the best photo of each item (not your own). 1 point per photo, 2 points per vote."]}};
 LSV.spy={"t": "Spyfall", "c": "#2D3436", "d": "Everyone gets the same secret place, like a <b>Mumbai local train</b>, and a role there. Except the spy, who has no idea. Take turns asking each other questions. Catch the spy before time runs out, or before they work out the place.", "htp": ["Everyone joins on their own phone. When the host starts, tap your card (don't let others see it). You'll see the secret place and your role, or that you're the spy.", "Take turns asking one person a question about the place. Answer so your team knows you know it, without giving it away to the spy.", "Anyone can call a vote. Catch the spy and they get one last guess at the place. The spy can also guess the place any time to win."]};
+Object.assign(LSV,{"zombie": {"t": "Zombie Tag", "c": "#5BBF3A", "d": "Real-life tag with a twist. One player starts as a <b>zombie</b>. Get bitten and you turn into one too. Zombies only sense humans within 150 m. Humans win if anyone is still human when time runs out.", "htp": ["Everyone joins on their own phone, outdoors. One person is the zombie (tap them in the lobby, or we pick at random).", "Humans get a head start to run. Then zombies hunt. Get within 15 m of a human and tap BITE. They turn into a zombie too.", "Humans see how close the nearest zombie is. Survive until the timer ends and the humans win. Bite everyone and the zombies win."]}, "ctf": {"t": "Capture the Flag", "c": "#FF9F43", "d": "Two teams, two flags on the map. Sneak to the other team's flag, <b>grab it</b> and carry it back to your base. Get tagged on the way and the flag goes back. First to the target wins.", "htp": ["Everyone joins on their own phone, outdoors. Split into Pink and Blue teams. Each team gets a flag base on the map.", "Walk to the other team's flag (within 15 m) and tap GRAB. Then run it back to your own base to score.", "If an enemy has YOUR flag, get within 15 m and tap TAG. They drop it and must touch their own base before playing again. First team to the target wins."]}, "potato": {"t": "Hot Potato", "c": "#FF4B3E", "d": "Someone is holding a <b>hot potato</b> with a secret timer. Walk up to another player and pass it before it blows! Get caught holding it and you lose a life. Last one standing wins.", "htp": ["Everyone joins on their own phone, outdoors. One random player starts with the potato.", "Holding it? Get within 15 m of someone and tap PASS. No passing straight back!", "The potato blows at a random moment. Whoever holds it loses a life. Run out of lives and you're out. Last one standing (or most lives when time's up) wins."]}});
 function lsV(){return LS.st?LS.st.hunt.settings.variant||"classic":LS.variant||"classic"}
-const LS_CUST=["assassin","treasure","territory","photo","spy"];
+const LS_CUST=["assassin","treasure","territory","photo","spy","zombie","ctf","potato"];
 const LS_TC={t1:["#FF6FB5","Pink","🩷"],t2:["#4D7CFE","Blue","💙"],t3:["#2BD67B","Green","💚"],t4:["#FF9F43","Orange","🧡"]};
-function lsNeedGeo(){const v=lsV(),s=LS.st?LS.st.hunt.settings:{};if(v==="territory")return true;if(v==="treasure")return s.verify!=="code";if(v==="assassin"||v==="photo"||v==="spy")return false;return s.mode!=="indoor"}
+function lsNeedGeo(){const v=lsV(),s=LS.st?LS.st.hunt.settings:{};if(v==="territory"||v==="zombie"||v==="ctf"||v==="potato")return true;if(v==="treasure")return s.verify!=="code";if(v==="assassin"||v==="photo"||v==="spy")return false;return s.mode!=="indoor"}
 const lsDur=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/60000);if(m>=1440)return Math.floor(m/1440)+"d "+Math.floor(m%1440/60)+"h";if(m>=60)return Math.floor(m/60)+"h "+(m%60)+"m";return lsT(ms)};
 const lsX=()=>LS.st?LS.st.hunt.settings.variant==="mrx":LS.variant==="mrx";
 const lsRole=r=>{const v=lsV();if(LS_TC[r])return LS_TC[r][2]+" "+LS_TC[r][1];if(r==="gm")return "🎯 Game master";if(r==="player")return "🙂 Player";
- if(v==="mrx")return r==="hider"?"🎩 Mr. X":"🕵️ Detective";if(v==="out")return r==="hider"?"🫣 Hiding":"🔎 Seeker";return r==="hunter"?"🔦 Hunter":"🙈 Hider"};
-function lsNextRole(r){const v=lsV(),s=LS.st.hunt.settings;if(v==="treasure"||v==="territory"){if(r==="gm")return null;const T=["t1","t2","t3","t4"].slice(0,s.teams);return T[(T.indexOf(r)+1)%T.length]}
+ if(v==="zombie")return r==="zombie"?"🧟 Zombie":"🙂 Human";if(v==="mrx")return r==="hider"?"🎩 Mr. X":"🕵️ Detective";if(v==="out")return r==="hider"?"🫣 Hiding":"🔎 Seeker";return r==="hunter"?"🔦 Hunter":"🙈 Hider"};
+function lsNextRole(r){const v=lsV(),s=LS.st.hunt.settings;if(v==="zombie")return r==="zombie"?"human":"zombie";if(v==="potato")return null;if(v==="treasure"||v==="territory"||v==="ctf"){if(r==="gm")return null;const T=["t1","t2","t3","t4"].slice(0,v==="ctf"?2:s.teams);return T[(T.indexOf(r)+1)%T.length]}
  if(v==="assassin"||v==="photo"||v==="spy")return null;return r==="hunter"?"hider":"hunter"}
 function lsTitle(){const c=LSV[lsV()]||LSV.classic,m=$("lsModal"),b=m.querySelector(".fghead b");if(b)b.textContent=c.t;m.style.setProperty("--lsc",c.c);
  $("lsPickH").textContent=c.t;$("lsPickP").innerHTML=c.d;$("lsTitle").textContent=c.t;$("lsWebP").innerHTML=c.d;return;
@@ -9965,7 +10191,7 @@ function sspNext(){clearTimeout(sspT);const o=SSP_Q.shift(),el=$("lsSplash");if(
 function sspClear(){SSP_Q.length=0;clearTimeout(sspT);sspBusy=false;$("lsSplash").hidden=true}
 $("lsSplash").addEventListener("click",()=>{if($("lsSplash").classList.contains("k-count"))return;sspNext()});
 function lsStartSplash(st){const v=lsV(),r=lsRole(st.me.role),sp=r.indexOf(" "),e=sp>0?r.slice(0,sp):"",n=sp>0?r.slice(sp+1):r;
- const S={spy:["🕵️","Tap your card to see the place. Don't let anyone peek!"],assassin:["🗡️","Your target is waiting. Don't get caught."],photo:["📸","Go snap everything on the list!"],out:[e,st.me.role==="hider"?"Go hide! The seekers are coming.":"Find the hider, then squeeze in with them."],territory:[e,"You're "+n+". Go capture squares!"],treasure:[e,st.me.role==="gm"?"You're running the hunt.":"You're "+n+". Find the first clue!"]}[v];
+ const zm=st.me.role==="zombie";const S={zombie:[zm?"🧟":"🏃",zm?"You're a zombie! Wait for the head start, then hunt.":"RUN! The zombies are coming."],ctf:[e,"You're "+n+". Steal their flag, bring it home!"],potato:["🥔","Don't be holding the potato when it blows!"],spy:["🕵️","Tap your card to see the place. Don't let anyone peek!"],assassin:["🗡️","Your target is waiting. Don't get caught."],photo:["📸","Go snap everything on the list!"],out:[e,st.me.role==="hider"?"Go hide! The seekers are coming.":"Find the hider, then squeeze in with them."],territory:[e,"You're "+n+". Go capture squares!"],treasure:[e,st.me.role==="gm"?"You're running the hunt.":"You're "+n+". Find the first clue!"]}[v];
  lsSplash({count:3,k:"go",e:S?S[0]:e,t:"GO!",s:S?S[1]:"You're the "+n})}
 function lsApply(st){const prev=LS.st;LS.st=st;lsTitle();LS.code=st.hunt.code;LS.off=st.now-Date.now();store.set("ls_code",st.hunt.code);
  if(!LS.poll)LS.poll=setInterval(lsTick,3000);
@@ -10000,12 +10226,16 @@ function lsSetLbl(s){const v=s.variant,T=s.mins>=60?(s.mins/60)+" hr":s.mins+" m
  if(v==="territory")return (s.zone>=1000?s.zone/1000+" km":s.zone+" m")+" area · "+s.teams+" teams · "+T+" · capture in "+s.cap+" sec";
  if(v==="photo")return s.count+" things · "+T+" to snap";
  if(v==="spy")return T+" round · "+(s.spies===2?"2 spies (with 6+ players)":"1 spy");
+ const Z=s.zone>=1000?s.zone/1000+" km":s.zone+" m";
+ if(v==="zombie")return Z+" area · "+T+" · humans get "+s.head+" min head start";
+ if(v==="ctf")return Z+" area · "+T+" · first to "+s.caps+" capture"+(s.caps===1?"":"s");
+ if(v==="potato")return Z+" area · "+T+" · "+s.lives+" li"+(s.lives===1?"fe":"ves")+" each";
  if(v==="out")return (s.mode==="indoor"?"Indoor · floors "+lsFl(-s.base)+" to "+lsFl(s.top):(s.zone>=1000?s.zone/1000+" km":s.zone+" m")+" zone")+" · "+T+" · "+s.head+" min to hide · hint every "+(s.ping<60?s.ping+" s":s.ping/60+" min");
  const pg=s.ping<60?s.ping+" s":s.ping/60+" min";if(s.variant==="mrx")return (s.mode==="indoor"?"Indoor · floors "+lsFl(-s.base)+" to "+lsFl(s.top):(s.zone>=1000?s.zone/1000+" km":s.zone+" m")+" zone")+" · "+s.mins+" min · "+s.head+" min head start · Mr. X revealed every "+pg;
  if(s.mode==="indoor")return "Indoor · floors "+lsFl(-s.base)+" to "+lsFl(s.top)+" · "+s.mins+" min · "+s.head+" min head start · ping every "+(s.ping<60?s.ping+" s":s.ping/60+" min")+" · power-ups "+s.items;return (s.zone>=1000?s.zone/1000+" km":s.zone+" m")+" zone · "+s.mins+" min · "+s.head+" min head start · ping every "+(s.ping<60?s.ping+" s":s.ping/60+" min")+" · power-ups "+s.items}
 function lsRenderLobby(){const st=LS.st,h=st.hunt,s=h.settings,host=st.me.host;lsPushRender();
  $("lsCode").innerHTML=h.code.split("").map(c=>'<span>'+esc(c)+'</span>').join("");lsGeoNote();
- const P=st.players;const nh=P.filter(p=>p.role==="hunter").length,mx=P.find(p=>p.role==="hider");$("lsPlLbl").textContent=lsV()==="out"?"Players · "+P.length+(mx?" · hiding: "+mx.name:" · tap someone to make them the hider"):LS_CUST.includes(lsV())?"Players · "+P.length:lsX()?"Players · "+P.length+(mx?" · Mr. X: "+mx.name:" · tap someone to make them Mr. X"):"Players · "+P.length+" ("+nh+" hunter"+(nh===1?"":"s")+")";
+ const P=st.players;const nh=P.filter(p=>p.role==="hunter").length,mx=P.find(p=>p.role==="hider");$("lsPlLbl").textContent=lsV()==="out"?"Players · "+P.length+(mx?" · hiding: "+mx.name:" · tap someone to make them the hider"):lsV()==="zombie"?"Players · "+P.length+" · tap someone to make them a zombie":LS_CUST.includes(lsV())?"Players · "+P.length:lsX()?"Players · "+P.length+(mx?" · Mr. X: "+mx.name:" · tap someone to make them Mr. X"):"Players · "+P.length+" ("+nh+" hunter"+(nh===1?"":"s")+")";
  $("lsPlist").innerHTML=P.map(p=>{const nx=lsNextRole(p.role),can=(p.me||host)&&nx,lab=lsRole(p.role);
   return '<div class="lsp'+(p.online?"":" off")+'">'+lsAv(p.av)+'<b>'+esc(p.name)+(p.host?" 👑":"")+(p.me?" (you)":"")+'<small>'+(p.online?"Here":"Away")+'</small></b>'+(can?'<button type="button" class="lsrole '+p.role+'" data-pid="'+esc(p.pid)+'" data-r="'+nx+'">'+lab+'</button>':'<span class="lsrole '+p.role+'">'+lab+'</span>')+'</div>'}).join("");
  $("lsPlist").querySelectorAll("button.lsrole").forEach(b=>b.onclick=()=>{sfx.tap();const me=b.dataset.pid===st.me.pid;lsCall(me?{action:"role",code:h.code,role:b.dataset.r}:{action:"role",code:h.code,pid:b.dataset.pid,role:b.dataset.r}).catch(()=>{})});
@@ -10016,6 +10246,9 @@ function lsRenderLobby(){const st=LS.st,h=st.hunt,s=h.settings,host=st.me.host;l
   else if(V==="assassin")$("lsSet").innerHTML=seg("dur","Game lasts",[[1,"1 hour"],[24,"1 day"],[72,"3 days"],[168,"1 week"]]);
   else if(V==="treasure")$("lsSet").innerHTML=seg("verify","How do teams unlock a spot?",[["gps","📍 Walk to it"],["code","🔑 Code word"]])+seg("teams","Teams",[[2,"2"],[3,"3"],[4,"4"]])+seg("mins","Time limit",[[30,"30 min"],[45,"45 min"],[60,"1 hr"],[90,"1.5 hr"]])+(s.verify==="gps"?seg("hints","Hot / cold hints",[["on","On"],["off","Off"]]):"")+lsClueEditor();
   else if(V==="territory")$("lsSet").innerHTML=seg("zone","Battle area",[[200,"200 m"],[500,"500 m"],[1000,"1 km"]])+seg("teams","Teams",[[2,"2"],[3,"3"],[4,"4"]])+seg("mins","Game time",[[10,"10 min"],[20,"20 min"],[30,"30 min"]])+seg("cap","Stand in a square for",[[20,"20 sec"],[30,"30 sec"],[60,"1 min"]]);
+  else if(V==="zombie")$("lsSet").innerHTML=seg("zone","Play area",[[200,"200 m"],[500,"500 m"],[1000,"1 km"]])+seg("mins","Game time",[[10,"10 min"],[15,"15 min"],[20,"20 min"],[30,"30 min"]])+seg("head","Head start for humans",[[1,"1 min"],[2,"2 min"],[3,"3 min"]]);
+  else if(V==="ctf")$("lsSet").innerHTML=seg("zone","Battle area",[[200,"200 m"],[500,"500 m"],[1000,"1 km"]])+seg("mins","Game time",[[10,"10 min"],[20,"20 min"],[30,"30 min"]])+seg("caps","Captures to win",[[1,"1"],[3,"3"],[5,"5"]]);
+  else if(V==="potato")$("lsSet").innerHTML=seg("zone","Play area",[[200,"200 m"],[500,"500 m"]])+seg("mins","Game time",[[5,"5 min"],[10,"10 min"],[15,"15 min"]])+seg("lives","Lives each",[[1,"1"],[2,"2"],[3,"3"]]);
   else if(V==="spy")$("lsSet").innerHTML=seg("mins","Round time",[[5,"5 min"],[10,"10 min"],[15,"15 min"]])+seg("spies","Spies",[[1,"1 spy"],[2,"2 spies (6+)"]]);
   else if(V==="photo")$("lsSet").innerHTML=seg("pack","List",[["mix","🎲 Mix"],["house","🏠 Home"],["outdoor","🌳 Out"],["college","🎓 College"],["party","🎉 Party"]])+seg("count","How many things",[[6,"6"],[8,"8"],[10,"10"]])+seg("mins","Time to snap",[[5,"5 min"],[10,"10 min"],[15,"15 min"],[20,"20 min"]]);
   else $("lsSet").innerHTML=seg("mode","Where are you playing?",[["outdoor","🗺️ Outdoor"],["indoor","🏢 One building"]])
@@ -10026,7 +10259,7 @@ function lsRenderLobby(){const st=LS.st,h=st.hunt,s=h.settings,host=st.me.host;l
   if($("lsTop"))$("lsTop").onchange=e=>{sfx.tap();lsCall({action:"settings",code:h.code,settings:Object.assign({},s,{top:+e.target.value})}).catch(()=>{})};
   $("lsSet").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{sfx.tap();const k=b.parentNode.dataset.k,v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;lsCall({action:"settings",code:h.code,settings:Object.assign({},s,{[k]:v})}).catch(()=>{})})}
  else $("lsSet").innerHTML='<p class="lssum">'+esc(lsSetLbl(s))+'</p>';
- $("lsLbar").innerHTML=(host?'<button class="ghost" type="button" id="lsShuf"'+(lsNextRole("t1")===null&&!lsX()&&lsV()!=="out"&&lsV()!=="classic"?" hidden":"")+'>'+(lsX()?"🎲 Random Mr. X":lsV()==="out"?"🎲 Random hider":(lsV()==="treasure"||lsV()==="territory")?"🎲 Random teams":"🎲 Shuffle roles")+'</button><button class="btn" type="button" id="lsGo">START ▶</button>':'<p class="lssum" style="flex:1 1 100%">Waiting for the host to start…</p>')+'<button class="ghost" type="button" data-arm="leave" id="lsLeave">Leave game</button>';
+ $("lsLbar").innerHTML=(host?'<button class="ghost" type="button" id="lsShuf"'+(lsNextRole("t1")===null&&!lsX()&&lsV()!=="out"&&lsV()!=="classic"?" hidden":"")+'>'+(lsX()?"🎲 Random Mr. X":lsV()==="out"?"🎲 Random hider":(lsV()==="treasure"||lsV()==="territory"||lsV()==="ctf")?"🎲 Random teams":lsV()==="zombie"?"🎲 Random zombie":"🎲 Shuffle roles")+'</button><button class="btn" type="button" id="lsGo">START ▶</button>':'<p class="lssum" style="flex:1 1 100%">Waiting for the host to start…</p>')+'<button class="ghost" type="button" data-arm="leave" id="lsLeave">Leave game</button>';
  if(host){$("lsShuf").onclick=()=>{sfx.tap();lsCall({action:"shuffle",code:h.code}).catch(()=>{})};
   $("lsGo").onclick=()=>{if(lsNeedGeo()&&lsV()!=="treasure"&&!LS.pos){toast(LS.geo==="denied"?"Allow location first":"Waiting for your location…");sfx.err();return}sfx.tap();lsCall({action:"start",code:h.code}).catch(()=>{})}}
  $("lsLeave").onclick=()=>lsArm("leave","Tap again to leave",lsLeave);
@@ -10036,7 +10269,7 @@ function lsLeaflet(){if(window.__lsL)return Promise.resolve(window.__lsL);if(LS.
  LS.lp=new Promise((res,rej)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
   const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=()=>{window.__lsL=window.L;res(window.L)};s.onerror=()=>{LS.lp=null;rej(new Error("The map didn't load. Check your internet."))};document.head.appendChild(s)});
  return LS.lp}
-function lsKillMap(){if(LS.map){try{LS.map.remove()}catch(e){}}LS.map=null;LS.mk={};LS.it={};LS.zone=null;LS.me=null;LS.fitted=false}
+function lsKillMap(){if(LS.map){try{LS.map.remove()}catch(e){}}LS.fl=null;if($("lsBan"))$("lsBan")._k=null;LS.map=null;LS.mk={};LS.it={};LS.zone=null;LS.me=null;LS.fitted=false}
 function lsIcon(html,size){const F=window.__lsL;return F.divIcon({className:"lsdi",html,iconSize:[size,size],iconAnchor:[size/2,size/2]})}
 function lsRenderGame(){const st=LS.st;const v=lsV(),cust=LS_CUST.includes(v);$("lsCustom").hidden=!cust;$("lsGlbl").hidden=false;
  if(cust){$("lsFx").hidden=true;$("lsSpot").hidden=true;LSR[v]();return}
@@ -10182,6 +10415,82 @@ LSR.spy=function(){const st=LS.st,me=st.me,h=st.hunt,S=h.status;$("lsMapWrap").h
 function lsSpyPlaces(guess){const st=LS.st,x=LS.spyX[st.hunt.code+st.hunt.round]||[];
  return '<div class="lsplaces">'+(st.places||[]).map((p,i)=>'<button type="button" data-l="'+i+'" class="'+(guess&&LS.spyArm===i?"arm":!guess&&x.includes(i)?"x":"")+'">'+(guess&&LS.spyArm===i?"✓ ":"")+esc(p)+'</button>').join("")+'</div>'}
 $("spCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"spy")});
+$("zbCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"zombie")});
+$("cfCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"ctf")});
+$("hpCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"potato")});
+/* ---- Zombie Tag · Capture the Flag · Hot Potato ---- */
+function lsZoneDraw(F,col){const h=LS.st.hunt;if(h.clat==null||!LS.map)return;
+ if(!LS.zone)LS.zone=F.circle([h.clat,h.clng],{radius:h.settings.zone,color:col||"#1b1b1b",weight:3,dashArray:"8 8",fill:false,interactive:false}).addTo(LS.map);
+ if(!LS.fitted){LS.map.fitBounds(F.latLng(h.clat,h.clng).toBounds(h.settings.zone*2.2));LS.fitted=true}}
+function lsBanSet(t,c){const B=$("lsBan");if(!B)return;const k=(c||"")+"|"+t;if(B._k===k)return;B._k=k;B.className="lsban"+(c?" "+c:"");B.innerHTML=t}
+function lsDistTo(p){if(!LS.pos||!p||p.lat==null)return null;const R=6371000,r=Math.PI/180,a=Math.sin((p.lat-LS.pos.lat)*r/2)**2+Math.cos(LS.pos.lat*r)*Math.cos(p.lat*r)*Math.sin((p.lng-LS.pos.lng)*r/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(a)))}
+function lsAct(o,ok){sfx.tap();lsCall(Object.assign({code:LS.st.hunt.code},o)).then(r=>{if(ok)ok(r)}).catch(()=>{})}
+const lsNm=pid=>(LS.st.players.find(p=>p.pid===pid)||{}).name||"Someone";
+const lsCtrBtn='<button class="ghost" type="button" id="lsCtr">📍 Me</button>';
+function lsCtrWire(){if($("lsCtr"))$("lsCtr").onclick=()=>{sfx.tap();if(LS.map&&LS.pos)LS.map.setView([LS.pos.lat,LS.pos.lng],Math.max(LS.map.getZoom()||0,17))}}
+const lsInHead=()=>{const h=LS.st.hunt;return h.runAt&&lsNow()<new Date(h.runAt).getTime()};
+
+LSR.zombie=function(){const st=LS.st,me=st.me,h=st.hunt;$("lsMapWrap").hidden=false;
+ const Z=st.players.filter(p=>p.role==="zombie").length,H=st.players.length-Z,zm=me.role==="zombie";
+ const html='<div class="lshead"><span>'+(zm?"🧟 Zombie":"🙂 Human")+'</span>'+lsHeadTimer("⏱")+'<span>🙂 '+H+' · 🧟 '+Z+'</span></div><div class="lsfx" id="lsGpsT">'+lsGps()+'</div>';
+ const key=JSON.stringify([H,Z,zm,h.endAt]);if(LS.custKey!==key){LS.custKey=key;$("lsCustom").innerHTML=html}
+ $("lsHud").innerHTML="";
+ const run=new Date(h.runAt).getTime(),c=st.catchable||[];
+ if(lsInHead())lsBanSet(zm?'🧟 Hold on… you\'re let loose in <b data-left="'+run+'">'+lsT(run-lsNow())+'</b>. The humans are running!':'🏃 RUN! The zombies are let loose in <b data-left="'+run+'">'+lsT(run-lsNow())+'</b>',zm?"":"warn");
+ else if(zm){const seen=st.players.filter(p=>p.role==="human"&&p.lat!=null);
+  if(c.length)lsBanSet("🧟 "+c.map(id=>esc(lsNm(id))).join(" & ")+" is right next to you. BITE!","warn");
+  else if(seen.length)lsBanSet("👀 Humans nearby! Chase them down. Get within 15 m to bite.");
+  else lsBanSet("🧟 No humans within "+(st.sense||150)+" m. Roam around to sniff them out.")}
+ else{const d=st.danger;if(d!=null&&d<=50)lsBanSet("🚨 ZOMBIE "+d+" m AWAY! RUN!","bad");else if(d!=null)lsBanSet("🧟 Zombie "+d+" m away. Keep moving.","warn");else lsBanSet("🙂 No zombies close. Stay alert, they can sense you within "+(st.sense||150)+" m.")}
+ lsMapInit(F=>{lsZoneDraw(F,"#5BBF3A");lsPeople(F,null,p=>p.role==="zombie"?"#5BBF3A":"#FFD23F")});
+ let bar="";if(zm&&!lsInHead())bar+=c.length?c.map(id=>'<button class="btn" type="button" data-bite="'+esc(id)+'">🧟 BITE '+esc(lsNm(id)).toUpperCase()+'</button>').join(""):'<button class="btn" type="button" disabled>🧟 BITE (get within 15 m)</button>';
+ lsGameBar(bar+lsCtrBtn);lsCtrWire();
+ $("lsGbar").querySelectorAll("[data-bite]").forEach(b=>b.onclick=()=>{const id=b.dataset.bite;lsAct({action:"bite",pid:id},()=>lsSplash({k:"go",e:"🧟",t:"CHOMP!",s:lsNm(id)+" is a zombie now",sfx:"win"}))});
+ lsList("lsGlist")};
+
+LSR.ctf=function(){const st=LS.st,me=st.me,h=st.hunt;$("lsMapWrap").hidden=false;
+ const sc=st.score||{},T=["t1","t2"],mine=me.role,en=mine==="t1"?"t2":"t1",fl=st.flags||{};
+ const LOGT={grab:(l)=>"🚩 "+esc(l.by)+" grabbed "+(l.team===mine?"their":"your")+" flag",cap:(l)=>"🎉 "+esc(l.by)+" captured a flag! +1 "+(LS_TC[l.team]||["","",""])[2],tag:(l)=>"🚨 "+esc(l.by)+" tagged "+esc(l.who)};
+ const html='<div class="lshead">'+lsTeamTag(mine)+lsHeadTimer("⏱")+'<span>🏁 first to '+h.settings.caps+'</span></div><div class="lsfx" id="lsGpsT">'+lsGps()+'</div><div class="lsteams">'+T.map(t=>'<span style="background:'+LS_TC[t][0]+'">'+LS_TC[t][2]+' '+(sc[t]||0)+'</span>').join("")+'</div>'+((st.log||[]).length?'<div class="lsfeed" style="margin-top:10px">'+st.log.slice(-3).reverse().map(l=>'<div>'+(LOGT[l.t]?LOGT[l.t](l):"")+'</div>').join("")+'</div>':'');
+ const key=JSON.stringify([sc,mine,st.log,h.endAt]);if(LS.custKey!==key){LS.custKey=key;$("lsCustom").innerHTML=html}
+ $("lsHud").innerHTML="";const run=new Date(h.runAt).getTime(),c=st.catchable||[];
+ if(lsInHead())lsBanSet('⏳ Get ready! The game starts in <b data-left="'+run+'">'+lsT(run-lsNow())+'</b>. Your flag is the '+LS_TC[mine][1].toLowerCase()+' one.',"warn");
+ else if(me.jail)lsBanSet("🚨 You were tagged! Walk back to your base"+(me.homeD!=null?" ("+me.homeD+" m)":"")+" to get back in the game.","bad");
+ else if(me.carrying)lsBanSet("🚩 YOU HAVE THEIR FLAG! Run home"+(me.homeD!=null?": "+Math.max(0,me.homeD-20)+" m to go":"")+". Don't get tagged!","warn");
+ else if(c.length)lsBanSet("🚨 "+esc(lsNm(c[0]))+" has your flag and is right here. TAG them!","bad");
+ else if(fl[mine]&&fl[mine].by)lsBanSet("🚩 "+esc(fl[mine].byName||"Someone")+" stole your flag! Catch them before they get home.","bad");
+ else if(me.canGrab)lsBanSet("🚩 You're at their flag. GRAB IT!","warn");
+ else if(fl[en]&&fl[en].by)lsBanSet("🏃 "+esc(fl[en].byName||"A teammate")+" has their flag. Protect them on the way home!");
+ else lsBanSet("🎯 Their flag is "+(me.flagD!=null?me.flagD+" m away":"on the map")+". Sneak in and grab it. Enemies show up within 120 m.");
+ lsMapInit(F=>{lsZoneDraw(F,"#1b1b1b");LS.fl=LS.fl||{};
+  T.forEach(t=>{const f=fl[t];if(!f)return;const html='<div class="lsflag'+(f.by?" gone":"")+'" style="--fc:'+LS_TC[t][0]+'">🚩</div>';
+   let m=LS.fl[t];if(!m){m=LS.fl[t]={m:F.marker([f.lat,f.lng],{icon:lsIcon(html,44),zIndexOffset:500,title:LS_TC[t][1]+" flag"}).addTo(LS.map),c:F.circle([f.lat,f.lng],{radius:20,color:LS_TC[t][0],weight:2,fillOpacity:.15,interactive:false}).addTo(LS.map),k:html}}
+   else if(m.k!==html){m.m.setIcon(lsIcon(html,44));m.k=html}});
+  lsPeople(F,null,p=>p.carrying?"#FFD23F":LS_TC[p.role]?LS_TC[p.role][0]:"#fff")});
+ let bar="";if(me.canGrab)bar+='<button class="btn" type="button" id="lsFlagG">🚩 GRAB THE FLAG</button>';
+ if(c.length)bar+='<button class="btn" type="button" id="lsFlagT">🚨 TAG '+esc(lsNm(c[0])).toUpperCase()+'</button>';
+ lsGameBar(bar+lsCtrBtn);lsCtrWire();
+ if($("lsFlagG"))$("lsFlagG").onclick=()=>lsAct({action:"flag"},()=>lsSplash({k:"go",e:"🚩",t:"GOT IT!",s:"Now run home!",sfx:"badge",ms:1500}));
+ if($("lsFlagT"))$("lsFlagT").onclick=()=>{const id=c[0];lsAct({action:"tag",pid:id},()=>lsSplash({k:"go",e:"🚨",t:"TAGGED!",s:"Your flag is back home",sfx:"win",ms:1500}))};
+ lsList("lsGlist")};
+
+LSR.potato=function(){const st=LS.st,me=st.me,h=st.hunt;$("lsMapWrap").hidden=false;
+ const alive=st.players.filter(p=>!p.caught).length,hold=st.holder,hp=st.players.find(p=>p.pid===hold),c=st.catchable||[];
+ const html='<div class="lshead"><span>'+(me.caught?"💥 Out":"❤️".repeat(Math.max(0,me.lives||0))||"💥")+'</span>'+lsHeadTimer("⏱")+'<span>🙂 '+alive+' left</span></div><div class="lsfx" id="lsGpsT">'+lsGps()+'</div>'+((st.booms||[]).length?'<div class="lsfeed" style="margin-top:10px">'+st.booms.slice(-3).reverse().map(b=>'<div>💥 BOOM! '+esc(b.name)+' was holding it</div>').join("")+'</div>':'');
+ const key=JSON.stringify([me.lives,me.caught,alive,st.booms,h.endAt]);if(LS.custKey!==key){LS.custKey=key;$("lsCustom").innerHTML=html}
+ $("lsHud").innerHTML="";
+ if(me.caught)lsBanSet("💥 You're out of lives. Watch the rest play!","");
+ else if(me.holding){const nr=(st.near||[])[0];
+  if(c.length)lsBanSet("🥔 PASS IT to "+c.filter(id=>id!==st.from).map(id=>esc(lsNm(id))).join(" or ")+" NOW!","bad");
+  else lsBanSet("🥔 YOU HAVE THE POTATO! It could blow any second. Get within 15 m of someone and pass it."+(nr?" Closest: "+esc(lsNm(nr.pid))+" "+nr.d+" m.":"")+(st.from?" (No passing back to "+esc(lsNm(st.from))+")":""),"bad")}
+ else if(hp){const d=lsDistTo(hp);lsBanSet("🥔 "+esc(hp.name)+" has the potato"+(d!=null?", "+d+" m away":"")+". "+(d!=null&&d<40?"Too close! Get away! 🏃":"Keep your distance!"),d!=null&&d<40?"warn":"")}
+ else lsBanSet("🥔 Waiting for the potato…");
+ lsMapInit(F=>{lsZoneDraw(F,"#FF4B3E");lsPeople(F,p=>!p.caught,p=>p.pid===hold?"#FF4B3E":"#fff")});
+ let bar="";if(me.holding)bar+=c.length?c.map(id=>'<button class="btn" type="button" data-pass="'+esc(id)+'">🥔 PASS TO '+esc(lsNm(id)).toUpperCase()+'</button>').join(""):'<button class="btn" type="button" disabled>🥔 PASS (get within 15 m)</button>';
+ lsGameBar(bar+lsCtrBtn);lsCtrWire();
+ $("lsGbar").querySelectorAll("[data-pass]").forEach(b=>b.onclick=()=>{const id=b.dataset.pass;lsAct({action:"pass",pid:id},()=>{sfx.whoosh();buzz(40);toast("🥔 Passed to "+lsNm(id)+"!")})});
+ lsList("lsGlist")};
+
 
 /* ---- Reactions & chat (every live game) ---- */
 const LS_EMO=["😂","🔥","👀","😱","👏","🫣","🤫","💀","🙏","😤"];
@@ -10211,13 +10520,27 @@ function lsWon(st){const v=lsV(),h=st.hunt,r=st.me.role;
  if(v==="out")return h.winner==="done"?h.loser!==st.me.pid:!(h.losers||[]).includes(st.me.pid);
  if(v==="assassin"||v==="photo")return h.winner===st.me.pid;
  if(v==="spy")return h.winner===(st.me.spy?"spies":"players");
+ if(v==="zombie")return h.winner==="zombies"?r==="zombie":r==="human";
+ if(v==="potato")return h.winner===st.me.pid;
  return h.winner===r}
 function lsNotice(prev,st){const v=lsV();
  if(v==="treasure"&&prev.clue&&st.clue&&(st.clue.n>prev.clue.n||(st.clue.done&&!prev.clue.done))){lsSplash(st.clue.done?{k:"win",e:"🏁",t:"FINISHED!",s:"Your team found every clue",sfx:"badge"}:{k:"go",e:"🔓",t:"CLUE UNLOCKED",s:"On to clue "+st.clue.n,sfx:"badge",ms:1500})}
  if(v==="assassin"){if(st.me.pending&&!prev.me.pending){buzz([200,80,200]);sfx.err()}
   if((st.me.kills||0)>(prev.me.kills||0))lsSplash({k:"go",e:"🗡️",t:"TARGET DOWN",s:st.me.target?"New target: "+st.me.target.name:"",sfx:"win"});
   if(st.me.caught&&!prev.me.caught)lsSplash({k:"caught",e:"☠️",t:"ELIMINATED",s:"You're out of the game",sfx:"boom"})}
- if(v==="territory"&&(st.me.caps||0)>(prev.me.caps||0)){sfx.badge();buzz(80);toast("🚩 Square captured!")}}
+ if(v==="territory"&&(st.me.caps||0)>(prev.me.caps||0)){sfx.badge();buzz(80);toast("🚩 Square captured!")}
+ if(st.hunt.status!=="running"||!prev.hunt||prev.hunt.status!=="running")return;
+ if(v==="zombie"){if(st.me.role==="zombie"&&prev.me.role==="human")lsSplash({k:"caught",e:"🧟",t:"YOU GOT BITTEN!",s:"You're a zombie now. Go get them!",sfx:"boom"});
+  else{const z=x=>x.players.filter(p=>p.role==="zombie").length;if(z(st)>z(prev)&&st.me.role==="human"){buzz([60,40,60]);toast("🧟 Someone got bitten! "+st.players.filter(p=>p.role==="human").length+" humans left")}}
+  if(st.me.role==="human"&&st.danger!=null&&st.danger<=50&&(prev.danger==null||prev.danger>50)){buzz([120,60,120]);sfx.alarm()}}
+ if(v==="ctf"){const m=st.me.role,o=m==="t1"?"t2":"t1",a=st.score||{},b=prev.score||{},F=st.flags||{},G=prev.flags||{};
+  if((a[m]||0)>(b[m]||0))lsSplash({k:"win",e:"🎉",t:"FLAG CAPTURED!",s:"+1 for "+LS_TC[m][1]+" ("+(a[m]||0)+" of "+st.hunt.settings.caps+")",sfx:"badge"});
+  if((a[o]||0)>(b[o]||0))lsSplash({k:"caught",e:"😱",t:"THEY SCORED",s:LS_TC[o][1]+" captured your flag",sfx:"err",ms:1500});
+  if(st.me.jail&&!prev.me.jail)lsSplash({k:"caught",e:"🚨",t:"TAGGED!",s:"Go back to your base to rejoin",sfx:"boom"});
+  if(F[m]&&F[m].by&&!(G[m]&&G[m].by)){buzz([120,60,120]);sfx.alarm();toast("🚩 "+(F[m].byName||"Someone")+" grabbed your flag!")}}
+ if(v==="potato"){if(st.me.holding&&!prev.me.holding)lsSplash({k:"warn",e:"🥔",t:"HOT POTATO!",s:st.from?lsNm(st.from)+" passed it to you. Pass it on!":"You've got it. Pass it on fast!",sfx:"alarm",ms:1600});
+  const nb=(st.booms||[]).length>(prev.booms||[]).length?(st.booms||[])[st.booms.length-1]:null;
+  if(nb)lsSplash(nb.pid===st.me.pid?{k:"caught",e:"💥",t:"BOOM!",s:st.me.caught?"You're out!":"You lost a life",sfx:"boom"}:{k:"go",e:"💥",t:"BOOM!",s:nb.name+" was holding it",sfx:"boom",ms:1500})}}
 const lsTeamTag=t=>LS_TC[t]?'<span style="background:'+LS_TC[t][0]+'">'+LS_TC[t][2]+" "+LS_TC[t][1]+'</span>':"";
 function lsGameBar(extra){const st=LS.st,h=st.hunt;let out=extra||"";
  if(st.me.host&&h.status==="running")out+='<button class="ghost" type="button" data-arm="end" id="lsEndB">'+(lsV()==="photo"?"Stop snapping":"End game")+'</button>';
@@ -10362,13 +10685,18 @@ function lsListNew(el){const st=LS.st,h=st.hunt,v=lsV(),ended=h.status==="ended"
  if(v==="photo")P.sort((a,b)=>(sc[b.pid]||0)-(sc[a.pid]||0));
  if(v==="spy"&&ended)P.sort((a,b)=>((st.spies||[]).includes(b.pid)-(st.spies||[]).includes(a.pid)));
  if(v==="out")P.sort((a,b)=>(a.role===b.role?(new Date(a.caughtAt||0)-new Date(b.caughtAt||0)):a.role==="hider"?-1:1));
- if(v==="territory"||v==="treasure")P.sort((a,b)=>a.role<b.role?-1:a.role>b.role?1:0);
+ if(v==="territory"||v==="treasure"||v==="ctf")P.sort((a,b)=>a.role<b.role?-1:a.role>b.role?1:0);
+ if(v==="zombie")P.sort((a,b)=>(a.role===b.role?0:a.role==="human"?-1:1));
+ if(v==="potato")P.sort((a,b)=>(a.caught-b.caught)||((b.lives||0)-(a.lives||0)));
  $(el).innerHTML=P.map(p=>{let sub="",tag=lsRole(p.role).split(" ")[0];
   if(v==="assassin"){sub=p.caught?"☠️ Out"+(p.caughtBy&&ended?" · by "+esc(p.caughtBy):""):"Alive";if(ended)sub+=" · "+p.kills+" kill"+(p.kills===1?"":"s");tag=p.caught?"☠️":"🗡️"}
   else if(v==="photo"){sub=ended?(sc[p.pid]||0)+" points":p.online?"Snapping":"Away";tag="📸"}
   else if(v==="spy"){const sp=(st.spies||[]).includes(p.pid),nv=(st.tally||{})[p.pid]||0;sub=ended?(sp?"🕵️ The spy":"Innocent")+(nv?" · "+nv+" vote"+(nv>1?"s":""):""):(p.online?"Playing":"Away");tag=ended&&sp?"🕵️":"🙂"}
   else if(v==="out"){sub=p.role==="hunter"?(ended?"Still searching 😅":"Searching"):p.caught?"Found them"+(p.caughtAt&&t0?" at "+lsT(new Date(p.caughtAt).getTime()-t0):""):"The hider";tag=p.role==="hunter"?"🔎":"🫣"}
   else if(v==="territory")sub=(p.caps||0)+" square"+((p.caps||0)===1?"":"s")+" captured";
+  else if(v==="zombie"){sub=p.role==="zombie"?(p.caughtBy?"Bitten by "+esc(p.caughtBy):"Patient zero 🧟"):(ended?"Survived ✅":p.online?"Still human":"Away");tag=p.role==="zombie"?"🧟":"🙂"}
+  else if(v==="ctf")sub=(p.carrying?"🚩 Has the flag · ":"")+(p.jail?"🚨 Tagged · ":"")+(p.caps||0)+" capture"+((p.caps||0)===1?"":"s");
+  else if(v==="potato"){sub=p.caught?"💥 Out":"❤️".repeat(Math.max(0,p.lives||0))+(st.holder===p.pid&&!ended?" · 🥔 has it":"");tag=st.holder===p.pid&&!ended?"🥔":p.caught?"💥":"🙂"}
   else if(v==="treasure")sub=p.role==="gm"?"Game master":(st.prog&&st.prog[p.role]?"Team clue "+Math.min(st.prog[p.role].n+1,st.total)+"/"+st.total:"");
   return '<div class="lsp'+(p.online||ended?"":" off")+'">'+lsAv(p.av)+'<b>'+esc(p.name)+(p.me?" (you)":"")+'<small>'+sub+'</small></b><span class="lsrole '+esc(p.role)+'">'+tag+'</span></div>'}).join("")}
 function lsEndNew(){const st=LS.st,h=st.hunt,v=lsV(),won=lsWon(st);lsKillMap();LS.cells=null;LS.cp=null;$("lsCustom").hidden=true;
@@ -10379,6 +10707,9 @@ function lsEndNew(){const st=LS.st,h=st.hunt,v=lsV(),won=lsWon(st);lsKillMap();L
  else if(v==="treasure")head=LS_TC[h.winner]?LS_TC[h.winner][2]+" TEAM "+LS_TC[h.winner][1].toUpperCase()+" WINS!":"🏁 HUNT OVER";
  else if(v==="territory")head=h.winner==="tie"?"🤝 IT'S A TIE!":LS_TC[h.winner]?LS_TC[h.winner][2]+" TEAM "+LS_TC[h.winner][1].toUpperCase()+" WINS!":"🚩 GAME OVER";
  else if(v==="photo")head="📸 "+esc(nm(h.winner)).toUpperCase()+" WINS!";
+ else if(v==="zombie"){head=h.winner==="zombies"?"🧟 THE ZOMBIES WIN!":"🙂 THE HUMANS SURVIVED!";const hs=st.players.filter(p=>p.role==="human");if(h.winner!=="zombies"&&hs.length)sub=(won?"You made it! ":"")+"Survivors: "+hs.map(p=>esc(p.name)).join(", ");else if(h.winner==="zombies")sub=won?"Braaains 🧠 Nobody escaped.":"Everyone got bitten."}
+ else if(v==="ctf"){head=h.winner==="tie"?"🤝 IT'S A TIE!":LS_TC[h.winner]?LS_TC[h.winner][2]+" TEAM "+LS_TC[h.winner][1].toUpperCase()+" WINS!":"🚩 GAME OVER";const sc=st.score||{};extra='<div class="lsteams" style="margin-top:10px">'+["t1","t2"].map(t=>'<span style="background:'+LS_TC[t][0]+'">'+LS_TC[t][2]+' '+(sc[t]||0)+'</span>').join("")+'</div>'}
+ else if(v==="potato"){head=h.winner&&h.winner!=="none"?"🥔 "+esc(nm(h.winner)).toUpperCase()+" WINS!":"💥 EVERYONE BLEW UP";sub=h.winner===st.me.pid?"Last one standing 🎉":"Better luck next round"}
  else if(v==="spy"){const sn=(st.spies||[]).map(id=>esc(nm(id))).join(" & ");head=h.winner==="spies"?"🕵️ THE SPY WINS!":"🎉 SPY CAUGHT!";
   sub=({guessed:"The spy ("+sn+") worked out the place!",missed:"The spy ("+sn+") guessed "+esc((st.places||[])[st.guess]||"wrong")+". Wrong!",wrong:"You voted out "+esc(nm(st.accused))+", who was innocent. The spy was "+sn+".",tie:"The vote was a tie, so the spy ("+sn+") got away."})[st.how]||"";
   extra='<div class="lscard" style="margin-top:12px"><small>The place was</small><div class="big">📍 '+esc(st.place||"")+'</div></div>'}
@@ -10507,7 +10838,271 @@ function hcEnd(){const g=hc,P=g.P,f=g.first,s=1-f,rf=g.runs[f],rs=g.runs[s];let 
  if(cpu>=0)hcCl(w===cpu?"cheer":w==null?"shock":"sad",w===cpu?"Better luck next time 😎":w==null?"A tie?! Rematch!":"You beat me! Rematch?");
  g.step="end";hcView()}
 $("hcCard0").addEventListener("click",()=>{sfx.tap();hcOpen()});
+/* ---- Hangman: Bollywood ---- */
+function armBtn(b,label,fn){if(b._arm&&Date.now()-b._arm<3500){b._arm=0;clearTimeout(b._t);b.textContent=b._lbl;fn();return}
+ if(!b._arm)b._lbl=b.textContent;b._arm=Date.now();b.textContent=label;sfx.tap();clearTimeout(b._t);b._t=setTimeout(()=>{b._arm=0;b.textContent=b._lbl},3500)}
+let hgS=null,hgMode=store.get("hg_mode","cpu"),hgCatV=store.get("hg_cat","movies");
+const HG_BW="BOLLYWOOD",HG_V="AEIOU",HG_ROWS=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+function hgPool(c){const ok=x=>{const n=String(x.n||"").toUpperCase();return n.length<=28&&/^[A-Z0-9 '’.,:!?&-]+$/.test(n)&&(n.match(/[B-DF-HJ-NP-TV-Z]/g)||[]).length>=3};
+ let P=c==="songs"?SONGS.map(x=>({n:x.n,h:x.h||[]})):c==="stars"?STARS.map(x=>({n:x.n,h:x.h||[]})):MOVIES.map(x=>({n:x.n,h:x.h||[]})).concat(CH_MV.filter(x=>x[1]==="hits"||x[1]==="classic"||x[1]==="new").map(x=>({n:x[2],h:[]})));
+ const seen=new Set();return P.filter(x=>{if(!ok(x)||seen.has(x.n))return false;seen.add(x.n);return true})}
+function hgOpen(){$("hgModal").hidden=false;hgRenderPick()}
+function hgClose(){hgS=null;$("hgModal").hidden=true;if(!inGame())renderHome()}
+function hgShow(id){["hgPick","hgSet","hgPlay"].forEach(x=>$(x).hidden=x!==id)}
+function hgRenderPick(){hgShow("hgPick");const seg=(id,v)=>$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ seg("hgModeSeg",hgMode);seg("hgCatSeg",hgCatV);$("hgCatWrap").hidden=hgMode!=="cpu";
+ const s=store.get("hg_stats",null);$("hgBest").textContent=s&&(s.w||s.l)?"Vs Cluey: won "+s.w+" · lost "+s.l+" · best streak "+s.b:""}
+$("hgModeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sfx.tap();hgMode=b.dataset.v;store.set("hg_mode",hgMode);hgRenderPick()});
+$("hgCatSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sfx.tap();hgCatV=b.dataset.v;store.set("hg_cat",hgCatV);hgRenderPick()});
+$("hgStart").addEventListener("click",()=>{sfx.tap();if(hgMode==="2p")hgSetup();else hgNew()});
+function hgSetup(){hgShow("hgSet");$("hgSetIn").value="";$("hgClueIn").value="";$("hgPeek").checked=false;$("hgSetIn").classList.add("sec");setTimeout(()=>{try{$("hgSetIn").focus()}catch(e){}},60)}
+$("hgPeek").addEventListener("change",e=>$("hgSetIn").classList.toggle("sec",!e.target.checked));
+$("hgSetBack").addEventListener("click",()=>{sfx.tap();hgRenderPick()});
+$("hgSetF").addEventListener("submit",e=>{e.preventDefault();const raw=$("hgSetIn").value.replace(/\s+/g," ").trim();
+ if(!/^[A-Za-z0-9 '’.,:!?&-]+$/.test(raw)||(raw.match(/[A-Za-z]/g)||[]).length<3){toast("Use at least 3 English letters (A to Z)");sfx.err();return}
+ if(document.activeElement)document.activeElement.blur();const c=$("hgClueIn").value.trim().slice(0,60);
+ hgBegin({n:raw,h:c?[c]:[]},"2p")});
+function hgNew(){const P=hgPool(hgCatV);let seen=store.get("hg_seen",[]);if(!Array.isArray(seen))seen=[];
+ let F=P.filter(x=>!seen.includes(x.n));if(!F.length){F=P;seen=[]}
+ const w=F[Math.floor(Math.random()*F.length)];store.set("hg_seen",seen.concat(w.n).slice(-80));hgBegin(w,"cpu")}
+function hgBegin(w,mode){hgS={w,mode,up:w.n.toUpperCase(),g:new Set(HG_V),miss:[],hi:0,over:false};hgShow("hgPlay");
+ $("hgCat").textContent=mode==="cpu"?{movies:"🎬 GUESS THE MOVIE",songs:"🎵 GUESS THE SONG",stars:"⭐ GUESS THE STAR"}[hgCatV]:"👥 YOUR FRIEND'S PICK";
+ $("hgHints").innerHTML="";$("hgBar").hidden=false;$("hgEndBar").hidden=true;$("hgMsg").textContent="Tap a letter to guess";hgDraw();sfx.whoosh()}
+const hgLeft=()=>[...new Set(hgS.up.match(/[A-Z]/g)||[])].filter(c=>!hgS.g.has(c));
+function hgDraw(last){const S=hgS;if(!S)return;
+ $("hgBw").innerHTML=[...HG_BW].map((c,i)=>'<span class="'+(i<S.miss.length?"x":"")+'">'+c+'</span>').join("");
+ $("hgWord").innerHTML=S.up.split(" ").map(w=>'<span class="w">'+[...w].map(c=>{if(!/[A-Z]/.test(c))return '<i class="p">'+esc(c)+'</i>';
+  const k=S.g.has(c);return '<i class="'+(k?(HG_V.includes(c)?"v":c===last?"k":""):S.over?"m":"")+'">'+(k||S.over?c:"")+'</i>'}).join("")+'</span>').join("");
+ if(S.over)return;
+ $("hgKeys").innerHTML=HG_ROWS.map(r=>'<div class="r">'+[...r].map(c=>{const v=HG_V.includes(c),ok=!v&&S.g.has(c),no=S.miss.includes(c);
+  return '<button type="button" data-k="'+c+'" class="'+(v?"v":ok?"ok":no?"no":"")+'"'+(v||ok||no?" disabled":"")+' aria-label="'+c+'">'+c+'</button>'}).join("")+'</div>').join("")}
+$("hgKeys").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)hgGuess(b.dataset.k)});
+document.addEventListener("keydown",e=>{if($("hgModal").hidden||$("hgPlay").hidden||!hgS||hgS.over||e.ctrlKey||e.metaKey||e.altKey)return;if(/^(INPUT|TEXTAREA)$/.test((e.target||{}).tagName||""))return;
+ const k=(e.key||"").toUpperCase();if(/^[A-Z]$/.test(k)){e.preventDefault();hgGuess(k)}});
+function hgGuess(c){const S=hgS;if(!S||S.over||S.g.has(c)||S.miss.includes(c))return;
+ if(S.up.includes(c)){S.g.add(c);sfx.flip("correct");buzz(15)}
+ else{S.miss.push(c);sfx.err();buzz(60);const el=$("hgBw");el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
+ hgAfter(c)}
+function hgAfter(c){const S=hgS,won=!hgLeft().length,lost=S.miss.length>=HG_BW.length;
+ if(won||lost)S.over=true;hgDraw(c);
+ if(S.over)return hgEnd(won);
+ const left=HG_BW.length-S.miss.length;$("hgMsg").textContent=S.miss.length?(left===1?"Last letter of BOLLYWOOD! 😬":left+" letters of BOLLYWOOD left"):"Tap a letter to guess"}
+$("hgHint").addEventListener("click",()=>{const S=hgS;if(!S||S.over)return;
+ if(S.miss.length>=HG_BW.length-1){toast("No hints now. It would cut your last letter!");sfx.err();return}
+ const H=(S.w.h||[]).filter(Boolean);
+ if(S.hi<H.length){$("hgHints").insertAdjacentHTML("beforeend",'<div>💡 '+esc(H[S.hi])+'</div>');S.hi++}
+ else{const L=hgLeft();if(L.length<=1){toast("Just one letter left. You've got this!");return}const c=L[Math.floor(Math.random()*L.length)];S.g.add(c);$("hgHints").insertAdjacentHTML("beforeend",'<div>💡 Here\'s a letter: <b>'+c+'</b></div>')}
+ S.miss.push("·");sfx.hint();hgAfter()});
+$("hgQuit").addEventListener("click",e=>armBtn(e.currentTarget,"Tap again to give up",()=>{if(!hgS||hgS.over)return;hgS.over=true;while(hgS.miss.length<HG_BW.length)hgS.miss.push("·");hgDraw();hgEnd(false)}));
+function hgEnd(won){const S=hgS;$("hgBar").hidden=true;
+ let st=store.get("hg_stats",null);if(!st||typeof st!=="object")st={w:0,l:0,s:0,b:0};
+ if(S.mode==="cpu"){if(won){st.w++;st.s++;st.b=Math.max(st.b,st.s)}else{st.l++;st.s=0}store.set("hg_stats",st)}
+ if(won){sfx.win();buzz([40,30,80])}else sfx.lose();
+ const spare=HG_BW.length-S.miss.length;
+ $("hgMsg").innerHTML=won?'🎉 <b>Got it!</b> '+(S.miss.length?"With "+spare+" letter"+(spare===1?"":"s")+" of BOLLYWOOD to spare.":"Not a single miss! 🔥")+(S.mode==="cpu"&&st.s>1?" Streak: "+st.s+" 🔥":""):'💀 <b>BOLLYWOOD is gone!</b> It was <b>'+esc(S.w.n)+'</b>.';
+ $("hgKeys").innerHTML="";$("hgEndBar").hidden=false;$("hgEndBar").innerHTML='<button class="btn" type="button" id="hgAgain">'+(S.mode==="cpu"?"NEXT NAME ▶":"NEW SECRET NAME ▶")+'</button><button class="ghost" type="button" id="hgMenu">Change mode</button>';
+ $("hgAgain").onclick=()=>{sfx.tap();S.mode==="cpu"?hgNew():hgSetup()};$("hgMenu").onclick=()=>{sfx.tap();hgRenderPick()}}
+/* ---- Bluff ---- */
+let blS=null,blSel=null;
+const BL_R=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],BL_SU=["♠","♥","♦","♣"];
+const blRk=c=>c>>2,blSu=c=>c&3,blPl=r=>({0:"Aces",10:"Jacks",11:"Queens",12:"Kings"})[r]||BL_R[r]+"s";
+const blCard=(c,cls,i)=>'<button type="button" class="blc'+(blSu(c)===1||blSu(c)===2?" r":"")+(cls?" "+cls:"")+'" data-c="'+c+'"'+(i!=null?' style="animation-delay:'+(i*.15)+'s"':'')+' aria-label="'+BL_R[blRk(c)]+" of "+["spades","hearts","diamonds","clubs"][blSu(c)]+'"><b>'+BL_R[blRk(c)]+'</b><i>'+BL_SU[blSu(c)]+'</i></button>';
+function blOpen(){$("blModal").hidden=false;blRenderPick()}
+function blClose(){if(blS)clearTimeout(blS.t);blS=null;$("blModal").hidden=true;if(!inGame())renderHome()}
+function blShow(sec){["blPick","blPlay"].forEach(id=>$(id).hidden=id!==sec)}
+function blRenderPick(){blShow("blPick");const L=playersAll();
+ if(!blSel){const sv=store.get("bl_sel",null);blSel=Array.isArray(sv)?sv.filter(id=>L.some(p=>p.id===id)):[];if(blSel.length<2){const me=who||"me";blSel=[me];L.forEach(p=>{if(blSel.length<3&&p.id!==me)blSel.push(p.id)})}}
+ blSel=blSel.filter(id=>L.some(p=>p.id===id)).slice(0,6);
+ $("blPlayers").innerHTML=L.map(p=>'<button type="button" data-id="'+esc(p.id)+'" class="'+(blSel.includes(p.id)?"on":"")+'">'+pAv(p.id,p.name)+esc(p.name)+'</button>').join("");
+ $("blWhoLbl").textContent="Who's playing? ("+blSel.length+" of 2 to 6)";
+ const w=store.get("bl_wins",{})||{},top=Object.entries(w).filter(([id])=>L.some(p=>p.id===id)).sort((a,b)=>b[1]-a[1])[0];
+ $("blBest").textContent=top?"Biggest liar so far: "+L.find(p=>p.id===top[0]).name+" · "+top[1]+" win"+(top[1]===1?"":"s"):""}
+$("blPlayers").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id,i=blSel.indexOf(id);
+ if(i>=0)blSel.splice(i,1);else{if(blSel.length>=6){toast("Max 6 players");sfx.err();return}blSel.push(id)}sfx.tap();blRenderPick()});
+$("blStart").addEventListener("click",()=>{const L=playersAll(),ps=blSel.map(id=>L.find(p=>p.id===id)).filter(Boolean);
+ if(ps.length<2){toast("Pick at least 2 players");sfx.err();return}store.set("bl_sel",blSel);sfx.tap();blDeal(ps)});
+function blDeal(ps){const d=totShuffle([...Array(52).keys()]),P=ps.map(p=>({id:p.id,name:p.name,hand:[]}));d.forEach((c,i)=>P[i%P.length].hand.push(c));
+ const first=Math.floor(Math.random()*P.length);
+ blS={ps:P,turn:first,pile:[],rank:null,last:null,passes:0,stage:"pass",sel:[],claim:null,log:["🃏 Cards dealt. "+P[first].name+" goes first."],pend:null,rev:null,t:null};
+ blShow("blPlay");sfx.whoosh();blView()}
+const blCur=()=>blS.ps[blS.turn],blNext=i=>(i+1)%blS.ps.length;
+function blTableH(){const S=blS,n=S.pile.length;
+ const ppl='<div class="blppl">'+S.ps.map((p,i)=>'<div class="'+(i===S.turn&&S.stage!=="win"?"on":"")+'">'+pAv(p.id,p.name)+'<span>'+esc(p.name)+'</span><b>'+p.hand.length+'</b></div>').join("")+'</div>';
+ const claim=S.last?'<small>'+esc(S.ps[S.last.pi].name)+' put down</small><b>'+S.last.cards.length+' × '+blPl(S.rank)+'</b>':S.rank!==null?'<small>This round</small><b>'+blPl(S.rank)+'</b>':'<small>New round</small><b>Any card you like</b>';
+ return ppl+'<div class="bltable"><div class="blpile'+(n?"":" empty")+'">'+[...Array(Math.min(4,Math.max(1,Math.ceil(n/3))))].map((_,i)=>'<i style="transform:translate('+(i*3)+'px,'+(-i*3)+'px) rotate('+((i%2?1:-1)*i*3)+'deg)"></i>').join("")+(n?'<b>'+n+'</b>':'')+'</div><div class="blclaim">'+claim+'</div></div>'
+  +'<div class="bllog">'+S.log.slice(-2).map(t=>'<div>'+esc(t)+'</div>').join("")+'</div>'}
+function blView(){const S=blS;if(!S)return;const V=$("blPlay"),p=blCur();
+ if(S.stage==="pass"){V.innerHTML=blTableH()+'<div class="wkpass"><small>'+(S.rank===null?"NEW ROUND":"YOUR TURN")+'</small>'+pAv(p.id,p.name)+'<b>'+esc(p.name)+'</b><p>Take the phone. Only you look at your cards 🤫</p></div><button class="btn" type="button" id="blMe">I\'M '+esc(p.name).toUpperCase()+', SHOW MY CARDS</button><button class="ghost" type="button" id="blQuit">End game</button>';
+  $("blMe").onclick=()=>{sfx.flip();S.stage="hand";S.sel=[];S.claim=null;blView()};blQuitWire();return}
+ if(S.stage==="hand"){const hand=p.hand.slice().sort((a,b)=>blRk(a)-blRk(b)||blSu(a)-blSu(b));
+  let h=blTableH();
+  if(S.pend!==null){const w=S.ps[S.pend];
+   h+='<p class="blnote">🏁 <b>'+esc(w.name)+'</b> just put down their last card'+(S.last.cards.length>1?"s":"")+'! Call bluff now, or they win.</p><div class="blhand">'+hand.map(c=>blCard(c,"")).join("")+'</div><div class="lsbar"><button class="btn blcall" type="button" id="blCall">🚨 BLUFF! THEY LIED</button><button class="ghost" type="button" id="blLet">They win 🏆</button></div>';
+   V.innerHTML=h;$("blCall").onclick=blCall;$("blLet").onclick=()=>blWin(S.pend);return}
+  const newR=S.rank===null,rk=newR?S.claim:S.rank,n=S.sel.length;
+  if(S.last&&S.last.pi!==S.turn)h+='<button class="btn blcall" type="button" id="blCall">🚨 BLUFF! '+esc(S.ps[S.last.pi].name).toUpperCase()+' IS LYING</button>';
+  h+='<p class="blnote">'+(newR?"You start this round. Pick 1 to 4 cards, then choose what you'll say they are.":"Put down 1 to 4 cards and say they're <b>"+blPl(S.rank)+"</b>. Real or not, your call 😏")+'</p>';
+  h+='<div class="blhand" id="blHand">'+hand.map(c=>blCard(c,S.sel.includes(c)?"on":"")).join("")+'</div>';
+  if(newR)h+='<div class="label aklbl">Say they\'re all…</div><div class="blranks" id="blRanks">'+BL_R.map((r,i)=>'<button type="button" data-r="'+i+'" class="'+(S.claim===i?"on":"")+'">'+r+'</button>').join("")+'</div>';
+  h+='<div class="lsbar"><button class="btn" type="button" id="blGo"'+(n&&rk!==null?"":" disabled")+'>'+(n?(rk!==null?"PUT DOWN "+n+" AS "+blPl(rk).toUpperCase():"PICK WHAT TO SAY"):"TAP CARDS TO PICK")+'</button>'+(newR?"":'<button class="ghost" type="button" id="blPass">Pass</button>')+'</div>';
+  V.innerHTML=h;
+  $("blHand").onclick=e=>{const b=e.target.closest(".blc");if(!b)return;const c=+b.dataset.c,i=S.sel.indexOf(c);if(i>=0)S.sel.splice(i,1);else{if(S.sel.length>=4){toast("Max 4 cards at a time");sfx.err();return}S.sel.push(c)}sfx.tap();blView()};
+  if($("blRanks"))$("blRanks").onclick=e=>{const b=e.target.closest("button[data-r]");if(!b)return;S.claim=+b.dataset.r;sfx.tap();blView()};
+  if($("blCall"))$("blCall").onclick=blCall;if($("blPass"))$("blPass").onclick=blPass;$("blGo").onclick=blPlayCards;return}
+ if(S.stage==="reveal"){const R=S.rev,c=S.ps[R.caller],l=S.ps[R.pi];
+  let h='<div class="blrev"><div class="wkhead">🚨 '+esc(c.name).toUpperCase()+' CALLS BLUFF ON '+esc(l.name).toUpperCase()+'</div><p class="blnote">'+esc(l.name)+' said '+R.cards.length+' × '+blPl(R.rank)+'</p><div class="blhand">'+R.cards.map((x,i)=>blCard(x,"flip"+(R.shown?(blRk(x)===R.rank?" good":" bad"):""),i)).join("")+'</div>';
+  if(R.shown)h+='<div class="blverd pop">'+(R.truth?"✅ ALL TRUE!":"🤥 BUSTED!")+'</div><p class="blnote">'+(R.truth?esc(c.name)+" was wrong and picks up "+R.n+" card"+(R.n===1?"":"s")+".":esc(l.name)+" was lying and picks up "+R.n+" card"+(R.n===1?"":"s")+".")+'</p>';
+  h+='</div>';
+  if(R.shown)h+=R.win!==null?'<button class="btn" type="button" id="blNx">SEE THE WINNER 🏆</button>':'<button class="btn" type="button" id="blNx">'+esc(S.ps[S.turn].name).toUpperCase()+' STARTS A NEW ROUND ▶</button>';
+  V.innerHTML=h;
+  if(R.shown)$("blNx").onclick=()=>{sfx.tap();if(R.win!==null)blWin(R.win);else{S.stage="pass";S.rev=null;blView()}};return}
+ if(S.stage==="win"){const w=S.ps[S.win],rk=S.ps.slice().sort((a,b)=>a.hand.length-b.hand.length);
+  V.innerHTML='<div class="wkpass"><small>WINNER</small>'+pAv(w.id,w.name)+'<b>'+esc(w.name)+'</b><p>Emptied their hand first 🏆</p></div><div class="bllog">'+rk.filter(p=>p!==w).map(p=>'<div>'+esc(p.name)+' · '+p.hand.length+' card'+(p.hand.length===1?"":"s")+' left</div>').join("")+'</div><div class="lsbar"><button class="btn" type="button" id="blAgain">PLAY AGAIN ▶</button><button class="ghost" type="button" id="blMenu">Change players</button></div>';
+  $("blAgain").onclick=()=>{sfx.tap();blDeal(S.ps.map(p=>({id:p.id,name:p.name})))};$("blMenu").onclick=()=>{sfx.tap();blRenderPick()}}}
+function blQuitWire(){const b=$("blQuit");if(b)b.onclick=()=>armBtn(b,"Tap again to end",()=>blRenderPick())}
+function blPlayCards(){const S=blS,p=blCur(),rk=S.rank===null?S.claim:S.rank;if(!S.sel.length||rk===null)return;
+ p.hand=p.hand.filter(c=>!S.sel.includes(c));S.pile.push(...S.sel);S.rank=rk;S.last={pi:S.turn,cards:S.sel.slice()};S.passes=0;
+ S.log.push(p.name+" put down "+S.sel.length+" × "+blPl(rk));if(!p.hand.length)S.pend=S.turn;
+ S.sel=[];S.claim=null;S.turn=blNext(S.turn);S.stage="pass";sfx.whoosh();buzz(20);blView()}
+function blPass(){const S=blS,p=blCur();S.passes++;S.log.push(p.name+" passed");sfx.tap();
+ if(S.last&&S.passes>=S.ps.length-1){const n=S.pile.length;S.log.push("Everyone passed. "+n+" card"+(n===1?" is":"s are")+" out of the game.");S.turn=S.last.pi;S.pile=[];S.rank=null;S.last=null;S.passes=0;toast("🗑️ Everyone passed. The pile is cleared!")}
+ else S.turn=blNext(S.turn);
+ S.stage="pass";blView()}
+function blCall(){const S=blS,L=S.last;if(!L)return;const caller=S.turn,truth=L.cards.every(c=>blRk(c)===S.rank),loser=truth?caller:L.pi,n=S.pile.length;
+ S.ps[loser].hand.push(...S.pile);
+ const win=truth&&S.pend===L.pi?L.pi:null;
+ S.log.push(S.ps[caller].name+" called bluff on "+S.ps[L.pi].name+": "+(truth?"it was true!":"busted!")+" "+S.ps[loser].name+" picks up "+n);
+ S.rev={caller,pi:L.pi,cards:L.cards.slice(),rank:S.rank,truth,n,win,shown:false};
+ S.pile=[];S.rank=null;S.last=null;S.passes=0;S.pend=null;S.turn=truth?L.pi:caller;S.stage="reveal";sfx.alarm();buzz([80,40,80]);blView();
+ clearTimeout(S.t);S.t=setTimeout(()=>{if(blS!==S||S.stage!=="reveal")return;S.rev.shown=true;truth?sfx.lose():sfx.boom();blView()},600+L.cards.length*150)}
+function blWin(i){const S=blS;S.win=i;S.stage="win";const w=store.get("bl_wins",{})||{};w[S.ps[i].id]=(w[S.ps[i].id]||0)+1;store.set("bl_wins",w);sfx.win();buzz([40,30,80]);blView()}
+/* ---- Wavelength ---- */
+let wlS=null,wlSel=null,wlR=+store.get("wl_rounds",6)||6;
+const WL_CARDS=[["Cold","Hot"],["Bad movie","Great movie"],["Underrated","Overrated"],["Cheap","Expensive"],["Not spicy","Very spicy"],["Boring subject","Fun subject"],["Useless superpower","Best superpower"],["Bad wedding song","Perfect wedding song"],["Healthy food","Junk food"],["Easy to cook","Hard to cook"],["Villain","Hero"],["Snack","Full meal"],["Normal","Weird"],["Bad excuse for being late","Great excuse"],["Forgettable","Iconic"],["Kid's movie","Adults only"],["Harmless","Dangerous"],["Quiet","Loud"],["Ugly","Beautiful"],["Old fashioned","Modern"],["Smells bad","Smells great"],["Useless gadget","Must-have gadget"],["Bad gift","Great gift"],["Rich person thing","Middle class thing"],["Easy exam","Impossible exam"],["Lazy Sunday","Busy Monday"],["Sad song","Party song"],["Short","Long"],["Sweet","Salty"],["Small city","Huge city"],["Boring job","Dream job"],["Introvert","Extrovert"],["Mild drama","Full Ekta Kapoor drama"],["Chai","Coffee"],["Cringe","Cool"],["Fake news","Real news"],["Ordinary","Magical"],["Safe","Risky"],["Childhood","Adulthood"],["Overpriced","Worth it"],["Feels like Monday","Feels like Friday"],["Bad pickup line","Smooth pickup line"],["Dog person thing","Cat person thing"],["Desi aunty approves","Desi aunty disapproves"],["Light rain","Mumbai monsoon"],["Tiny problem","Huge problem"],["Calm","Chaotic"],["Easy to spell","Hard to spell"]];
+function wlOpen(){$("wlModal").hidden=false;wlRenderPick()}
+function wlClose(){wlS=null;$("wlModal").hidden=true;if(!inGame())renderHome()}
+function wlShow(sec){["wlPick","wlPlay"].forEach(id=>$(id).hidden=id!==sec)}
+function wlRenderPick(){wlShow("wlPick");const L=playersAll();
+ if(!wlSel){const sv=store.get("wl_sel",null);wlSel=Array.isArray(sv)?sv.filter(id=>L.some(p=>p.id===id)):[];if(wlSel.length<2){const me=who||"me";wlSel=[me];L.forEach(p=>{if(wlSel.length<4&&p.id!==me)wlSel.push(p.id)})}}
+ wlSel=wlSel.filter(id=>L.some(p=>p.id===id));
+ $("wlPlayers").innerHTML=L.map(p=>'<button type="button" data-id="'+esc(p.id)+'" class="'+(wlSel.includes(p.id)?"on":"")+'">'+pAv(p.id,p.name)+esc(p.name)+'</button>').join("");
+ $("wlWhoLbl").textContent="Who's playing? ("+wlSel.length+")";
+ $("wlRSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v===wlR));
+ const b=store.get("wl_best",0);$("wlBest").textContent=b?"Best team score: "+b+"%":""}
+$("wlPlayers").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id,i=wlSel.indexOf(id);if(i>=0)wlSel.splice(i,1);else wlSel.push(id);sfx.tap();wlRenderPick()});
+$("wlRSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;wlR=+b.dataset.v;store.set("wl_rounds",wlR);sfx.tap();wlRenderPick()});
+$("wlStart").addEventListener("click",()=>{const L=playersAll(),ps=wlSel.map(id=>L.find(p=>p.id===id)).filter(Boolean);
+ if(ps.length<2){toast("Pick at least 2 players");sfx.err();return}store.set("wl_sel",wlSel);sfx.tap();
+ const deck=totShuffle(WL_CARDS.map((_,i)=>i));wlS={ps,round:0,total:wlR,score:0,deck,stage:"pass",card:null,t:50,g:50,clue:"",hist:[]};wlShow("wlPlay");wlNext()});
+function wlNext(){const S=wlS;S.round++;if(S.round>S.total)return wlEnd();if(!S.deck.length)S.deck=totShuffle(WL_CARDS.map((_,i)=>i));
+ S.card=WL_CARDS[S.deck.pop()];S.t=6+Math.random()*88;S.g=50;S.clue="";S.stage="pass";wlView()}
+const wlPsy=()=>wlS.ps[(wlS.round-1)%wlS.ps.length];
+const wlPt=(v,r)=>{const a=Math.PI*(1-v/100);return [100+r*Math.cos(a),100-r*Math.sin(a)]};
+function wlWedge(v0,v1,col){v0=Math.max(0,v0);v1=Math.min(100,v1);if(v1<=v0)return "";const [x0,y0]=wlPt(v0,90),[x1,y1]=wlPt(v1,90);return '<path d="M100 100L'+x0.toFixed(2)+' '+y0.toFixed(2)+'A90 90 0 0 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z" fill="'+col+'"/>'}
+function wlDial(showT,showN){const S=wlS,t=S.t;let s='<svg viewBox="0 0 200 112" id="wlSvg"'+(showN&&!showT?' class="drag"':'')+' role="img" aria-label="Dial"><path d="M10 100A90 90 0 0 1 190 100Z" fill="#FFF6E0" stroke="#1b1b1b" stroke-width="3"/>';
+ if(showT)s+=wlWedge(t-17.5,t+17.5,"#FFD23F")+wlWedge(t-10.5,t-3.5,"#FF9F43")+wlWedge(t+3.5,t+10.5,"#FF9F43")+wlWedge(t-3.5,t+3.5,"#FF4B3E")+[[-14,"2"],[-7,"3"],[0,"4"],[7,"3"],[14,"2"]].map(([o,l])=>{const v=t+o;if(v<1||v>99)return "";const [x,y]=wlPt(v,78);return '<text x="'+x.toFixed(1)+'" y="'+(y+3).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="900" fill="#1b1b1b">'+l+'</text>'}).join("");
+ s+='<path d="M10 100A90 90 0 0 1 190 100" fill="none" stroke="#1b1b1b" stroke-width="3"/>';
+ if(showN){const [x,y]=wlPt(S.g,86);s+='<line id="wlNl" x1="100" y1="100" x2="'+x.toFixed(2)+'" y2="'+y.toFixed(2)+'" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/><circle id="wlNc" cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="7" fill="#7B61FF" stroke="#1b1b1b" stroke-width="2.5"/>'}
+ return s+'<circle cx="100" cy="100" r="9" fill="#1b1b1b"/></svg>'}
+const wlEnds=()=>'<div class="wlends"><div>⬅ '+esc(wlS.card[0])+'</div><div>'+esc(wlS.card[1])+' ➡</div></div>';
+const wlHead=()=>'<div class="wlscore"><span>ROUND '+wlS.round+' / '+wlS.total+'</span><b>⭐ '+wlS.score+'</b></div>';
+function wlView(){const S=wlS;if(!S)return;const V=$("wlPlay"),p=wlPsy();
+ if(S.stage==="pass"){V.innerHTML=wlHead()+'<div class="wkpass"><small>THE PSYCHIC IS</small>'+pAv(p.id,p.name)+'<b>'+esc(p.name)+'</b><p>Only '+esc(p.name)+' looks at the next screen. Everyone else, eyes off! 🙈</p></div><button class="btn" type="button" id="wlMe">I\'M '+esc(p.name).toUpperCase()+', SHOW THE TARGET</button><button class="ghost" type="button" id="wlQuit">End game</button>';
+  $("wlMe").onclick=()=>{sfx.flip();S.stage="psy";wlView()};$("wlQuit").onclick=e=>armBtn(e.currentTarget,"Tap again to end",wlEnd);return}
+ if(S.stage==="psy"){V.innerHTML=wlHead()+'<div class="wldial">'+wlDial(true,false)+'</div>'+wlEnds()+'<p class="wlnote">The <b style="color:#FF4B3E">red</b> slice is the target. Think of ONE thing that sits right there between <b>'+esc(S.card[0])+'</b> and <b>'+esc(S.card[1])+'</b>.</p><input class="wlinp" id="wlClueIn" maxlength="40" autocomplete="off" placeholder="Type your clue (or just say it out loud)" aria-label="Your clue" value="'+esc(S.clue)+'"><div class="lsbar"><button class="btn" type="button" id="wlHide">HIDE IT & PASS TO THE TEAM ▶</button><button class="ghost" type="button" id="wlSwap">🔄 Different card</button></div>';
+  $("wlHide").onclick=()=>{S.clue=$("wlClueIn").value.trim().slice(0,40);sfx.whoosh();S.stage="team";wlView()};
+  $("wlSwap").onclick=()=>{sfx.tap();if(!S.deck.length)S.deck=totShuffle(WL_CARDS.map((_,i)=>i));S.card=WL_CARDS[S.deck.pop()];S.t=6+Math.random()*88;S.clue=$("wlClueIn").value;wlView()};return}
+ if(S.stage==="team"){V.innerHTML=wlHead()+'<div class="wlclue"><small>'+esc(p.name)+'\'s clue</small><b>'+(S.clue?esc(S.clue):"🗣️ Said out loud")+'</b></div><div class="wldial" id="wlDialBox">'+wlDial(false,true)+'</div><input class="wlrange" id="wlRange" type="range" min="0" max="100" step="0.5" value="'+S.g+'" aria-label="Dial position">'+wlEnds()+'<p class="wlnote">Talk it out, then drag the dial to where you think the target is. '+esc(p.name)+' stays quiet! 🤐</p><button class="btn" type="button" id="wlLock">LOCK IN 🔒</button>';
+  wlDragWire();$("wlLock").onclick=wlLock;return}
+ if(S.stage==="rev"){const d=Math.abs(S.g-S.t),pts=S.last;V.innerHTML=wlHead()+'<div class="wldial">'+wlDial(true,true)+'</div>'+wlEnds()+'<div class="wlpts pop">'+(pts===4?"🎯 BULLSEYE! +4":pts===3?"🔥 SO CLOSE! +3":pts===2?"👍 NOT BAD! +2":"😅 MISSED! +0")+'</div><p class="wlnote">'+(S.clue?"Clue: “"+esc(S.clue)+"”":"")+'</p><button class="btn" type="button" id="wlNx">'+(S.round>=S.total?"SEE THE SCORE ▶":"NEXT ROUND ▶")+'</button>';
+  $("wlNx").onclick=()=>{sfx.tap();wlNext()};return}}
+function wlDragWire(){const S=wlS,el=$("wlSvg"),rg=$("wlRange");let on=false;
+ const set=v=>{S.g=Math.max(0,Math.min(100,v));const [x,y]=wlPt(S.g,86),l=$("wlNl"),c=$("wlNc");l.setAttribute("x2",x.toFixed(2));l.setAttribute("y2",y.toFixed(2));c.setAttribute("cx",x.toFixed(2));c.setAttribute("cy",y.toFixed(2));if(+rg.value!==S.g)rg.value=S.g};
+ const at=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*200,y=(e.clientY-r.top)/r.height*112;let a=Math.atan2(100-y,x-100);if(a<0)a=x<100?Math.PI:0;return (1-a/Math.PI)*100};
+ el.addEventListener("pointerdown",e=>{on=true;try{el.setPointerCapture(e.pointerId)}catch(_){}set(at(e));e.preventDefault()});
+ el.addEventListener("pointermove",e=>{if(on)set(at(e))});
+ const up=()=>{if(on){on=false;sfx.tap()}};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+ rg.oninput=()=>set(+rg.value)}
+function wlLock(){const S=wlS,d=Math.abs(S.g-S.t),pts=d<=3.5?4:d<=10.5?3:d<=17.5?2:0;S.last=pts;S.score+=pts;S.hist.push(pts);S.stage="rev";
+ pts>=3?(sfx.win(),buzz([40,30,80])):pts?sfx.badge():sfx.lose();wlView()}
+function wlEnd(){const S=wlS;if(!S)return;const played=S.hist.length,max=played*4,pc=max?Math.round(S.score/max*100):0;
+ if(played&&pc>(store.get("wl_best",0)||0))store.set("wl_best",pc);
+ const r=pc>=75?["🧠","MIND READERS!","You're basically one brain."]:pc>=50?["📡","SAME WAVELENGTH","Solid teamwork."]:pc>=25?["📻","BIT OF STATIC","You'll sync up next time."]:["📵","NO SIGNAL","Were you even in the same room? 😂"];
+ $("wlPlay").innerHTML='<div class="wkpass"><small>'+r[0]+' TEAM SCORE</small><b>'+S.score+' / '+max+'</b><p>'+r[1]+' '+r[2]+'</p></div><div class="lsbar"><button class="btn" type="button" id="wlAgain">PLAY AGAIN ▶</button><button class="ghost" type="button" id="wlMenu">Change players</button></div>';
+ if(played)pc>=50?sfx.win():sfx.badge();
+ $("wlAgain").onclick=()=>{sfx.tap();$("wlStart").click()};$("wlMenu").onclick=()=>{sfx.tap();wlRenderPick()}}
+/* ---- Just One ---- */
+let joS=null,joSel=null,joN=+store.get("jo_n",8)||8;
+function joWords(){const W=TB_CARDS.map(x=>x[0]).concat(PC_WORDS.filter(x=>x[0]!=="actions").map(x=>x[1]));const seen=new Set();return W.filter(w=>{const k=w.toLowerCase();if(seen.has(k)||w.length>18)return false;seen.add(k);return true})}
+const joNorm=w=>{let s=String(w||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");if(s.length>4&&s.endsWith("es"))s=s.slice(0,-2);else if(s.length>3&&s.endsWith("s"))s=s.slice(0,-1);return s};
+function joLev(a,b){if(Math.abs(a.length-b.length)>1)return 2;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function joOpen(){$("joModal").hidden=false;joRenderPick()}
+function joClose(){joS=null;$("joModal").hidden=true;if(!inGame())renderHome()}
+function joShow(sec){["joPick","joPlay"].forEach(id=>$(id).hidden=id!==sec)}
+function joRenderPick(){joShow("joPick");const L=playersAll();
+ if(!joSel){const sv=store.get("jo_sel",null);joSel=Array.isArray(sv)?sv.filter(id=>L.some(p=>p.id===id)):[];if(joSel.length<3){const me=who||"me";joSel=[me];L.forEach(p=>{if(joSel.length<4&&p.id!==me)joSel.push(p.id)})}}
+ joSel=joSel.filter(id=>L.some(p=>p.id===id));
+ $("joPlayers").innerHTML=L.map(p=>'<button type="button" data-id="'+esc(p.id)+'" class="'+(joSel.includes(p.id)?"on":"")+'">'+pAv(p.id,p.name)+esc(p.name)+'</button>').join("");
+ $("joWhoLbl").textContent="Who's playing? ("+joSel.length+")"+(joSel.length===2?" · with 2, the clue giver writes 2 clues":"");
+ $("joNSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v===joN));
+ const b=store.get("jo_best",null);$("joBest").textContent=b?"Best: "+b.s+" / "+b.n:""}
+$("joPlayers").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id,i=joSel.indexOf(id);if(i>=0)joSel.splice(i,1);else joSel.push(id);sfx.tap();joRenderPick()});
+$("joNSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;joN=+b.dataset.v;store.set("jo_n",joN);sfx.tap();joRenderPick()});
+$("joStart").addEventListener("click",()=>{const L=playersAll(),ps=joSel.map(id=>L.find(p=>p.id===id)).filter(Boolean);
+ if(ps.length<2){toast("Pick at least 2 players");sfx.err();return}store.set("jo_sel",joSel);sfx.tap();
+ let seen=store.get("jo_seen",[]);if(!Array.isArray(seen))seen=[];const W=joWords();let pool=W.filter(w=>!seen.includes(w));if(pool.length<joN){pool=W;seen=[]}
+ const deck=totShuffle(pool.slice()).slice(0,joN);store.set("jo_seen",seen.concat(deck).slice(-200));
+ joS={ps,deck,n:joN,i:0,score:0,lost:0,gi:0,stage:"away",clues:[],ci:0,res:null};joShow("joPlay");joView()});
+const joG=()=>joS.ps[joS.gi%joS.ps.length],joGivers=()=>joS.ps.filter(p=>p!==joG()),joWord=()=>joS.deck[joS.i];
+const joHead=()=>'<div class="joscore"><span>WORD '+(joS.i+1)+' / '+joS.n+'</span><b>✅ '+joS.score+'</b></div>';
+function joView(){const S=joS;if(!S)return;const V=$("joPlay"),g=joG(),G=joGivers();
+ if(S.stage==="away"){V.innerHTML=joHead()+'<div class="wkpass"><small>GUESSING THIS WORD</small>'+pAv(g.id,g.name)+'<b>'+esc(g.name)+'</b><p>'+esc(g.name)+', close your eyes or look away! 🙈 Everyone else writes a clue.</p></div><button class="btn" type="button" id="joGo">START THE CLUES ▶</button><button class="ghost" type="button" id="joQuit">End game</button>';
+  $("joGo").onclick=()=>{sfx.tap();S.clues=[];S.ci=0;S.stage="cpass";joView()};$("joQuit").onclick=e=>armBtn(e.currentTarget,"Tap again to end",joEnd);return}
+ if(S.stage==="cpass"){const p=G[S.ci];V.innerHTML=joHead()+'<div class="wkpass"><small>CLUE '+(S.ci+1)+' OF '+G.length+'</small>'+pAv(p.id,p.name)+'<b>'+esc(p.name)+'</b><p>Take the phone. Don\'t let '+esc(g.name)+' or anyone else see 🤫</p></div><button class="btn" type="button" id="joMe">I\'M '+esc(p.name).toUpperCase()+', SHOW THE WORD</button>';
+  $("joMe").onclick=()=>{sfx.flip();S.stage="clue";joView()};return}
+ if(S.stage==="clue"){const p=G[S.ci],two=S.ps.length===2;
+  V.innerHTML=joHead()+'<div class="joword"><small>The secret word</small><b>'+esc(joWord())+'</b></div><p class="jonote">Write <b>ONE word</b> to help '+esc(g.name)+' guess it. No spaces, and don\'t use the word itself. If someone writes the same clue, both get cancelled!</p><form id="joF" autocomplete="off"><input class="joinp" id="joC1" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(two?"Clue 1":"Your one-word clue")+'" aria-label="Clue">'+(two?'<input class="joinp" id="joC2" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clue 2" aria-label="Second clue">':'')+'<button class="btn" type="submit">LOCK MY CLUE 🔒</button></form>';
+  setTimeout(()=>{try{$("joC1").focus()}catch(e){}},60);
+  $("joF").onsubmit=e=>{e.preventDefault();const vals=[$("joC1").value].concat(two?[$("joC2").value]:[]).map(v=>v.trim());
+   if(vals.some(v=>!v)){toast(two?"Write both clues":"Write a clue first");sfx.err();return}
+   if(vals.some(v=>/\s/.test(v))){toast("Just ONE word, no spaces!");sfx.err();return}
+   if(vals.some(v=>!joNorm(v))){toast("Use letters or numbers");sfx.err();return}
+   if(document.activeElement)document.activeElement.blur();
+   vals.forEach(v=>S.clues.push({by:p.name,w:v,x:null}));S.ci++;sfx.tap();
+   if(S.ci>=G.length){joAuto();S.stage="check"}else S.stage="cpass";joView()};return}
+ if(S.stage==="check"){V.innerHTML=joHead()+'<p class="jonote">🙈 <b>'+esc(g.name)+'</b> keeps looking away!<br>Clue givers: matching clues are crossed out. Tap a clue to cancel or bring it back (e.g. "Dog" and "Doggy" count as the same).</p><div class="joword"><small>The secret word</small><b>'+esc(joWord())+'</b></div><div class="joclues" id="joCl">'+S.clues.map((c,i)=>'<button type="button" data-i="'+i+'" class="'+(c.x?"x":"")+'"><b>'+esc(c.w)+'</b><small>'+(c.x?"🚫 "+esc(c.x):esc(c.by))+'</small></button>').join("")+'</div>'+(S.clues.every(c=>c.x)?'<p class="jonote">😬 Every clue is cancelled. '+esc(g.name)+' will have to guess blind (or skip).</p>':'')+'<button class="btn" type="button" id="joOk">LOOKS GOOD. HAND IT TO '+esc(g.name).toUpperCase()+' ▶</button>';
+  $("joCl").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const c=S.clues[+b.dataset.i];c.x=c.x?null:"Cancelled";sfx.tap();joView()};
+  $("joOk").onclick=()=>{sfx.whoosh();S.stage="gpass";joView()};return}
+ if(S.stage==="gpass"){V.innerHTML=joHead()+'<div class="wkpass"><small>YOUR TURN TO GUESS</small>'+pAv(g.id,g.name)+'<b>'+esc(g.name)+'</b><p>Hand the phone to '+esc(g.name)+'. Eyes open now! 👀</p></div><button class="btn" type="button" id="joMe">I\'M '+esc(g.name).toUpperCase()+', SHOW THE CLUES</button>';
+  $("joMe").onclick=()=>{sfx.flip();S.stage="guess";joView()};return}
+ if(S.stage==="guess"){const ok=S.clues.filter(c=>!c.x),nx=S.clues.length-ok.length;
+  V.innerHTML=joHead()+'<p class="jonote">Your clues'+(nx?' · <b style="color:#FF4B3E">'+nx+' cancelled 🚫</b>':'')+'</p><div class="joclues">'+(ok.length?ok.map(c=>'<div><b>'+esc(c.w)+'</b><small>'+esc(c.by)+'</small></div>').join(""):'<div class="x"><b>No clues</b><small>All cancelled</small></div>')+'</div><form id="joF" autocomplete="off"><input class="joinp" id="joGIn" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your guess" aria-label="Your guess"><div class="lsbar"><button class="btn" type="submit">GUESS ▶</button><button class="ghost" type="button" id="joSkip">Skip this one</button></div></form><p class="jonote" style="font-size:12px;color:var(--muted)">One guess only. A wrong guess also throws away the next word, so skip if you have no idea.</p>';
+  setTimeout(()=>{try{$("joGIn").focus()}catch(e){}},60);
+  $("joF").onsubmit=e=>{e.preventDefault();const v=$("joGIn").value.trim();if(!v){toast("Type a guess, or skip");sfx.err();return}if(document.activeElement)document.activeElement.blur();
+   const a=joNorm(v),b=joNorm(joWord()),right=a===b||(b.length>=5&&joLev(a,b)<=1);joResult(right?"yes":"no",v)};
+  $("joSkip").onclick=()=>joResult("skip","");return}
+ if(S.stage==="res"){const R=S.res,w=joWord();
+  V.innerHTML=joHead()+'<div class="jores pop">'+(R.k==="yes"?"✅ YES!":R.k==="no"?"❌ NOPE":"⏭ SKIPPED")+'</div><div class="joword"><small>'+(R.k==="yes"?"Nailed it":"The word was")+'</small><b>'+esc(w)+'</b></div>'+(R.k==="no"?'<p class="jonote">'+esc(g.name)+' said “'+esc(R.g)+'”. '+(R.burn?"The next word (<b>"+esc(R.burn)+"</b>) is thrown away too.":"")+'</p><button class="ghost" type="button" id="joFix" style="width:100%;margin:0 0 10px">Actually, that\'s right ✅</button>':'')+'<div class="joclues">'+S.clues.map(c=>'<div class="'+(c.x?"x":"")+'"><b>'+esc(c.w)+'</b><small>'+(c.x?"🚫 "+esc(c.x):esc(c.by))+'</small></div>').join("")+'</div><button class="btn" type="button" id="joNx">'+(S.i+1+(R.burn?1:0)>=S.n?"SEE THE SCORE ▶":"NEXT WORD ▶")+'</button>';
+  if($("joFix"))$("joFix").onclick=()=>{sfx.badge();joResult("yes",R.g,true)};
+  $("joNx").onclick=()=>{sfx.tap();S.i+=1+(S.res.burn?1:0);S.gi++;if(S.i>=S.n)return joEnd();S.stage="away";joView()}}}
+function joAuto(){const S=joS,w=joNorm(joWord()),C=S.clues;
+ const parts=String(joWord()).split(/\s+/).map(joNorm).filter(x=>x.length>=2);
+ C.forEach(c=>{const n=joNorm(c.w);if(n===w||parts.includes(n)||(w.length>=3&&n.length>=3&&(n.includes(w)||w.includes(n))))c.x="Too close to the word"});
+ C.forEach((c,i)=>{if(c.x)return;const n=joNorm(c.w),d=C.filter((o,j)=>j!==i&&joNorm(o.w)===n);if(d.length)c.x="Same as "+d.map(o=>o.by===c.by?"their other clue":o.by).join(", ")})}
+function joResult(k,g,fix){const S=joS;if(fix&&S.res&&S.res.k==="no"){S.score++;S.lost--;S.res={k:"yes",g,burn:null};joView();return}
+ let burn=null;if(k==="yes"){S.score++;sfx.win();buzz([40,30,80])}else if(k==="no"){S.lost++;sfx.lose();if(S.i+1<S.n){burn=S.deck[S.i+1];S.lost++}}else sfx.tap();
+ S.res={k,g,burn};S.stage="res";joView()}
+function joEnd(){const S=joS;if(!S)return;const n=S.n,s=S.score;
+ const b=store.get("jo_best",null);if(s&&(!b||s/n>b.s/b.n))store.set("jo_best",{s,n});
+ const pc=s/n,r=pc>=1?["🏆","PERFECT SCORE!","Can you do it again?"]:pc>=.85?["🤩","AMAZING!","Your friends must be impressed."]:pc>=.6?["🙌","GREAT TEAMWORK","That's a score worth celebrating."]:pc>=.4?["🙂","NOT BAD","Try again for a better score."]:["😅","OOPS","Fewer matching clues next time!"];
+ $("joPlay").innerHTML='<div class="wkpass"><small>'+r[0]+' TEAM SCORE</small><b>'+s+' / '+n+'</b><p>'+r[1]+' '+r[2]+'</p></div><div class="lsbar"><button class="btn" type="button" id="joAgain">PLAY AGAIN ▶</button><button class="ghost" type="button" id="joMenu">Change players</button></div>';
+ pc>=.6?sfx.win():sfx.badge();
+ $("joAgain").onclick=()=>{sfx.tap();$("joStart").click()};$("joMenu").onclick=()=>{sfx.tap();joRenderPick()}}
 $("huCard0").addEventListener("click",()=>{sfx.tap();huOpen()});
+$("hgCard0").addEventListener("click",()=>{sfx.tap();hgOpen()});
+$("blCard0").addEventListener("click",()=>{sfx.tap();blOpen()});
+$("wlCard0").addEventListener("click",()=>{sfx.tap();wlOpen()});
+$("joCard0").addEventListener("click",()=>{sfx.tap();joOpen()});
 $("huPlayers").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sfx.tap();const id=b.dataset.id;
  if(huSel.includes(id))huSel=huSel.filter(x=>x!==id);else if(huSel.length<12)huSel.push(id);else toast("Up to 12 players");huRenderPick()});
 $("huCats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sfx.tap();let c=huCatsSel();const k=b.dataset.c;
