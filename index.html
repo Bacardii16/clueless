@@ -2284,7 +2284,7 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
 @media (prefers-reduced-motion:reduce){.lsmk.me::before{animation:none}}
 
 
-.mode.lscard{--g:#18A999}
+.mode.lsmcard{--g:#18A999}
 
 .lsfloors{position:absolute;inset:0;overflow-y:auto;padding:52px 8px 64px;background:linear-gradient(#F4EFE6,#EDE4D3);display:grid;align-content:start;gap:6px}
 .lsfl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:stretch;min-height:54px}
@@ -2518,6 +2518,215 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
 .sndpop .sprow .volr{width:130px}
 .sndpop .spseg{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr)}
 .sndpop .spseg button{font-size:12px;padding:8px 0}
+
+/* ===== v89 · UI upgrade: Games tab, navigation, Me ===== */
+@media (max-width:999px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabbar button{font-size:11px;letter-spacing:.04em;min-width:0}}
+@media (max-width:370px){.tabbar button{font-size:10px;letter-spacing:0}.tabbar button svg{width:21px;height:21px}}
+.tabbar .sidesearch,.tabbar .sidelist{display:none}
+#tab-games{--th:var(--orange)}
+.gsearch{position:sticky;top:0;z-index:6;margin:4px 0 6px;padding:10px 0 6px;background:var(--bg-a)}
+.gsbox{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;background:var(--surface);border:3px solid var(--ol);border-radius:16px;box-shadow:3px 3px 0 var(--ol);color:var(--muted)}
+.gsbox svg{width:20px;height:20px;flex:none}
+.gsbox input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:700 16px var(--f-body);color:var(--ink);padding:0}
+.gsbox input::placeholder{color:var(--muted);font-weight:600}
+.gsbox input::-webkit-search-cancel-button{display:none}
+.gsbox .gsx{flex:none;width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--ink);font-weight:900;font-size:14px;line-height:1}
+.gsbox kbd{display:none;flex:none;font:800 11px var(--f-body);color:var(--muted);border:2px solid var(--line);border-radius:7px;padding:3px 6px}
+.gchips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gchips::-webkit-scrollbar{display:none}
+.gchips button{flex:none;display:flex;align-items:center;gap:6px;border:2.5px solid var(--ol);border-radius:999px;padding:7px 13px;font:800 13px var(--f-body);background:var(--surface);color:var(--ink);box-shadow:2px 2px 0 var(--ol);white-space:nowrap}
+.gchips button i{font-style:normal;font-size:11px;font-weight:800;background:var(--surface-2);border-radius:999px;padding:1px 7px;color:var(--muted)}
+.gchips button.on{background:var(--ol);color:var(--sun)}
+.gchips button.on i{background:var(--sun);color:#1b1b1b}
+.ghd{display:flex;align-items:baseline;gap:10px;margin:18px 2px 10px}
+.ghd h3{margin:0;font:400 24px/1 var(--f-display);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.ghd h3 span{margin-right:6px}
+.ghd small{color:var(--muted);font-weight:700;font-size:13px}
+.ghd em{margin-left:auto;flex:none;font:400 13px var(--f-display);letter-spacing:.1em;font-style:normal;background:var(--surface);border:2px solid var(--ol);border-radius:8px;padding:3px 8px 2px}
+.ghd .gsub{flex-basis:100%;order:3;margin-top:-4px}
+.ghd{flex-wrap:wrap}
+.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:600px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gcell{position:relative;min-width:0;display:flex}
+.gcell[hidden]{display:none}
+.gcell>.mode{width:100%;margin:0;min-height:100%}
+.gfav{position:absolute;top:7px;right:7px;z-index:3;width:32px;height:32px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);border:2.5px solid var(--ol);display:grid;place-items:center;font-size:17px;line-height:1;color:#7A7363;box-shadow:2px 2px 0 var(--ol);transition:transform .15s}
+.gfav:active{transform:scale(.88)}
+.gfav.on{background:var(--sun);color:#1b1b1b}
+.gpl{position:absolute;top:9px;left:9px;z-index:3;background:rgba(27,27,27,.84);color:#fff;font:800 10px var(--f-body);letter-spacing:.05em;padding:4px 7px 3px;border-radius:8px;pointer-events:none}
+.gtopics{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 6px;scrollbar-width:none}
+.gtopics::-webkit-scrollbar{display:none}
+.gtopics button{flex:none;display:flex;align-items:center;gap:8px;border:2.5px solid var(--ol);border-radius:14px;background:var(--surface);padding:5px 12px 5px 5px;font:800 13px var(--f-body);color:var(--ink);box-shadow:2px 2px 0 var(--ol);white-space:nowrap}
+.gtopics button[hidden]{display:none}
+.gta{position:relative;display:block;overflow:hidden;background:var(--tg,var(--surface-2))}
+.gta svg{position:absolute;inset:3px 4px 0;width:calc(100% - 8px);height:calc(100% - 3px)}
+.gtopics .gta{width:44px;height:32px;border-radius:9px;border:2px solid var(--ol);flex:none}
+.grow{display:flex;gap:12px;overflow-x:auto;padding:2px 4px 10px 2px;scroll-snap-type:x proximity;scrollbar-width:none}
+.grow::-webkit-scrollbar{display:none}
+.gtile{flex:none;width:140px;display:flex;flex-direction:column;text-align:left;border:3px solid var(--ol);border-radius:16px;background:var(--surface);box-shadow:3px 3px 0 var(--ol);padding:0;overflow:hidden;scroll-snap-align:start;color:var(--ink)}
+.gtile .gta{height:64px;border-bottom:3px solid var(--ol)}
+.gtile b{font:400 15px/1.05 var(--f-display);letter-spacing:.02em;text-transform:uppercase;padding:8px 10px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gtile small{font-size:11px;font-weight:700;color:var(--muted);padding:0 10px 9px}
+.gtile:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ol)}
+.gempty{text-align:center;padding:34px 16px;background:var(--surface);border:3px dashed var(--line);border-radius:18px;margin-top:12px}
+.gempty b{display:block;font:400 22px var(--f-display);text-transform:uppercase;margin:6px 0 4px}
+.gempty p{margin:0 0 12px;color:var(--muted);font-weight:600}
+.gempty button{border:2.5px solid var(--ol);border-radius:12px;background:var(--sun);color:#1b1b1b;font-weight:800;padding:9px 14px;box-shadow:2px 2px 0 var(--ol)}
+.playmore{margin-top:20px}
+.pmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.pmh .label{margin:0!important}
+.pmall{border:2.5px solid var(--ol);border-radius:999px;background:var(--sun);color:#1b1b1b;font:800 13px var(--f-body);padding:6px 12px;box-shadow:2px 2px 0 var(--ol);white-space:nowrap}
+/* quick launcher */
+.qkov{position:fixed;inset:0;z-index:9000;background:rgba(20,16,40,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(12px,8vh) 12px 12px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.qkov[hidden]{display:none}
+.qkbox{width:min(620px,100%);max-height:min(640px,84vh);display:flex;flex-direction:column;background:var(--bg-a);border:3px solid var(--ol);border-radius:20px;box-shadow:6px 6px 0 var(--ol);overflow:hidden;animation:cbIn .22s cubic-bezier(.3,1.6,.5,1) both}
+.qkbox .gsbox{margin:12px;box-shadow:none}
+.qkres{overflow-y:auto;padding:0 8px 8px}
+.qkres small.qkh{display:block;font:400 12px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:8px 8px 4px}
+.qkit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px;border-radius:12px;color:var(--ink);border:2px solid transparent}
+.qkit .gta{width:56px;height:38px;border-radius:9px;border:2px solid var(--ol);flex:none}
+.qkit b{display:block;font:400 17px/1.1 var(--f-display);letter-spacing:.02em;text-transform:uppercase}
+.qkit span{font-size:12px;font-weight:600;color:var(--muted)}
+.qkit em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.qkit.on{background:var(--surface);border-color:var(--ol);box-shadow:2px 2px 0 var(--ol)}
+.qkfoot{display:none;border-top:2px solid var(--line);padding:9px 14px;font-size:12px;font-weight:700;color:var(--muted)}
+/* Me */
+#tab-me>.tab-head,#tab-me>.card.rank.big,#tab-me .mestats,#tab-me .acct .acwho{display:none!important}
+.mehero{position:relative;overflow:hidden;padding:18px!important;background:var(--red)!important;color:#fff;border:3px solid var(--ol)!important;box-shadow:5px 5px 0 var(--ol)!important;border-radius:20px!important;margin-bottom:14px}
+.mehero::before{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 9deg,transparent 9deg 18deg);pointer-events:none}
+.mhtop{position:relative;display:flex;align-items:center;gap:14px}
+.mhav{position:relative;flex:none;width:84px;height:84px;padding:0;border-radius:50%;background:none}
+.mhav .pav{width:84px!important;height:84px!important;font-size:30px!important;border:3px solid var(--ol);box-shadow:3px 3px 0 var(--ol)!important}
+.mhav .pav.em{font-size:44px!important}
+.mhav i{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ol);display:grid;place-items:center;font-style:normal;font-size:14px;color:#1b1b1b}
+.mhid{flex:1;min-width:0}
+.mhid .mhrank{display:inline-block;background:var(--sun);color:#1b1b1b;border:2px solid var(--ol);border-radius:8px;padding:3px 8px 2px;font:400 12px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.mhid h2{margin:6px 0 4px;font:400 clamp(30px,9vw,46px)/.95 var(--f-display);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 var(--ol);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mhid .acstat{display:block;margin:0;padding:0;background:none;border:0;color:rgba(255,255,255,.92);font-size:12px;font-weight:700;min-height:0}
+.mhsw{flex:none;align-self:flex-start;border:2.5px solid var(--ol);border-radius:12px;background:#fff;color:#1b1b1b;font-weight:800;font-size:13px;padding:8px 12px;box-shadow:2px 2px 0 var(--ol)}
+.mhxp{position:relative;display:flex;align-items:center;gap:12px;margin-top:16px;background:rgba(0,0,0,.18);border:2.5px solid var(--ol);border-radius:14px;padding:10px 12px}
+.mhxp .mhlv{flex:none;width:52px;height:52px;border-radius:14px;background:var(--sun);color:#1b1b1b;border:2.5px solid var(--ol);display:grid;place-items:center;align-content:center;line-height:1}
+.mhxp .mhlv b{font:400 26px/1 var(--f-display)}
+.mhxp .mhlv small{font:800 8px var(--f-body);letter-spacing:.12em}
+.mhxp .xp{height:14px;border-radius:99px;background:rgba(255,255,255,.3);border:2px solid var(--ol);overflow:hidden}
+.mhxp .xp i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#FF9F1C);border-radius:99px}
+.mhxp .xp-txt{color:#fff;font-size:12px;font-weight:700;margin-top:6px}
+.mhxp>div:last-child{flex:1;min-width:0}
+.mhstats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mhstats div{background:#fff;color:#1b1b1b;border:2.5px solid var(--ol);border-radius:14px;padding:9px 6px 8px;text-align:center;box-shadow:2px 2px 0 var(--ol)}
+.mhstats b{display:block;font:400 24px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
+.mhstats span{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B6458}
+.mhstats span::before{content:attr(data-e) " "}
+.megrid{display:grid;gap:14px}
+.mecol{display:grid;gap:14px;align-content:start;min-width:0}
+.mecol>.card{margin:0!important}
+.mecard{padding:14px}
+.mecard .label,.prefs>.label,.acct>.label{display:flex!important;align-items:center;justify-content:space-between;margin:0 0 10px}
+.mecard .label button{border:2px solid var(--ol);border-radius:999px;background:var(--surface-2);color:var(--ink);font:800 11px var(--f-body);letter-spacing:.04em;padding:4px 10px;text-transform:none}
+.mtop{display:grid;gap:8px}
+.mtop button{display:flex;align-items:center;gap:12px;text-align:left;padding:6px;border-radius:12px;background:var(--surface-2);border:2px solid transparent;color:var(--ink)}
+.mtop button:hover{border-color:var(--ol)}
+.mtop .gta{width:54px;height:38px;border-radius:9px;border:2px solid var(--ol);flex:none}
+.mtop b{display:block;font:400 16px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.mtop .mtbar{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:5px;overflow:hidden}
+.mtop .mtbar i{display:block;height:100%;background:var(--orange,#FF8A1F)}
+.mtop em{margin-left:auto;font-style:normal;font-weight:800;font-size:12px;color:var(--muted);white-space:nowrap;padding-right:6px}
+.mtop>div>span{flex:1;min-width:0}
+.mbdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}
+.mbdg div{display:grid;justify-items:center;gap:6px;text-align:center;font-size:11px;font-weight:800;line-height:1.2}
+.mbdg .bdg{width:52px;height:52px}
+.mempty{color:var(--muted);font-weight:600;font-size:14px;margin:2px 0 4px}
+#meCollect .reg.more{display:none}
+#meCollect.open .reg.more{display:grid}
+.collect .colmore{justify-self:start;border:2px solid var(--ol);border-radius:999px;background:var(--surface-2);color:var(--ink);font:800 12px var(--f-body);padding:6px 12px}
+.acct .actweek{margin-top:2px}
+@media (min-width:1000px){
+  #tab-play{margin:0 auto}
+  #tab-map,#tab-passport,#tab-badges{margin:0 auto}
+  #tab-games,#tab-me{max-width:1240px;margin:0 auto;width:100%}
+  .gsbox kbd{display:block}
+  .gsearch{top:0;padding-top:14px}
+  .ggrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+  .gcell>.mode:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 var(--ol)}
+  .gtopics{flex-wrap:wrap;overflow:visible}
+  .grow{flex-wrap:wrap;overflow:visible}
+  .playmore{grid-column:1;margin-top:8px}
+  #pmRow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  #pmRow .gtile{width:auto}
+  .gtile{transition:transform .15s,box-shadow .15s}
+  .gtile:hover{transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--ol)}
+  .qkfoot{display:block}
+  .megrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+  .mehero{padding:26px 28px!important;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 26px;align-items:center}
+  .mehero .mhtop{grid-column:1}
+  .mehero .mhxp{grid-column:1;margin-top:10px}
+  .mehero .mhstats{grid-column:2;grid-row:1 / span 2;margin:0}
+  .mhav,.mhav .pav{width:110px!important;height:110px!important}
+  .mhav .pav{font-size:38px!important}
+  .mhid h2{font-size:58px}
+  .mhstats b{font-size:30px}
+  .tabbar .sidesearch{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;border-radius:12px;border:2px solid #4A443D;color:#CFC4B5;font:700 14px var(--f-body);background:rgba(255,255,255,.05);cursor:pointer}
+  .tabbar .sidesearch:hover{border-color:var(--sun);color:var(--sun)}
+  .tabbar .sidesearch svg{width:18px;height:18px;flex:none}
+  .tabbar .sidesearch span{white-space:nowrap}
+  #tab-games,#tab-me,#tab-map,#tab-passport,#tab-badges{padding-top:46px}
+  .tabbar .sidesearch kbd{white-space:nowrap;margin-left:auto;font:800 11px var(--f-body);border:1.5px solid #5A534A;border-radius:6px;padding:2px 6px;color:#A79E92}
+  .tabbar .sidelist{display:grid;gap:2px;margin-top:18px;padding-top:14px;border-top:2px solid #3A342E}
+  .tabbar .sidelist small{color:#8E8579;font:400 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;padding:0 8px 6px}
+  .tabbar .sidel{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;color:#E8DFD2;font:700 13px var(--f-body);cursor:pointer;min-width:0}
+  .tabbar .sidel:hover,.tabbar .sidel:focus-visible{background:rgba(255,255,255,.08);outline:none}
+  .tabbar .sidel .gta{width:38px;height:27px;border-radius:7px;border:1.5px solid #000;flex:none}
+  .tabbar .sidel span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (min-width:1000px) and (max-height:820px){.tabbar .sidelist{display:none}}
+
+
+/* v90 · sections on the Play page */
+#tab-play .gsl{display:flex!important;align-items:center;gap:8px;margin:22px 2px -4px!important;font:400 20px/1 var(--f-display)!important;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+#tab-play .gsl span{font-size:18px}
+#tab-play .gsl em{font-style:normal;font:800 11px var(--f-body);letter-spacing:.04em;background:var(--surface);border:2px solid var(--ol);border-radius:999px;padding:2px 8px;margin-left:2px}
+#tab-play .gsl::after{content:"";flex:1;height:3px;background:var(--ol);border-radius:3px;opacity:.85;margin-left:4px}
+@media (min-width:1000px){#tab-play .modewrap>.gsl{margin:28px 0 14px!important;font-size:24px!important}#tab-play .modewrap .gsgrid{margin-bottom:4px}}
+
+/* v91 · picture step cards */
+.htp{width:min(440px,100%)!important}
+.htp h2{margin:4px 0 10px!important}
+.htpone{display:flex;gap:10px;align-items:flex-start;background:var(--sun);color:#1b1b1b;border:2.5px solid var(--ol);border-radius:14px;padding:10px 12px;font-weight:800;font-size:15px;line-height:1.35;box-shadow:2px 2px 0 var(--ol);margin:0 0 14px}
+.htpone::before{content:"IN ONE LINE";flex:none;font:400 11px/1.6 var(--f-display);letter-spacing:.12em;background:#1b1b1b;color:var(--sun);border-radius:6px;padding:1px 6px 0;margin-top:1px}
+.htptrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -4px;padding:2px 4px 6px}
+.htptrack::-webkit-scrollbar{display:none}
+.htpcard{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background:var(--surface);border:3px solid var(--ol);border-radius:18px;overflow:hidden;box-shadow:3px 3px 0 var(--ol)}
+.htppic{position:relative;height:150px;display:grid;place-items:center;background:var(--hc,#4D7CFE);border-bottom:3px solid var(--ol);overflow:hidden}
+.htppic::before{content:"";position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 9deg,transparent 9deg 18deg)}
+.htppic span{position:relative;font-size:54px;line-height:1.1;letter-spacing:4px;text-align:center;padding:0 10px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.22));word-break:keep-all}
+.htppic span.sm{font-size:42px}
+.htppic b{position:absolute;left:10px;top:10px;background:#fff;color:#1b1b1b;border:2.5px solid var(--ol);border-radius:9px;font:400 15px/1 var(--f-display);padding:5px 8px 3px}
+.htpcard p{margin:0;padding:14px 16px 16px;font-size:17px;font-weight:700;line-height:1.4;color:var(--ink);min-height:4.2em}
+.htpnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 12px}
+.htparr{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ol);background:var(--surface);color:var(--ink);font:900 22px/1 var(--f-body);box-shadow:2px 2px 0 var(--ol);flex:none}
+.htparr:disabled{opacity:.35;box-shadow:none}
+.htpdots{display:flex;gap:7px;justify-content:center;flex:1}
+.htpdots button{width:10px;height:10px;padding:0;border-radius:99px;background:var(--line);border:2px solid var(--ol);transition:width .2s}
+.htpdots button.on{width:26px;background:var(--ol)}
+.htpskip{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.htptrack{scroll-behavior:auto}}
+
+.lsother{background:#FFF3C4;color:#1b1b1b;border:3px solid var(--ol);border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:3px 3px 0 var(--ol);text-align:left}
+.lsother b{display:block;font:400 18px/1.15 var(--f-display);letter-spacing:.02em;text-transform:uppercase}
+.lsother small{display:block;font-size:13px;font-weight:700;color:#5D564B;margin:4px 0 10px}
+.lsother div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lsother .btn,.lsother .ghost{margin:0;padding:10px 6px;font-size:15px}
+
+/* v92 · lone last card in a section: full-width, picture on the left */
+@media (max-width:999px){
+ #tab-play .modes.topics>.mode:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:52% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:14px;row-gap:6px;padding:0;min-height:0}
+ #tab-play .modes.topics>.mode:last-child:nth-child(odd) .art{grid-column:1;grid-row:1/-1;height:auto;min-height:84px;width:auto;min-width:0;align-self:stretch;overflow:hidden;border-bottom:0;border-right:3px solid var(--ol)}
+ #tab-play .modes.topics>.mode:last-child:nth-child(odd) .art svg{inset:0;left:0;transform:none;width:100%;height:100%}
+ #tab-play .modes.topics>.mode:last-child:nth-child(odd)>b{grid-column:2;grid-row:2;margin:0 12px 0 0;align-self:end}
+ #tab-play .modes.topics>.mode:last-child:nth-child(odd)>small{grid-column:2;grid-row:3;margin:0 12px 0 0}
+ #tab-play .modes.topics>.mode:last-child:nth-child(odd)>.prog{grid-column:2;grid-row:4;margin:4px 12px 12px 0;align-self:start}
+}
 </style>
 
 <div class="deco" aria-hidden="true">
@@ -2598,7 +2807,7 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
         <button class="mode" data-mode="cities" type="button" role="radio"></button>
         <button class="mode" data-mode="mix" type="button" role="radio"></button>
       </div>
-      <div class="label" style="margin:4px 2px -4px">Fun topics</div>
+      <div class="label gsl" style="margin:4px 2px -4px"><span>🎯</span>Fun topics</div>
       <div class="modes topics" role="radiogroup" aria-label="Fun topics">
         <button class="mode" data-mode="movies" type="button" role="radio"></button>
         <button class="mode" data-mode="cricket" type="button" role="radio"></button>
@@ -2641,7 +2850,7 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
         <button class="mode txcard" id="txCard0" type="button"></button>
         <button class="mode mxcard" id="mxCard0" type="button"></button>
         <button class="mode hccard" id="hcCard0" type="button"></button>
-        <button class="mode lscard" id="lsCard0" type="button"></button>
+        <button class="mode lsmcard" id="lsCard0" type="button"></button>
         <button class="mode mrxcard" id="mrxCard0" type="button"></button>
         <button class="mode outcard" id="outCard0" type="button"></button>
         <button class="mode ascard" id="asCard0" type="button"></button>
@@ -2682,6 +2891,12 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
 
     <div class="tab" id="tab-me" hidden>
       <div class="tab-head"><h2>Me</h2><span id="meSince"></span></div>
+      <div class="card mehero" id="meHero">
+        <div class="mhtop"><button type="button" class="mhav" id="mhAv" aria-label="Edit your avatar"></button><div class="mhid"><span class="mhrank" id="mhRank"></span><h2 id="mhName"></h2></div><button type="button" class="mhsw" id="mhSwitch">Switch</button></div>
+        <div class="mhxp"><div class="mhlv"><b id="mhLvl">1</b><small>LEVEL</small></div><div><div class="xp"><i id="mhXp"></i></div><div class="xp-txt" id="mhXpTxt"></div></div></div>
+        <div class="mhstats" id="mhStats"></div>
+      </div>
+      <div class="megrid"><div class="mecol" id="meColA"><div class="card mecard" id="meTop"></div><div class="card mecard" id="meBadges"></div></div><div class="mecol" id="meColB"></div></div>
       <div class="card acct" id="acctCard">
         <div class="acwho"><span class="pav" id="acAv"></span><div><h3 id="acHello">Playing as</h3><p class="sub" id="acSub"></p></div><button id="acSwitch" type="button">Switch</button></div>
         <div class="acstat" id="acStat" role="status"></div>
@@ -3785,8 +4000,12 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
     <div class="modal htp" role="dialog" aria-modal="true" aria-labelledby="htpTitle">
       <div class="kicker">HOW TO PLAY</div>
       <h2 id="htpTitle">Game</h2>
-      <ol class="htpsteps" id="htpSteps"></ol>
-      <button class="btn" id="htpGo" type="button">Got it, let's play</button>
+      <div class="htpone" id="htpOne"></div>
+      <ol class="htpsteps" id="htpSteps" hidden></ol>
+      <div class="htptrack" id="htpTrack" aria-roledescription="carousel"></div>
+      <div class="htpnav"><button type="button" class="htparr" id="htpPrev" aria-label="Previous step">‹</button><div class="htpdots" id="htpDots"></div><button type="button" class="htparr" id="htpNext" aria-label="Next step">›</button></div>
+      <button class="btn" id="htpGo" type="button">Next</button>
+      <button class="htpskip" id="htpSkip" type="button">Skip, I know how to play</button>
     </div>
   </div>
   <div class="overlay" id="pfOv" hidden>
@@ -3804,6 +4023,7 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
       <div id="lsPick" hidden>
         <h2 id="lsPickH">Last Seen</h2>
         <p class="ci-txt" id="lsPickP">Real-life hide and seek. Hiders get a head start to hide nearby. Hunters see them on a live map, but only where each hider was <b>last seen</b>, refreshed every ping. Grab power-ups, stay in the zone, and survive till time runs out.</p>
+        <div class="lsother" id="lsOther" hidden><b>You're still in a <span id="lsOtherN"></span> game</b><small>Code <span id="lsOtherC"></span> · your friends are waiting there</small><div><button type="button" class="btn" id="lsOtherBack">Go back to it</button><button type="button" class="ghost" id="lsOtherLeave">Leave it</button></div></div>
         <div class="lsas" id="lsAs"></div>
         <button class="btn" type="button" id="lsCreate">CREATE A GAME</button>
         <div class="lsor">OR JOIN A FRIEND</div>
@@ -3874,6 +4094,7 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
     </div>
   </div>
   <div class="lssplash" id="lsSplash" hidden role="alert"><div class="ssp-rays"></div><div class="ssp-in"><div class="ssp-e" id="sspE"></div><div class="ssp-t" id="sspT"></div><div class="ssp-s" id="sspS"></div></div><div class="ssp-tap">Tap to close</div></div>
+  <div class="qkov" id="qk" hidden><div class="qkbox" role="dialog" aria-modal="true" aria-label="Search games"><label class="gsbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="qkIn" type="search" placeholder="Search games and topics…" autocomplete="off" aria-label="Search games and topics"><kbd>esc</kbd></label><div class="qkres" id="qkRes" role="listbox"></div><div class="qkfoot">↑ ↓ to move · Enter to play · Esc to close</div></div></div>
   <!-- PASS & PLAY -->
   <div class="overlay" id="ppModal" hidden>
     <div class="modal ooo" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
@@ -5094,7 +5315,7 @@ const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PLAYERS_DEF=[["suku","Suku"],["tiger","Tiger"],["sector5","Sector 5"],["simp","Simp"],["2min","2 Min"],["dahisar","Dahisar ki D"],["me","Me"]];
-const isGlobalKey=k=>k==="who"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
+const isGlobalKey=k=>k==="who"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
 const pfxOf=id=>id==="me"?"iaw_":"iaw_p_"+id+"_";
 var PFX="iaw_";
 try{const w=JSON.parse(localStorage.getItem("iaw_who"));if(w)PFX=pfxOf(w)}catch(e){}
@@ -5561,7 +5782,7 @@ function renderFire(){
 let curTab="play";
 const TABS=[["play","Play",P("M7 4.5v15l12-7.5z")],["map","Map",I.map],["passport","Passport",P("M6 3h12v18H6zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 17.5h6")],["badges","Badges",P("M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 13v4M10 15h4")],["me","Me",P("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6")]];
 function renderTabbar(){
- $("tabbar").innerHTML=TABS.map(([k,l,ic])=>'<button type="button" data-tab="'+k+'" class="'+(k===curTab?"on":"")+'"'+(k===curTab?' aria-current="page"':'')+'>'+ic+l+(k==="badges"&&store.get("badgeDot",false)?'<span class="dot"></span>':'')+'</button>').join("");
+ $("tabbar").innerHTML=(window.__gready?gSideTop():"")+TABS.map(([k,l,ic])=>'<button type="button" data-tab="'+k+'" class="'+(k===curTab?"on":"")+'"'+(k===curTab?' aria-current="page"':'')+'>'+ic+l+(k==="badges"&&store.get("badgeDot",false)?'<span class="dot"></span>':'')+'</button>').join("")+(window.__gready?gSideList():"");
 }
 function setTab(k){
  curTab=k;TABS.forEach(([t])=>$("tab-"+t).hidden=t!==k);
@@ -5641,6 +5862,8 @@ function renderHome(){
  if(curTab==="passport")renderPassport();
  if(curTab==="badges")renderBadges();
  if(curTab==="me")renderMe();
+ if(window.__gready&&curTab==="games")gRender();
+ if(window.__gready&&curTab==="play")pmRender();
  if(typeof renderAcct==="function")renderAcct();
 }
 
@@ -5717,7 +5940,7 @@ function renderBadges(){
   return '<div class="bitem'+(lock?" lock":"")+'">'+bdgHTML(b,lock)+'<b>'+b.name+'</b><small>'+b.desc+'</small>'+(lock&&g>1?'<span class="bp"><i style="width:'+(p/g*100)+'%"></i></span><small>'+p+' / '+g+'</small>':'')+'</div>'}).join("");
 }
 function renderMe(){
- xpFill("m");renderPfList();
+ xpFill("m");renderPfList();if(window.__gready)meRender();
  const l=lvlOf(stats.score),next=RANKS.find(([m])=>m>l);
  $("mXpTxt").textContent+=next?" · "+next[1]+" at level "+next[0]:" · Top rank!";
  const rate=stats.played?Math.round(stats.wins/stats.played*100):0;
@@ -5728,6 +5951,8 @@ function renderMe(){
   row("States & UTs",DATA.filter(d=>solved.india.includes(d.n)).length,DATA.length)+row("Cities",solved.cities.length,CITIES.length)+
   row("Countries",solved.world.length,COUNTRIES.length)+row("Movies",solved.movies.length,MOVIES.length)+row("Cricketers",solved.cricket.length,CRICKETERS.length)+
   row("Stars",solved.stars.length,STARS.length)+row("Dishes",solved.food.length,DISHES.length)+row("Songs",solved.songs.length,SONGS.length)+row("Shows",solved.shows.length,SHOWS.length)+row("Animals",solved.animals.length,ANIMALS.length)+row("Characters",(solved.series||[]).length,SERIES.length)+row("Brands",(solved.brands||[]).length,BRANDS.length)+row("Sports",(solved.sports||[]).length,SPORTS.length)+row("Badges",unlocked.length,BADGES.length);
+ $("meCollect").querySelectorAll(".reg").forEach((r,i)=>{if(i>=6)r.classList.add("more")});$("meCollect").classList.toggle("open",meColOpen);
+ $("meCollect").insertAdjacentHTML("beforeend",'<button type="button" class="colmore">'+(meColOpen?"Show less":"Show all "+$("meCollect").querySelectorAll(".reg").length)+'</button>');
  $("soundToggle2").checked=soundOn;sndRender();
  renderThemeSegs();
 }
@@ -6877,12 +7102,30 @@ function fgBack(ov){if(ov.id==="lsModal"){lsClose();return}const m=ov.querySelec
 /* ---------- v78: how to play + player cards ---------- */
 const HTP={"hcModal":["Call odd or even, then both throw a number from 1 to 6. The total decides the toss. The winner picks bat or bowl.", "The batter and bowler throw a number at the same time. Different numbers? The batter scores their number.", "Same number? OUT! When the overs or wickets run out, the other side chases. Most runs wins."],"lsModal":["Everyone opens Last Seen on their own phone. One person creates a game, friends join with the 4-letter code. Outdoors uses GPS; inside one building, pick Indoor mode and tap your floor and spot instead.", "Pick hunters and hiders. Hiders get a head start to hide inside the zone. Hunters only see where each hider was LAST SEEN, updated every ping.", "Walk to power-ups to grab them. Hunters: get close and tap CATCH. Survive till the timer ends and hiders win."],"imModal": ["Everyone gets the same secret word, except the Imposter, who gets a different one (or nothing).", "Go round the circle. Each person says one word linked to their word. Don't make it too obvious!", "Vote for who you think is faking it. Catch the Imposter and the group wins. Just 2 of you? Guess if there's an Imposter at all."], "rmModal": ["Pass the phone. Each person secretly sees their role: Raja, Mantri, Chor or Sipahi.", "The Raja and Mantri reveal themselves. The Mantri now has to point out the Chor.", "Right guess and everyone keeps their points. Wrong, and the Chor steals the Mantri's 800."], "tbModal": ["Split into two teams. One player describes the word to their own team. Just 2 of you? Describe for each other.", "You can't say the word or any of the red words on the card. Someone from the other team watches.", "Slip up and they hit TABOO. Most cards guessed by the end wins."], "npModal": ["The app picks a letter. Pass the phone round: each person types a Name, Place, Animal and Thing starting with it.", "Beat the timer and don't peek at anyone else's answers! (Prefer paper? Pick Pen & paper.)", "The app shows everyone's answers and scores them: unique 10, same as someone 5, blank or wrong 0. Tap ✗ on fake answers."], "pcModal": ["The artist secretly sees a word, then draws it on the phone. No letters or numbers!", "Everyone else shouts guesses while the timer runs.", "Tap who guessed it. The artist and the guesser both score."], "tdModal": ["Spin the bottle. Whoever it points at is up.", "They pick Truth or Dare and the app gives them one.", "Truth done +1, dare done +2. Chicken out and everyone sees the 🐔."], "bmModal": ["Sit in a circle. The bomb has a secret timer and a category.", "Say something that fits, tap PASS and hand the phone on. No repeats!", "Holding it when it blows? You lose a life. Last one standing wins."], "ttModal": ["One player says three things about themselves. Two are true, one is a lie.", "Everyone else secretly votes on which one is the lie.", "Spot the lie for +1. The teller gets +1 for every person they fooled."], "tmModal": ["Everyone gets a ticket: on this phone, or on their own phone with the room code.", "Numbers 1 to 90 get called out with their classic calls. Mark yours off.", "First to finish a pattern claims it: Early Five, Lines, Four Corners and Full House."], "mfModal": ["Pass the phone. Everyone secretly sees their role: Mafia, Doctor, Detective or Villager.", "At night the Mafia pick a target, the Doctor saves someone and the Detective checks someone.", "By day, talk it out and vote someone out. Village wins when the Mafia are gone."], "c4Modal": ["Take turns dropping a disc into any column.", "Get four in a row across, down or diagonally.", "Play a friend on one phone, or take on Cluey."], "dxModal": ["Take turns drawing one line between two dots.", "Close the fourth side of a box to claim it, then go again.", "When the board is full, most boxes wins."], "rxModal": ["Put the phone flat between two players, one at each end.", "Wait for your half to turn green, then tap it as fast as you can.", "Tap too early and your rival gets the point. On a computer, use A and L."], "wcModal": ["Type a word that starts with the last letter of the word before.", "Beat the timer. No repeats allowed!", "Too slow, stuck or caught making up words? You lose a life."], "fbModal": ["Everyone secretly adds famous names to the bowl. Split into two teams. Just 2 of you? One each.", "Round 1: describe it. Round 2: one word only. Round 3: act it out.", "Same names every round. Most names guessed across all three rounds wins."], "txModal": ["Classic: get 3 in a row on one board.", "Ultimate: 9 small boards. The square you pick sends your rival to that board.", "Win small boards to claim squares on the big one. Play a friend or Cluey."], "mxModal": ["Tap two cards to flip them over.", "Match a pair and they stay face up. No match, they flip back.", "Solo: beat your best time and moves. With friends: find a pair to score and go again."], "huModal": ["The guesser holds the phone on their forehead, screen facing out.", "Friends give clues without saying the word.", "Tilt down (or tap the bottom) if you got it, tilt up (or tap the top) to pass."], "nhModal": ["Everyone holds up their fingers. Someone reads the card out loud.", "If you've done it, put a finger down. Everyone gets one free pass.", "Run out of fingers and you're out. Nobody has to share details."], "chModal": ["One player sees a movie name and acts it out. No talking!", "Everyone else guesses before the timer runs out.", "Guessed it? The actor and the guesser both score. Skip or time out and you do a dare."], "mlModal": ["A \"Most likely to...\" question pops up.", "Everyone secretly votes for the player who fits it best.", "Vote with the majority and you score a point."], "wkModal": ["One player is the Main Player. They secretly pick their answer.", "Everyone else predicts what the Main Player chose.", "Guess right and score a point. Take turns being the Main Player."], "totModal": ["Take turns drawing a question card.", "Answer it honestly. Others can ask follow-ups.", "No scores and no winners. It just keeps going for as long as you like."], "s7Modal": ["Two dice get rolled. Bet on the total: under 7, exactly 7 or over 7.", "Right bet wins you free chips.", "Wrong bet? Do a dare, or confess something instead."], "akModal": ["Sing a Hindi film song.", "The next song must start with the last letter of the one before.", "Beat the clock and don't repeat a song!"], "dcModal": ["A prompt pops up. Anyone can name the obvious answer, so don't!", "Give up to 3 answers. Your rarest one is the one that scores.", "Rarer means fewer other players said it. Play today's 7 or go Endless."], "oooModal": ["Four things show up. Three of them belong together.", "Tap the one that doesn't fit.", "Faster answers score more. Play as long as you like."], "bosModal": ["Two things show up.", "Pick the bigger one, or the smaller one when asked.", "You get 3 lives. Keep that streak going!"], "mpModal": ["Songs on the left, movies on the right.", "Tap a song, then the movie it's from.", "A clean round with no mistakes scores a bonus."], "anaModal": ["A word shows up with its letters jumbled.", "Tap the letters in the right order before time runs out.", "3 lives and endless words. How far can you go?"], "ppModal": ["Add the players, then pass the phone round. No peeking!", "Everyone gets their own puzzle to solve.", "Fewer guesses and fewer hints score more. Top score takes the crown 👑."]};
 let htpFor=null;
+const HOW={"imModal": {"o": "Everyone gets the same word except one faker. Find the faker.", "s": [["📱🔁👥", "Pass the phone. Each person taps to see their secret word."], ["🍕🍕🍕🕵️", "Everyone has the same word. The Imposter has a different word, or none."], ["💬➡️💬", "Go round. Each person says ONE word about their word. Don't make it too easy!"], ["🗳️👉🕵️", "Vote who's faking. Catch the Imposter and everyone else wins."]]}, "rmModal": {"o": "Secret roles. The Mantri has to guess who the Chor is.", "s": [["📱🔁🤫", "Pass the phone. Each person secretly sees their role."], ["👑🧐🦹👮", "Roles: Raja 1000, Mantri 800, Chor 0, Sipahi 500 points."], ["🧐❓🦹", "Raja and Mantri say who they are. Mantri points at the Chor."], ["✅💰 ❌🦹", "Right guess, Mantri keeps 800. Wrong, the Chor takes it."]]}, "tbModal": {"o": "Make your team guess the word without saying the banned words.", "s": [["👥🆚👥", "Make two teams. Just 2 of you? Take turns describing."], ["🗣️🚫📝", "Describe the big word. Don't say it, or the red words under it."], ["🙋✅", "Your team shouts guesses. Got it? Tap ✓ for the next card."], ["🚨⏰🏆", "Said a banned word? The other team hits TABOO. Most cards wins."]]}, "npModal": {"o": "One letter. Fill a Name, Place, Animal and Thing that start with it.", "s": [["🔤 R", "The app picks a letter. Say it's R."], ["🙋🗺️🐘📦", "Write a Name, Place, Animal, Thing: Rahul, Rome, Rabbit, Ring."], ["📱🔁⏱️", "Pass the phone. Each person types theirs before the timer ends."], ["🔟5️⃣0️⃣", "Unique answer 10, same as someone 5, blank 0. Tap ✗ on fake ones."]]}, "pcModal": {"o": "Draw the secret word. Others guess it.", "s": [["🤫🖍️", "The artist secretly sees a word."], ["✏️📱", "They draw it on the phone. No letters or numbers!"], ["🙋🗣️⏱️", "Everyone shouts guesses before time runs out."], ["👆🏆", "Tap who got it. The artist and the guesser both score."]]}, "tdModal": {"o": "Spin the bottle, then pick Truth or Dare.", "s": [["🍾🌀", "Tap to spin the bottle."], ["👉🙋", "Whoever it points at is up."], ["🤔💪", "They pick Truth or Dare. The app gives them one."], ["➕1️⃣ ➕2️⃣", "Truth done +1, dare done +2. Skip it and you get the 🐔."]]}, "bmModal": {"o": "Say a word that fits and pass the bomb before it blows.", "s": [["💣🍎", "The bomb shows a category, like Fruits."], ["🗣️🍌➡️", "Say one that fits, tap PASS and hand the phone on."], ["⏳❓", "The timer is secret. It can blow any second!"], ["💥💔", "Holding it when it blows? You lose a life. Last one left wins."]]}, "ttModal": {"o": "Say 2 truths and 1 lie. Others guess the lie.", "s": [["🗣️✅✅❌", "One person says three things about themselves. One is a lie."], ["🤔🗳️", "Everyone else secretly picks which one is the lie."], ["🎯➕1️⃣", "Spot the lie, +1. The teller gets +1 for each person fooled."]]}, "tmModal": {"o": "Housie! Mark the called numbers and finish a pattern first.", "s": [["🎟️📱", "Everyone gets a ticket, on this phone or their own."], ["📢🔢", "Numbers 1 to 90 are called out. Mark yours."], ["5️⃣➖🔲", "Patterns: Early Five, Top/Middle/Bottom line, Four Corners."], ["🙋🏆", "Done a pattern? Claim it first. Full House wins the game!"]]}, "mfModal": {"o": "The Mafia hide in the village. Vote them out before they win.", "s": [["📱🔁🤫", "Pass the phone. Everyone secretly sees their role."], ["🌙🔪💉🔍", "Night: Mafia pick someone, Doctor saves one, Detective checks one."], ["☀️🗣️🗳️", "Day: talk it out and vote one person out."], ["🏘️🏆", "Village wins when all Mafia are out. Mafia win if they equal the village."]]}, "c4Modal": {"o": "Get 4 of your discs in a row.", "s": [["🔴🟡⬇️", "Take turns dropping a disc into any column."], ["🔴🔴🔴🔴", "Four in a row wins: across, down or slanting."], ["👫🤖", "Play a friend on one phone, or play Cluey."]]}, "dxModal": {"o": "Draw lines. Close a box to own it.", "s": [["•—•", "Take turns drawing one line between two dots."], ["⬜✅🔁", "Close the 4th side of a box? It's yours. Go again."], ["🏁🏆", "Board full? Most boxes wins."]]}, "rxModal": {"o": "Tap faster than your friend when it turns green.", "s": [["📱↔️👫", "Put the phone flat. One player at each end."], ["⏳🟢👆", "Wait for your side to turn green, then tap fast!"], ["🚫👆", "Tap too early and your friend gets the point."]]}, "wcModal": {"o": "Your word must start with the last letter of the previous word.", "s": [["🍎➡️🥚", "Apple ends in E, so next is Egg."], ["⏱️⌨️", "Type yours before the timer ends."], ["🔁🚫💔", "No repeats. Too slow or stuck? You lose a life."]]}, "fbModal": {"o": "Same names, 3 rounds: describe, one word, then act.", "s": [["✍️🥣", "Everyone secretly adds famous names to the bowl."], ["👥🆚👥", "Make two teams. Just 2 of you? One each."], ["1️⃣🗣️ 2️⃣☝️ 3️⃣🎭", "Round 1 describe, Round 2 one word, Round 3 act it out."], ["🏆", "Most names guessed across all rounds wins."]]}, "txModal": {"o": "Tic tac toe. Ultimate mode has 9 small boards.", "s": [["❌⭕❌", "Classic: get 3 in a row."], ["🔲🔲🔲", "Ultimate: 9 small boards inside one big board."], ["👉🔲", "The square you pick tells your rival which board to play next."], ["🏆", "Win small boards to get 3 in a row on the big one."]]}, "mxModal": {"o": "Flip two cards. Find all the matching pairs.", "s": [["🂠🂠👆", "Tap two cards to flip them."], ["🐯🐯✅", "Same picture? They stay open."], ["🐯🦁🔄", "Not a match? They flip back. Remember where they were!"], ["⏱️🏆", "Solo: beat your best time. With friends: most pairs wins."]]}, "huModal": {"o": "Phone on your forehead. Friends give clues, you guess.", "s": [["📱🙆", "Hold the phone on your forehead, screen facing out."], ["🗣️🚫", "Friends give clues without saying the word."], ["⬇️✅ ⬆️⏭️", "Got it? Tilt down. Want to skip? Tilt up."]]}, "nhModal": {"o": "Done it? Put a finger down.", "s": [["🖐️🖐️", "Everyone holds up their fingers."], ["📣🃏", "Someone reads the card out loud."], ["👇😳", "Done it? Put a finger down. No need to explain."], ["✊❌", "No fingers left? You're out."]]}, "chModal": {"o": "Act out the movie. No talking!", "s": [["🤫🎬", "One person secretly sees a movie name."], ["🎭🤐", "They act it out. No talking, no lip-sync!"], ["🙋⏱️", "Everyone else guesses before time runs out."], ["🏆 😬", "Guessed? Both score. Time out? The actor does a dare."]]}, "mlModal": {"o": "Vote who in the group fits the question best.", "s": [["❓😂", "A question pops up: Most likely to be late?"], ["🤫🗳️", "Everyone secretly votes for one person."], ["👥✅", "Vote with the majority and you score."]]}, "wkModal": {"o": "Guess what your friend picked.", "s": [["🙋🤫", "One person secretly picks their answer."], ["🤔👥", "Everyone else guesses what they picked."], ["✅➕1️⃣🔁", "Right guess +1. Then the next person picks."]]}, "totModal": {"o": "Deep questions. Answer honestly. No winners.", "s": [["🃏", "Take turns drawing a question card."], ["💭🗣️", "Answer honestly. Others can ask follow-ups."], ["♾️💛", "No scores. Play as long as you like."]]}, "s7Modal": {"o": "Bet if two dice add up to under 7, 7 or over 7.", "s": [["🎲🎲", "Two dice will roll."], ["⬇️7️⃣⬆️", "Bet: under 7, exactly 7, or over 7."], ["✅🪙 ❌😈", "Right? You win chips. Wrong? Do a dare or confess."]]}, "akModal": {"o": "Sing a song that starts with the last letter of the last song.", "s": [["🎤🎶", "Sing a Hindi film song."], ["🔤➡️🎤", "Next song starts with the last letter of that song."], ["⏱️🔁🚫", "Beat the clock. No repeats!"]]}, "dcModal": {"o": "Give the answer nobody else thinks of.", "s": [["❓", "A prompt shows up, like Name a Bollywood actor."], ["🙅‍♂️🌟", "Skip the obvious one. Everyone will say that!"], ["✍️✍️✍️", "Give up to 3 answers. Your rarest one scores."]]}, "oooModal": {"o": "Four things. Tap the one that doesn't belong.", "s": [["🍎🍌🍇🚗", "Four things show up. Three go together."], ["👆🚗", "Tap the odd one out."], ["⚡🏆", "Faster answers score more."]]}, "bosModal": {"o": "Pick which is bigger, or smaller.", "s": [["🐘🆚🐭", "Two things show up."], ["👆⬆️", "Pick the bigger one (or smaller, when asked)."], ["❤️❤️❤️🔥", "3 lives. Keep your streak going!"]]}, "mpModal": {"o": "Match each song to its movie.", "s": [["🎵⬅️ ➡️🎬", "Songs on the left, movies on the right."], ["👆🎵👆🎬", "Tap a song, then the movie it's from."], ["✨🏆", "No mistakes? Bonus points!"]]}, "anaModal": {"o": "Unjumble the letters to make the word.", "s": [["🔤🌀", "A word shows up with mixed-up letters."], ["👆👆👆", "Tap the letters in the right order."], ["⏱️❤️❤️❤️", "Beat the timer. 3 lives, endless words."]]}, "ppModal": {"o": "Everyone solves a puzzle. Fewest guesses wins.", "s": [["👥➕", "Add all the players."], ["📱🔁🤫", "Pass the phone. Each person solves their own puzzle."], ["🏆👑", "Fewer guesses and hints = more points. Top score wins."]]}, "hcModal": {"o": "Throw a number 1 to 6. Same number = OUT!", "s": [["🪙🔢", "Toss: call odd or even, both throw a number. Winner picks bat or bowl."], ["✊🆚✊", "Batter and bowler throw a number 1 to 6 at the same time."], ["4️⃣🆚2️⃣➕4️⃣", "Different numbers? The batter scores their number."], ["3️⃣🆚3️⃣☝️", "Same number? OUT! Then the other side chases."]]}, "ls:classic": {"o": "Real hide and seek. Hunters only see where you were last seen.", "s": [["📱📱📱🔢", "Everyone opens it on their own phone and joins with the 4-letter code."], ["🙈🏃", "Hiders get a head start to hide inside the zone."], ["🗺️📍⏱️", "Hunters see each hider's last seen spot, updated every ping."], ["🔦🙋", "Hunter close to a hider? Tap CATCH. Survive till time ends to win."]]}, "ls:mrx": {"o": "One person is Mr. X and runs. Everyone else chases.", "s": [["📱📱📱🔢", "Everyone joins with the code. The host picks Mr. X."], ["🏃🎩", "Mr. X gets a head start and sees every detective live."], ["🕵️📍", "Detectives only see Mr. X at each reveal."], ["🙌🔦", "Within about 40 m? Tap CATCH. Time ends first? Mr. X escapes."]]}, "ls:out": {"o": "One hides. Whoever finds them squeezes in too. Last one out loses.", "s": [["📱📱📱🔢", "Everyone joins with the code. The host picks one hider."], ["🙈🏃", "The hider gets a head start."], ["🔥🧊", "Seekers get a hot / cold hint every ping."], ["🤫👥", "Found them? Tap I FOUND THEM and quietly hide with them. Last seeker loses."]]}, "ls:assassin": {"o": "Secretly get your target to hold your object.", "s": [["📱🔢🤫", "Everyone joins. You each get a secret target and an object (a pen, a spoon…)."], ["✍️🤝", "Get your target to take the object from you when nobody's watching."], ["✅🎯", "Tap I GOT THEM. They confirm. You get their target next."], ["🏆", "Last one standing wins."]]}, "ls:treasure": {"o": "Teams follow clues to real spots. First to finish wins.", "s": [["🎯📍", "The host walks to each spot and adds a clue there."], ["👥🆚👥", "Make teams. Each team gets clues in a different order."], ["📜🧭", "Read the clue, work out the place, walk there."], ["🔓🏁", "Reach the spot to unlock the next clue. First team to finish wins."]]}, "ls:territory": {"o": "Stand in squares to capture them for your team.", "s": [["📱📍👥", "Everyone joins with location on and picks a team."], ["🟦🟥🟩", "The area around the host becomes a grid of squares."], ["🧍🟦", "Stand in a square to capture it. Enemy in it too? Nobody gets it."], ["⏱️🏆", "Time up? Team with the most squares wins."]]}, "ls:photo": {"o": "Snap everything on the list, then vote for the best photos.", "s": [["📱🔢📋", "Everyone joins. The host picks a list and starts."], ["📸⏱️", "Snap a photo of each thing on the list before time ends."], ["🗳️🖼️", "Vote for the best photo of each item (not your own)."], ["1️⃣📸 2️⃣🗳️", "1 point per photo, 2 points per vote. Most points wins."]]}, "ls:spy": {"o": "Everyone knows the place except the spy. Find the spy.", "s": [["📱📱📱🔢", "Everyone joins with the code on their own phone."], ["👀🃏🤫", "Tap your card. You see the place and your role, or that you're the spy."], ["🗣️❓", "Take turns asking each other questions about the place."], ["🗳️🕵️", "Vote the spy out. The spy wins by guessing the place."]]}};
+let htpN=0,htpI=0;
 function htpShow(id){if(id==="lsModal"&&typeof lsV==="function"&&LSV[lsV()])HTP.lsModal=LSV[lsV()].htp;const ov=$(id);if(!ov||!HTP[id])return;htpFor=id;
+ const key=id==="lsModal"?"ls:"+lsV():id,H=HOW[key]||{o:"",s:HTP[id].map((t,i)=>[["1️⃣","2️⃣","3️⃣","4️⃣"][i]||"👉",t])};
  $("htpTitle").textContent=(ov.querySelector(".fghead b")||{}).textContent||"How to play";
- $("htpSteps").innerHTML=HTP[id].map(t=>'<li>'+esc(t)+'</li>').join("");
- $("htpOv").hidden=false;setTimeout(()=>$("htpGo").focus(),50)}
+ let col="";try{const cs=getComputedStyle(ov);col=(id==="lsModal"?cs.getPropertyValue("--lsc"):cs.getPropertyValue("--fgc")).trim()}catch(e){}
+ $("htpOv").querySelector(".htp").style.setProperty("--hc",col||"#4D7CFE");
+ $("htpOne").textContent=H.o||"";$("htpOne").hidden=!H.o;
+ htpN=H.s.length;htpI=0;
+ $("htpTrack").innerHTML=H.s.map(([pic,t],i)=>'<div class="htpcard" role="group" aria-label="Step '+(i+1)+' of '+htpN+'"><div class="htppic"><b>'+(i+1)+' / '+htpN+'</b><span'+([...pic].length>5?' class="sm"':'')+' aria-hidden="true">'+esc(pic)+'</span></div><p>'+esc(t)+'</p></div>').join("");
+ $("htpDots").innerHTML=H.s.map((_,i)=>'<button type="button" aria-label="Step '+(i+1)+'" data-hd="'+i+'"></button>').join("");
+ $("htpSteps").innerHTML=H.s.map(x=>'<li>'+esc(x[1])+'</li>').join("");
+ $("htpOv").hidden=false;$("htpTrack").scrollLeft=0;htpSync();setTimeout(()=>$("htpGo").focus(),50)}
+function htpSync(){$("htpDots").querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===htpI);b.setAttribute("aria-current",i===htpI?"step":"false")});
+ $("htpPrev").disabled=htpI===0;$("htpNext").disabled=htpI>=htpN-1;$("htpGo").textContent=htpI>=htpN-1?"Got it, let's play":"Next  ›";$("htpSkip").hidden=htpI>=htpN-1}
+function htpGoTo(i){htpI=Math.max(0,Math.min(htpN-1,i));const t=$("htpTrack"),c=t.children[htpI];if(c)t.scrollTo({left:c.offsetLeft-t.offsetLeft-4,behavior:"smooth"});htpSync()}
+$("htpTrack").addEventListener("scroll",()=>{const t=$("htpTrack"),w=t.clientWidth||1,i=Math.round(t.scrollLeft/(w+12));if(i!==htpI&&i>=0&&i<htpN){htpI=i;htpSync()}},{passive:true});
+$("htpPrev").addEventListener("click",()=>{sfx.tap();htpGoTo(htpI-1)});
+$("htpNext").addEventListener("click",()=>{sfx.tap();htpGoTo(htpI+1)});
+$("htpDots").addEventListener("click",e=>{const b=e.target.closest("[data-hd]");if(b){sfx.tap();htpGoTo(+b.dataset.hd)}});
+$("htpSkip").addEventListener("click",()=>{sfx.tap();htpClose()});
+$("htpOv").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();htpGoTo(htpI+1)}else if(e.key==="ArrowLeft"){e.preventDefault();htpGoTo(htpI-1)}});
 function htpClose(){$("htpOv").hidden=true;if(htpFor){const m=store.get("htp_seen",{});m[htpFor==="lsModal"?"lsModal_"+lsV():htpFor]=1;store.set("htp_seen",m)}htpFor=null}
-$("htpGo").addEventListener("click",()=>{sfx.tap();htpClose()});
+$("htpGo").addEventListener("click",()=>{sfx.tap();if(htpI<htpN-1)htpGoTo(htpI+1);else htpClose()});
 $("htpOv").addEventListener("click",e=>{if(e.target.id==="htpOv")htpClose()});
 document.querySelectorAll(".overlay.fullgame").forEach(ov=>{
  const id=ov.id,h=ov.querySelector(".fghead");if(!h)return;
@@ -6924,6 +7167,129 @@ $("acAv").addEventListener("click",()=>pfOpen(who||"me"));
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
  if(!$("pfOv").hidden){pfClose();e.stopImmediatePropagation();e.preventDefault()}
  else if(!$("htpOv").hidden){htpClose();e.stopImmediatePropagation();e.preventDefault()}},true);
+
+
+/* ===== v89 · Games tab, quick search, sidebar, Me ===== */
+const GAMES=[
+ ["oooCard","quiz",["solo"],"1","odd one out logic"],["bosCard","quiz",["solo"],"1","bigger smaller higher lower numbers"],["mpCard","quiz",["solo"],"1","match pair songs movies"],["anaCard","quiz",["solo"],"1","anagram scramble letters word"],
+ ["dcCard","quiz",["party","two"],"2+","deep cut rare answer"],["akCard","quiz",["party","solo","two"],"1+","antakshari songs music bollywood"],["mxCard0","quiz",["solo","duel","two"],"1-2","memory match pairs cards"],["s7Card","quiz",["solo"],"1","7 up 7 down seven dice chips luck"],
+ ["ppCard","party",["quiz","two"],"2+","pass play battle quiz"],["imCard0","party",["two"],"2+","imposter spy word fake"],["chCard0","party",["two"],"2+","dumb charades act movies"],["tbCard0","party",["two"],"2+","taboo words describe"],["huCard0","party",["two"],"2+","heads up forehead guess"],["pcCard0","party",["two"],"2+","pictionary draw sketch"],["npCard0","party",["two","solo"],"1+","name place animal thing letter"],["fbCard0","party",["two"],"2+","fishbowl names celebrity"],["wcCard0","party",["two"],"2+","word chain letter"],["bmCard0","party",["two"],"2+","pass the bomb hot potato timer"],["ttCard0","party",["two"],"2+","two truths lie"],["tdCard0","party",["two"],"2+","truth or dare bottle"],["nhCard0","party",["two"],"2+","never have i ever fingers"],["wkCard0","party",["two"],"2+","who knows you better friends"],["totCard0","party",["two"],"2+","train of thought deep talk questions"],["mlCard0","party",[],"3+","most likely to vote"],["tmCard0","party",[],"3+","tambola housie bingo numbers"],["rmCard0","party",[],"4","raja mantri chor sipahi"],["mfCard0","party",[],"5+","mafia werewolf night"],
+ ["c4Card0","duel",["two"],"2","connect four 4"],["txCard0","duel",["two"],"2","tic tac toe ultimate xo"],["dxCard0","duel",["two"],"2","dots boxes"],["rxCard0","duel",["two"],"2","reaction duel fastest finger"],["hcCard0","duel",["two","solo"],"1-2","hand cricket odd even bat bowl"],
+ ["lsCard0","live",["two"],"2+","last seen hide seek map gps"],["mrxCard0","live",[],"3+","mr x chase detectives gps"],["outCard0","live",[],"3+","last one out sardines hide"],["asCard0","live",[],"3+","assassin target"],["thCard0","live",["two"],"2+","treasure hunt clues"],["twCard0","live",["two"],"2+","territory wars capture squares"],["phCard0","live",["two"],"2+","photo hunt camera snap"],["spCard0","live",[],"3+","spyfall spy place location"]
+].filter(g=>$(g[0]));
+const GSEC=[["quiz","🧠","Guess & quiz","Quick brain games, solo or with friends"],["party","🎉","Party games","Pass one phone around the room"],["duel","⚔️","1 vs 1","Face off on one phone"],["live","📍","Live games","Everyone on their own phone, out in the real world"]];
+const GCHIP=[["all","All"],["fav","★ Favourites"],["quiz","🧠 Guess & quiz"],["party","🎉 Party"],["duel","⚔️ 1 vs 1"],["live","📍 Live"],["solo","🎯 Solo"],["two","👫 Just 2 of us"]];
+const GFEAT=["imCard0","spCard0","chCard0","hcCard0","lsCard0","akCard","tbCard0","c4Card0"];
+const GMAP={};GAMES.forEach(g=>GMAP[g[0]]=g);
+let gFilter="all",gQuery="";
+const gMe=()=>who||"me";
+function gFavs(){return ((store.get("gfavs",{})||{})[gMe()]||[]).filter(id=>GMAP[id])}
+function gToggleFav(id){const all=store.get("gfavs",{})||{},l=(all[gMe()]||[]).filter(x=>x!==id);if(!gFavs().includes(id))l.unshift(id);all[gMe()]=l;store.set("gfavs",all)}
+function gRecList(){const r=((store.get("grec",{})||{})[gMe()])||{};return Object.entries(r).filter(([k])=>GMAP[k]).sort((a,b)=>b[1].t-a[1].t).map(([k])=>k)}
+function gNote(id){if(!GMAP[id])return;const all=store.get("grec",{})||{},m=all[gMe()]=all[gMe()]||{},o=m[id]||{n:0,t:0};o.n++;o.t=Date.now();m[id]=o;store.set("grec",all)}
+function gTitle(id){const c=$(id),b=c&&c.querySelector("b");return b?b.textContent:id}
+function gSub(id){const c=$(id),b=c&&c.querySelector("small");return b?b.textContent:""}
+function gBg(a){try{const cs=getComputedStyle(a),im=cs.backgroundImage;return (im&&im!=="none"?im:cs.backgroundColor).replace(/"/g,"'")}catch(e){return "var(--surface-2)"}}
+function gArt(id){const c=$(id),a=c&&c.querySelector(".art");if(!a)return '<span class="gta"></span>';
+ return '<span class="gta" style="--tg:'+gBg(a)+'">'+a.innerHTML.replace(/<span class="tick">.*?<\/span>/,"")+'</span>'}
+function gTile(id,sub){return '<button type="button" class="gtile" data-gl="'+id+'">'+gArt(id)+'<b>'+esc(gTitle(id))+'</b><small>'+esc(sub||gSub(id))+'</small></button>'}
+function gLaunch(id){const c=$(id);if(!c)return;if(id.indexOf("m:")===0)return;c.click()}
+document.addEventListener("click",e=>{const c=e.target.closest("button.mode[id]");if(c&&GMAP[c.id])gNote(c.id)},true);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gl]");if(!g)return;e.preventDefault();sfx.tap();const id=g.dataset.gl;if(id.indexOf("m:")===0)gTopic(id.slice(2));else gLaunch(id)});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest&&e.target.closest('[role="button"][data-gl],[role="button"][data-qk]');if(!g)return;e.preventDefault();g.click()});
+function gTopic(m){if(!MODES[m])return;if(curTab!=="play")setTab("play");if(mode!==m)setMode(m);$("playBtn").click()}
+let gBuilt=false;
+function gBuild(){if(gBuilt)return;gBuilt=true;const wrap=document.querySelector("#tab-play .modewrap");
+ GSEC.forEach(([k,e,t,d])=>{const ids=GAMES.filter(g=>g[1]===k).map(g=>g[0]);if(!ids.length)return;
+  const lb=document.createElement("div");lb.className="label gsl";lb.id="gs-"+k;lb.innerHTML='<span>'+e+'</span>'+t+'<em>'+ids.length+'</em>';
+  const gr=document.createElement("div");gr.className="modes topics gsgrid";gr.dataset.sec=k;gr.setAttribute("aria-label",t);
+  ids.forEach(id=>gr.appendChild($(id)));wrap.append(lb,gr)});
+}
+function gTopicsList(){return [...document.querySelectorAll('.mode[data-mode]')].map(b=>b.dataset.mode).filter(m=>m!=="mix"&&MODES[m])}
+function gMatch(id,q,f){const g=GMAP[id],t=(gTitle(id)+" "+gSub(id)+" "+g[4]+" "+g[1]+" "+g[2].join(" ")).toLowerCase();
+ if(q&&!q.split(/\s+/).every(w=>t.includes(w)))return false;
+ if(f==="all")return true;if(f==="fav")return gFavs().includes(id);return g[1]===f||g[2].includes(f)}
+function gTopicMatch(m,q,f){if(!(f==="all"||f==="quiz"||f==="solo"))return false;const t=(MODES[m].title+" guess name wordle quiz "+m).toLowerCase();return !q||q.split(/\s+/).every(w=>t.includes(w))}
+function gRender(){gBuild();const q=gQuery.trim().toLowerCase(),f=gFilter,favs=gFavs();let total=0;
+ GSEC.forEach(([k])=>{const sec=document.querySelector('.gsec[data-sec="'+k+'"]');let n=0;
+  sec.querySelectorAll(".gcell").forEach(c=>{const ok=gMatch(c.dataset.id,q,f);c.hidden=!ok;if(ok)n++;const st=c.querySelector(".gfav"),on=favs.includes(c.dataset.id);st.classList.toggle("on",on);st.textContent=on?"★":"☆";st.setAttribute("aria-label",(on?"Remove ":"Add ")+gTitle(c.dataset.id)+(on?" from":" to")+" favourites");st.setAttribute("aria-pressed",on)});
+  let tn=0;if(k==="quiz"){const tp=$("gTopics");tp.innerHTML=gTopicsList().map(m=>{const ok=gTopicMatch(m,q,f);if(ok)tn++;return '<button type="button" data-gl="m:'+m+'"'+(ok?"":" hidden")+'><span class="gta" style="--tg:'+gBg(document.querySelector('.mode[data-mode="'+m+'"] .art'))+'">'+((document.querySelector('.mode[data-mode="'+m+'"] .art')||{}).innerHTML||"")+'</span>'+esc(MODES[m].title)+'</button>'}).join("");tp.hidden=!tn}
+  sec.hidden=!(n+tn);sec.querySelector(".gsc").textContent=n+(tn?" + "+tn+" topics":"");total+=n+tn});
+ const counts={};GCHIP.forEach(([k])=>counts[k]=k==="all"?GAMES.length:k==="fav"?favs.length:GAMES.filter(g=>g[1]===k||g[2].includes(k)).length);
+ $("gChips").querySelectorAll("[data-gf]").forEach(b=>{b.classList.toggle("on",b.dataset.gf===f);b.setAttribute("aria-selected",b.dataset.gf===f);b.querySelector("i").textContent=counts[b.dataset.gf]});
+ $("gCount").textContent=GAMES.length+" games · "+gTopicsList().length+" topics";document.querySelector("#tab-games .tab-head").dataset.big=GAMES.length;
+ const rec=gRecList().slice(0,10),showRec=!q&&f==="all"&&rec.length;$("gRecentWrap").hidden=!showRec;if(showRec)$("gRecent").innerHTML=rec.map(id=>gTile(id)).join("");
+ $("gEmpty").hidden=!!total;$("gEmptyTxt").textContent=f==="fav"&&!favs.length?"Tap the ☆ on any game to keep it here.":"Nothing matches “"+gQuery.trim()+"”. Try another word or filter.";
+ $("gQx").hidden=!gQuery}
+$("gQ")&&$("gQ").addEventListener("input",e=>{gQuery=e.target.value;gRender()});
+$("gQ")&&$("gQ").addEventListener("keydown",e=>{if(e.key==="Escape"){gQuery="";e.target.value="";gRender();e.target.blur()}if(e.key==="Enter"){const c=document.querySelector("#gSections .gcell:not([hidden])");if(c){e.target.blur()}}});
+$("gQx")&&$("gQx").addEventListener("click",()=>{gQuery="";$("gQ").value="";gRender();$("gQ").focus()});
+$("gChips")&&$("gChips").addEventListener("click",e=>{const b=e.target.closest("[data-gf]");if(!b)return;sfx.tap();gFilter=b.dataset.gf;gRender();b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
+$("gSections")&&$("gSections").addEventListener("click",e=>{const b=e.target.closest(".gfav");if(!b)return;e.stopPropagation();sfx.pop();gToggleFav(b.dataset.fav);gRender();renderTabbar();toast(gFavs().includes(b.dataset.fav)?"★ Added to favourites":"Removed from favourites")});
+$("gEmptyReset")&&$("gEmptyReset").addEventListener("click",()=>{gFilter="all";gQuery="";$("gQ").value="";gRender()});
+
+function pmRender(){return;const ids=[...new Set([...gFavs(),...gRecList(),...GFEAT])].filter(id=>GMAP[id]).slice(0,8);$("pmAll").textContent="All "+GAMES.length+" games →";
+ $("pmRow").innerHTML=ids.map(id=>gTile(id,gFavs().includes(id)?"★ Favourite":gRecList().includes(id)?"Played recently":"👥 "+GMAP[id][3]+" players")).join("")}
+/* sidebar (desktop) */
+const GSRCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+function gSideTop(){return '<div class="sidesearch" role="button" tabindex="0" data-qk="1">'+GSRCH+'<span>Search games</span><kbd>'+(isMac?"⌘K":"Ctrl K")+'</kbd></div>'}
+function gSideList(){const f=gFavs().slice(0,5),r=gRecList().filter(id=>!f.includes(id)).slice(0,Math.max(0,5-f.length));
+ const row=id=>'<div class="sidel" role="button" tabindex="0" data-gl="'+id+'">'+gArt(id)+'<span>'+esc(gTitle(id))+'</span></div>';
+ if(!f.length&&!r.length)return '<div class="sidelist"><small>Try these</small>'+GFEAT.slice(0,4).map(row).join("")+'</div>';
+ return '<div class="sidelist">'+(f.length?'<small>★ Favourites</small>'+f.map(row).join(""):"")+(r.length?'<small'+(f.length?' style="margin-top:8px"':'')+'>Recently played</small>'+r.map(row).join(""):"")+'</div>'}
+document.addEventListener("click",e=>{if(e.target.closest("[data-qk]")){sfx.tap();qkOpen()}});
+/* quick launcher */
+let qkSel=0,qkItems=[];
+function qkIndex(){gBuild();return GAMES.map(g=>({id:g[0],t:gTitle(g[0]),s:gSub(g[0]),c:GSEC.find(x=>x[0]===g[1])[2],k:(g[4]+" "+g[1]+" "+g[2].join(" ")).toLowerCase()})).concat(gTopicsList().map(m=>({id:"m:"+m,t:MODES[m].title,s:"Guess the name, letter by letter",c:"Topic",k:("guess name wordle quiz topic "+m).toLowerCase()})))}
+function qkArt(id){if(id.indexOf("m:")===0){const a=document.querySelector('.mode[data-mode="'+id.slice(2)+'"] .art');return '<span class="gta" style="--tg:'+gBg(a)+'">'+(a?a.innerHTML.replace(/<span class="tick">.*?<\/span>/,""):"")+'</span>'}return gArt(id)}
+function qkRender(){const q=$("qkIn").value.trim().toLowerCase(),idx=qkIndex();let html="";
+ if(!q){const rec=gRecList().slice(0,4),fav=gFavs().slice(0,4),seen=new Set();const pick=a=>a.filter(id=>!seen.has(id)&&seen.add(id));
+  const groups=[["★ Favourites",pick(fav)],["Recently played",pick(rec)],["Popular",pick(GFEAT)]].filter(x=>x[1].length);
+  qkItems=[];groups.forEach(([h,ids])=>{html+='<small class="qkh">'+h+'</small>';ids.forEach(id=>{const it=idx.find(x=>x.id===id);if(it){html+=qkRow(it,qkItems.length);qkItems.push(it)}})})}
+ else{const sc=it=>{const t=it.t.toLowerCase();if(t.startsWith(q))return 0;if(t.split(/\s+/).some(w=>w.startsWith(q)))return 1;if(t.includes(q))return 2;const all=(t+" "+it.s.toLowerCase()+" "+it.k);return q.split(/\s+/).every(w=>all.includes(w))?3:9};
+  qkItems=idx.map(it=>[sc(it),it]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].t.localeCompare(b[1].t)).slice(0,12).map(x=>x[1]);
+  html=qkItems.length?qkItems.map((it,i)=>qkRow(it,i)).join(""):'<p class="mempty" style="padding:18px 10px;text-align:center">No games match “'+esc(q)+'”.</p>'}
+ qkSel=Math.min(qkSel,Math.max(0,qkItems.length-1));$("qkRes").innerHTML=html;qkHi()}
+function qkRow(it,i){return '<button type="button" class="qkit" role="option" data-qi="'+i+'">'+qkArt(it.id)+'<div><b>'+esc(it.t)+'</b><span>'+esc(it.s)+'</span></div><em>'+esc(it.c)+'</em></button>'}
+function qkHi(){$("qkRes").querySelectorAll(".qkit").forEach(b=>{const on=+b.dataset.qi===qkSel;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);if(on)b.scrollIntoView({block:"nearest"})})}
+function qkGo(i){const it=qkItems[i];if(!it)return;qkClose();sfx.tap();if(it.id.indexOf("m:")===0)gTopic(it.id.slice(2));else{if(inGame())show("home");gLaunch(it.id)}}
+function qkOpen(){$("qk").hidden=false;$("qkIn").value="";qkSel=0;qkRender();setTimeout(()=>$("qkIn").focus(),20)}
+function qkClose(){$("qk").hidden=true}
+$("qkIn").addEventListener("input",()=>{qkSel=0;qkRender()});
+$("qkIn").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();qkSel=Math.min(qkItems.length-1,qkSel+1);qkHi()}else if(e.key==="ArrowUp"){e.preventDefault();qkSel=Math.max(0,qkSel-1);qkHi()}else if(e.key==="Enter"){e.preventDefault();qkGo(qkSel)}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();qkClose()}});
+$("qkRes").addEventListener("click",e=>{const b=e.target.closest("[data-qi]");if(b)qkGo(+b.dataset.qi)});
+$("qkRes").addEventListener("mousemove",e=>{const b=e.target.closest("[data-qi]");if(b&&+b.dataset.qi!==qkSel){qkSel=+b.dataset.qi;qkHi()}});
+$("qk").addEventListener("click",e=>{if(e.target.id==="qk")qkClose()});
+document.addEventListener("keydown",e=>{const typing=/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))||e.target.isContentEditable;
+ if((e.metaKey||e.ctrlKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();$("qk").hidden?qkOpen():qkClose();return}
+ if(e.key==="/"&&!typing&&$("qk").hidden&&!$("home").hidden&&!document.querySelector(".overlay:not([hidden])")){e.preventDefault();qkOpen()}});
+/* Me */
+let meColOpen=false,meBuilt=false;
+function meBuild(){if(meBuilt)return;meBuilt=true;
+ const B=$("meColB"),A=$("meColA");A.insertBefore($("acctCard"),A.firstChild);
+ const ac=$("acctCard");if(!ac.querySelector(":scope>.label")){const l=document.createElement("div");l.className="label";l.textContent="This week";ac.insertBefore(l,ac.firstChild)}
+ $("mhName").insertAdjacentElement("afterend",$("acStat"));
+ B.append($("pfList"),$("meCollect"),document.querySelector("#tab-me .card.prefs"));
+ const pr=document.querySelector("#tab-me .card.prefs");if(!pr.querySelector(":scope>.label")){const l=document.createElement("div");l.className="label";l.textContent="Settings";pr.insertBefore(l,pr.firstChild)}
+ $("mhAv").addEventListener("click",()=>{sfx.tap();openLanding();avMode=null;$("lEdit").click()});
+ $("mhSwitch").addEventListener("click",()=>{sfx.tap();openLanding()});
+ $("meCollect").addEventListener("click",e=>{if(e.target.closest(".colmore")){meColOpen=!meColOpen;sfx.tap();renderMe()}});
+ $("meBadges").addEventListener("click",e=>{if(e.target.closest("[data-seeb]")){sfx.tap();setTab("badges")}});}
+function meRender(){meBuild();const id=who||"me",nm=acct.on?acct.nick:playerName(id);
+ $("mhAv").innerHTML=pAv(id,nm)+'<i aria-hidden="true">✏️</i>';$("mhName").textContent=nm||"You";xpFill("mh");
+ const rate=stats.played?Math.round(stats.wins/stats.played*100):0;
+ $("mhStats").innerHTML=[["🏆","Points",stats.score],["✅","Wins",stats.wins],["🎮","Played",stats.played],["📈","Win rate",rate+"%"],["🔥","Best streak",stats.best],["📅","Daily best",store.get("dbest",0)]].map(([e,k,v])=>'<div><b>'+v+'</b><span data-e="'+e+'">'+k+'</span></div>').join("");
+ // top games
+ const gp=((store.get("gplays",{})||{})[id])||{},rec=((store.get("grec",{})||{})[id])||{},cnt={};
+ Object.entries(gp).forEach(([k,n])=>{const pre=k.replace(/Modal$/,""),c=$(pre+"Card0")?pre+"Card0":$(pre+"Card")?pre+"Card":null;if(c&&GMAP[c])cnt[c]=Math.max(cnt[c]||0,n)});
+ Object.entries(rec).forEach(([k,o])=>{if(GMAP[k])cnt[k]=Math.max(cnt[k]||0,o.n||0)});
+ const top=Object.entries(cnt).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top.length?top[0][1]:1;
+ $("meTop").innerHTML='<div class="label">Your top games<button type="button" data-tab-go="play">All games</button></div>'+(top.length?'<div class="mtop">'+top.map(([k,n])=>'<button type="button" data-gl="'+k+'">'+gArt(k)+'<span><b>'+esc(gTitle(k))+'</b><span class="mtbar"><i style="width:'+Math.round(n/mx*100)+'%"></i></span></span><em>'+n+' play'+(n===1?"":"s")+'</em></button>').join("")+'</div>':'<p class="mempty">Play a few party games and your favourites show up here.</p>');
+ const bl=unlocked.slice(-6).reverse().map(i=>BADGES.find(b=>b.id===i)).filter(Boolean);
+ $("meBadges").innerHTML='<div class="label">Badges · '+unlocked.length+' / '+BADGES.length+'<button type="button" data-seeb="1">See all</button></div>'+(bl.length?'<div class="mbdg">'+bl.map(b=>'<div>'+bdgHTML(b,false)+esc(b.name)+'</div>').join("")+'</div>':'<p class="mempty">Win your first round to unlock a badge.</p>');}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab-go]");if(b){sfx.tap();setTab(b.dataset.tabGo)}});
+gBuild();window.__gready=true;renderTabbar();if(curTab==="play")pmRender();if(curTab==="me")renderMe();if(curTab==="games")gRender();
 
 /* ---------- v6: desktop game rail ---------- */
 const hintsEl=document.querySelector("#game .hints"),hintsHome=document.createComment("hints-home");
@@ -9423,14 +9789,26 @@ function lsDist(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+
 function lsAv(av){av=av||{};const g=String(av.g||"").replace(/[^#0-9a-zA-Z(),.% -]/g,"");if(avOk(av.f))return '<span class="pav face" style="--pg:'+g+'" aria-hidden="true">'+avSVG(av.f)+'</span>';return '<span class="pav'+(av.em?" em":"")+'" style="--pg:'+g+'" aria-hidden="true">'+esc(av.t||"?")+'</span>'}
 function lsMe(){const id=who||"me",p=playersAll().find(x=>x.id===id),name=p?p.name:"Me",c=pCustom(id);return {name,av:{t:pFace(id,name),em:!!(c&&c.e),g:pColor(id),f:c&&avOk(c.f)?c.f:""}}}
 function lsShow(sec){["lsWeb","lsPick","lsLobby","lsGame","lsEnd"].forEach(id=>$(id).hidden=id!==sec);if($("lsDock"))$("lsDock").hidden=!(sec==="lsLobby"||sec==="lsGame"||sec==="lsEnd")}
-function lsOpen(code,variant){LS.variant=variant||"classic";if(!LS.st)lsTitle();$("lsModal").hidden=false;
+const lsVarOf=st=>(st&&st.hunt&&st.hunt.settings&&st.hunt.settings.variant)||"classic";
+const lsAlone=st=>st.hunt.status==="ended"||(st.hunt.status==="lobby"&&(st.players||[]).length<=1);
+function lsDrop(){lsStop();LS.st=null;LS.code=null;LS.chatSeen=null;LS.chatKey=null;lsKillMap();sspClear()}
+function lsLeaveQuiet(code){if(code)HOST.hunt({action:"leave",code}).catch(()=>{});if(store.get("ls_code","")===code)store.set("ls_code","")}
+function lsOtherShow(st){LS.other=st;const v=LSV[lsVarOf(st)]||LSV.classic;$("lsOtherN").textContent=v.t;$("lsOtherC").textContent=st.hunt.code;$("lsOther").hidden=false}
+function lsOpen(code,variant){variant=variant||"classic";$("lsOther").hidden=true;
+ if(LS.st&&((code&&LS.st.hunt.code!==code)||(!code&&lsVarOf(LS.st)!==variant))){const st=LS.st;lsDrop();if(lsAlone(st))lsLeaveQuiet(st.hunt.code);else if(!code)lsOtherShow(st)}
+ LS.variant=variant;lsTitle();$("lsModal").hidden=false;
+ if(LS.other&&!code&&lsVarOf(LS.other)===variant){const st=LS.other;LS.other=null;$("lsOther").hidden=true;lsApply(st);lsTick();return}
  if(!lsHost()){lsShow("lsWeb");return}
  const m=lsMe();$("lsAs").innerHTML='Playing as '+lsAv(m.av)+'<span>'+esc(m.name)+'</span>';
- const want=code||LS.code||store.get("ls_code","");
- if(want){lsShow("lsPick");$("lsCodeIn").value=want;lsCall(Object.assign({action:"join",code:want},lsMe()),!!(!code)).catch(()=>{store.set("ls_code","");LS.code=null})}
- else lsShow("lsPick");
-}
-function lsClose(){sspClear();lsStop();$("lsModal").hidden=true;if(!inGame())renderHome()}
+ if(LS.other&&!code){lsShow("lsPick");$("lsCodeIn").value="";lsOtherShow(LS.other);return}
+ const want=code||LS.code||store.get("ls_code","");$("lsCodeIn").value=code||"";lsShow("lsPick");
+ if(!want)return;
+ if(code||LS.st){lsCall(Object.assign({action:"join",code:want},lsMe()),!code).catch(()=>{store.set("ls_code","");LS.code=null});return}
+ HOST.hunt(Object.assign({action:"join",code:want},lsMe())).then(st=>{if(!st||!st.hunt)return;
+  if(lsVarOf(st)===variant){lsApply(st);return}
+  if(lsAlone(st)){lsLeaveQuiet(st.hunt.code);return}
+  lsOtherShow(st)}).catch(()=>{store.set("ls_code","")})}
+function lsClose(){sspClear();if(LS.st&&lsAlone(LS.st)){const c=LS.st.hunt.code;lsDrop();lsLeaveQuiet(c);lsShow("lsPick")}else lsStop();$("lsModal").hidden=true;if(!inGame())renderHome()}
 function lsStop(){clearInterval(LS.poll);clearInterval(LS.clock);LS.poll=LS.clock=null;
  if(LS.watch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(LS.watch)}LS.watch=null;
  if(LS.wake){try{LS.wake.release()}catch(e){}LS.wake=null}}
@@ -9660,7 +10038,9 @@ function lsRenderEnd(){if(lsV()!=="classic"&&lsV()!=="mrx")return lsEndNew();con
  $("lsLeave3").onclick=()=>lsArm("leave","Tap again to leave",lsLeave)}
 function lsClock(){if(!LS.st||$("lsModal").hidden)return;
  {const h=LS.st.hunt;if(h.status==="running"&&h.endAt){const l=new Date(h.endAt).getTime()-lsNow(),k=h.code+":"+h.round+":"+h.endAt;if(l<=60000&&l>52000&&LS.warned!==k){LS.warned=k;lsSplash({k:"warn",e:"⏰",t:"1 MIN LEFT",s:"Hurry up!",sfx:"alarm",ms:1400})}}}if($("lsGpsT"))$("lsGpsT").innerHTML=lsGps();document.querySelectorAll("#lsModal [data-left]").forEach(e=>{const l=+e.dataset.left-lsNow();e.textContent=e.dataset.long?lsDur(l):lsT(l)});if(lsV()==="territory"&&LS.st.hunt.status==="running")lsTWcap();if(lsIn()&&LS.st.hunt.status==="running"&&!$("lsSpot").hidden)lsSpot();document.querySelectorAll("#lsModal [data-at]").forEach(e=>e.textContent=lsAgo(e.dataset.at));if(LS.st.hunt.status==="running"){lsHud();lsBar()}}
-$("lsCreate").addEventListener("click",()=>{sfx.tap();lsCall(Object.assign({action:"create",variant:LS.variant},lsMe())).catch(()=>{})});
+$("lsOtherBack").addEventListener("click",()=>{sfx.tap();const st=LS.other;if(!st)return;LS.other=null;$("lsOther").hidden=true;LS.variant=lsVarOf(st);lsApply(st);lsTick()});
+$("lsOtherLeave").addEventListener("click",()=>{sfx.tap();const st=LS.other;LS.other=null;$("lsOther").hidden=true;if(st)lsLeaveQuiet(st.hunt.code);toast("Left that game")});
+$("lsCreate").addEventListener("click",()=>{sfx.tap();if(LS.other){lsLeaveQuiet(LS.other.hunt.code);LS.other=null;$("lsOther").hidden=true}lsCall(Object.assign({action:"create",variant:LS.variant},lsMe())).catch(()=>{})});
 $("mrxCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"mrx")});
 /* ---- Spyfall ---- */
 const LSR={};
@@ -9904,7 +10284,7 @@ $("thCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"treasure")});
 $("twCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"territory")});
 $("phCard0").addEventListener("click",()=>{sfx.tap();lsOpen(null,"photo")});
 
-$("lsJoinF").addEventListener("submit",e=>{e.preventDefault();const c=$("lsCodeIn").value.toUpperCase().replace(/[^A-Z]/g,"");if(c.length!==4){toast("Codes are 4 letters");sfx.err();return}sfx.tap();lsCall(Object.assign({action:"join",code:c},lsMe())).catch(()=>{})});
+$("lsJoinF").addEventListener("submit",e=>{e.preventDefault();const c=$("lsCodeIn").value.toUpperCase().replace(/[^A-Z]/g,"");if(c.length!==4){toast("Codes are 4 letters");sfx.err();return}sfx.tap();if(LS.other&&LS.other.hunt.code!==c){lsLeaveQuiet(LS.other.hunt.code);LS.other=null;$("lsOther").hidden=true}lsCall(Object.assign({action:"join",code:c},lsMe())).catch(()=>{})});
 $("lsCodeIn").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4)});
 $("lsShare").addEventListener("click",()=>{const url=location.origin+location.pathname+"?hunt="+LS.code,txt="Join my Last Seen game on Clueless! Code "+LS.code+": "+url;
  sfx.tap();if(navigator.share){navigator.share({title:"Last Seen",text:txt}).catch(()=>{});return}
