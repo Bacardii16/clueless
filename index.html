@@ -2740,6 +2740,31 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
 .switch span::after{box-sizing:border-box;top:2px;left:2px;width:22px;height:22px}
 .switch input:checked + span::after{transform:translateX(22px)}
 .pref,.settings .row{padding-right:2px}
+
+/* v95 · navigation shortcuts */
+.brand{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.brand:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+.brand:active{transform:scale(.97)}
+#dStreak{cursor:pointer}
+.jumpbar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jumpbar::-webkit-scrollbar{display:none}
+.jumpbar button{flex:none;border:2.5px solid var(--ol);border-radius:999px;background:var(--surface);color:var(--ink);font:800 13px var(--f-body);padding:7px 12px;box-shadow:2px 2px 0 var(--ol);white-space:nowrap}
+.jumpbar button:active{transform:translate(2px,2px);box-shadow:none}
+@media (min-width:1000px){.jumpbar{flex-wrap:wrap;overflow:visible}.jumpbar button:hover{background:var(--sun);color:#1b1b1b}}
+.mhstats div[data-go]{cursor:pointer;transition:transform .12s,box-shadow .12s}
+.mhstats div[data-go]:hover{transform:translate(-1px,-2px);box-shadow:3px 4px 0 var(--ol)}
+.mhstats div[data-go]:active{transform:translate(1px,1px);box-shadow:none}
+.mhstats div[data-go] span::after{content:" ›";opacity:.6}
+@keyframes navFlash{0%,100%{box-shadow:var(--fs,4px 4px 0 var(--ol))}30%,70%{box-shadow:0 0 0 5px var(--sun),4px 4px 0 var(--ol)}}
+.navflash{animation:navFlash 1.4s ease-in-out 1}
+
+.tabbar .sidelogo{display:none}
+@media (min-width:1000px){
+ .tabbar::before{content:none!important}
+ .tabbar .sidelogo{display:block;position:absolute;top:34px;left:22px;font:400 40px/1 var(--f-display);letter-spacing:.04em;color:var(--red);text-shadow:2px 2px 0 var(--sun);transform:rotate(-2deg);cursor:pointer;transition:transform .15s}
+ .tabbar .sidelogo:hover{transform:rotate(-2deg) scale(1.04)}
+ .tabbar .sidelogo:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:8px}
+}
 </style>
 
 <div class="deco" aria-hidden="true">
@@ -2813,14 +2838,15 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
       </div>
       <div class="modewrap">
       <div class="label dlabel">Pick what to guess</div>
-      <div class="label" style="margin:2px 2px -4px">Choose a mode</div>
+      <nav class="jumpbar" id="jumpBar" aria-label="Jump to a section"><button type="button" data-jump="gs-modes">🗺️ Modes</button><button type="button" data-jump="gs-topics">🎯 Topics</button><button type="button" data-jump="gs-quiz">🧠 Quiz</button><button type="button" data-jump="gs-party">🎉 Party</button><button type="button" data-jump="gs-duel">⚔️ 1 vs 1</button><button type="button" data-jump="gs-live">📍 Live</button></nav>
+      <div class="label" id="gs-modes" style="margin:2px 2px -4px">Choose a mode</div>
       <div class="modes" role="radiogroup" aria-label="Game mode">
         <button class="mode" data-mode="india" type="button" role="radio"></button>
         <button class="mode" data-mode="world" type="button" role="radio"></button>
         <button class="mode" data-mode="cities" type="button" role="radio"></button>
         <button class="mode" data-mode="mix" type="button" role="radio"></button>
       </div>
-      <div class="label gsl" style="margin:4px 2px -4px"><span>🎯</span>Fun topics</div>
+      <div class="label gsl" id="gs-topics" style="margin:4px 2px -4px"><span>🎯</span>Fun topics</div>
       <div class="modes topics" role="radiogroup" aria-label="Fun topics">
         <button class="mode" data-mode="movies" type="button" role="radio"></button>
         <button class="mode" data-mode="cricket" type="button" role="radio"></button>
@@ -5795,7 +5821,7 @@ function renderFire(){
 let curTab="play";
 const TABS=[["play","Play",P("M7 4.5v15l12-7.5z")],["map","Map",I.map],["passport","Passport",P("M6 3h12v18H6zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 17.5h6")],["badges","Badges",P("M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 13v4M10 15h4")],["me","Me",P("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6")]];
 function renderTabbar(){
- $("tabbar").innerHTML=(window.__gready?gSideTop():"")+TABS.map(([k,l,ic])=>'<button type="button" data-tab="'+k+'" class="'+(k===curTab?"on":"")+'"'+(k===curTab?' aria-current="page"':'')+'>'+ic+l+(k==="badges"&&store.get("badgeDot",false)?'<span class="dot"></span>':'')+'</button>').join("")+(window.__gready?gSideList():"");
+ $("tabbar").innerHTML='<div class="sidelogo" role="link" tabindex="0" aria-label="Clueless home" title="Home">CLUELESS</div>'+(window.__gready?gSideTop():"")+TABS.map(([k,l,ic])=>'<button type="button" data-tab="'+k+'" class="'+(k===curTab?"on":"")+'"'+(k===curTab?' aria-current="page"':'')+'>'+ic+l+(k==="badges"&&store.get("badgeDot",false)?'<span class="dot"></span>':'')+'</button>').join("")+(window.__gready?gSideList():"");
 }
 function setTab(k){
  curTab=k;TABS.forEach(([t])=>$("tab-"+t).hidden=t!==k);
@@ -5804,7 +5830,7 @@ function setTab(k){
 }
 
 /* ---------- Screens ---------- */
-function show(id){$("home").hidden=id!=="home";$("game").hidden=id!=="game";document.body.classList.toggle("ingame",id==="game");scrollTo(0,0);if(id==="home")renderHome()}
+function show(id){$("home").hidden=id!=="home";$("game").hidden=id!=="game";document.body.classList.toggle("ingame",id==="game");scrollTo(0,0);if(id==="home"){renderHome();if(typeof navReturn==="function")navReturn()}}
 function xpFill(prefix){const l=lvlOf(stats.score),into=stats.score%XP_PER_LVL;
  $(prefix+"Lvl").textContent=l;$(prefix+"Rank").textContent=rankOf(l);
  $(prefix+"Xp").style.width=(into/XP_PER_LVL*100)+"%";$(prefix+"XpTxt").textContent=into+" / "+XP_PER_LVL+" XP to level "+(l+1)}
@@ -6250,7 +6276,8 @@ $("lAdd").addEventListener("submit",e=>{
  const L=store.get("players",[])||[];L.push({id,name:n});store.set("players",L);
  $("lName").value="";$("lAdd").hidden=true;lPick=id;renderLanding();sfx.tap();
 });
-["whoBtn","dWho","acSwitch"].forEach(x=>$(x).addEventListener("click",()=>{sfx.tap();openLanding()}));
+["acSwitch"].forEach(x=>$(x).addEventListener("click",()=>{sfx.tap();openLanding()}));
+["whoBtn","dWho"].forEach(x=>{const b=$(x);b.setAttribute("aria-label","Your profile");b.title="Your profile";b.addEventListener("click",()=>{sfx.tap();if(!who&&!acct.on){openLanding();return}navGo("me")})});
 
 /* ---------- Challenge a friend ---------- */
 const SHARE_URL="https://claude.ai/artifact/GAmp4Qkn135aZkuSNUao7R";
@@ -7307,7 +7334,7 @@ function meBuild(){if(meBuilt)return;meBuilt=true;
 function meRender(){meBuild();const id=who||"me",nm=playerName(id);
  $("mhAv").innerHTML=pAv(id,nm)+'<i aria-hidden="true">✏️</i>';$("mhName").textContent=nm||"You";xpFill("mh");
  const rate=stats.played?Math.round(stats.wins/stats.played*100):0;
- $("mhStats").innerHTML=[["🏆","Points",stats.score],["✅","Wins",stats.wins],["🎮","Played",stats.played],["📈","Win rate",rate+"%"],["🔥","Best streak",stats.best],["📅","Daily best",store.get("dbest",0)]].map(([e,k,v])=>'<div><b>'+v+'</b><span data-e="'+e+'">'+k+'</span></div>').join("");
+ $("mhStats").innerHTML=[["🏆","Points",stats.score,"lb"],["✅","Wins",stats.wins,"lb"],["🎮","Played",stats.played,"lb"],["📈","Win rate",rate+"%","lb"],["🔥","Best streak",stats.best,"lb"],["📅","Daily best",store.get("dbest",0),"daily"]].map(([e,k,v,g])=>'<div data-go="'+g+'" role="button" tabindex="0" aria-label="'+k+' '+v+(g==="daily"?", open the Daily Challenge":", open the leaderboard")+'"><b>'+v+'</b><span data-e="'+e+'">'+k+'</span></div>').join("");
  // top games
  const gp=((store.get("gplays",{})||{})[id])||{},rec=((store.get("grec",{})||{})[id])||{},cnt={};
  Object.entries(gp).forEach(([k,n])=>{const pre=k.replace(/Modal$/,""),c=$(pre+"Card0")?pre+"Card0":$(pre+"Card")?pre+"Card":null;if(c&&GMAP[c])cnt[c]=Math.max(cnt[c]||0,n)});
@@ -7318,6 +7345,63 @@ function meRender(){meBuild();const id=who||"me",nm=playerName(id);
  $("meBadges").innerHTML='<div class="label">Badges · '+unlocked.length+' / '+BADGES.length+'<button type="button" data-seeb="1">See all</button></div>'+(bl.length?'<div class="mbdg">'+bl.map(b=>'<div>'+bdgHTML(b,false)+esc(b.name)+'</div>').join("")+'</div>':'<p class="mempty">Win your first round to unlock a badge.</p>');}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab-go]");if(b){sfx.tap();setTab(b.dataset.tabGo)}});
 gBuild();window.__gready=true;renderTabbar();if(curTab==="play")pmRender();if(curTab==="me")renderMe();if(curTab==="games")gRender();
+
+
+/* ===== v95 · Navigation: logo home, jump bar, shortcuts, back button ===== */
+function navFlash(el){if(!el)return;el.classList.remove("navflash");void el.offsetWidth;el.classList.add("navflash");setTimeout(()=>el.classList.remove("navflash"),1500)}
+function navScroll(el,flash){if(!el)return;const top=el.getBoundingClientRect().top+scrollY-(isDesk()?24:84);scrollTo({top:Math.max(0,top),behavior:reduced?"auto":"smooth"});if(flash)setTimeout(()=>navFlash(flash),350)}
+const NAV_CLOSE={settings:"closeSettings",ppModal:"ppClose",pfOv:"pfClose",htpOv:"htpClose"};
+function navFn(n){try{return (new Function("return typeof "+n+"==='function'?"+n+":null"))()}catch(e){return null}}
+function navCloseEl(el){if(!el||el.hidden)return;const id=el.id;
+ if(id==="game"){$("backBtn").click();return}
+ if(id==="result"){$("homeBtn").click();return}
+ if(id==="qk"){qkClose();return}
+ const n=NAV_CLOSE[id]||(id.endsWith("Modal")?id.replace(/Modal$/,"")+"Close":null),f=n&&navFn(n);
+ if(f){f();if(!el.hidden&&el.classList.contains("fullgame"))fgBack(el);if(!el.hidden)el.hidden=true;return}
+ if(el.classList.contains("fullgame")){fgBack(el);if(!el.hidden)el.hidden=true;return}
+ el.hidden=true}
+function navOpenList(){return NAV.stack.filter(el=>!el.hidden)}
+function navCloseAll(){for(let i=0;i<8;i++){const open=navOpenList();if(!open.length)break;navCloseEl(open[open.length-1])}
+ document.querySelectorAll(".overlay:not([hidden])").forEach(el=>{if(el.id!=="landing")navCloseEl(el)});if(!$("game").hidden)navCloseEl($("game"))}
+function navGo(tab,opt){opt=opt||{};navCloseAll();if(inGame())show("home");if(curTab!==tab)setTab(tab);else if(!opt.keep)scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+ if(opt.to)setTimeout(()=>navScroll($(opt.to),opt.flash?$(opt.to):null),80)}
+// logo -> home
+document.addEventListener("click",e=>{if(e.target.closest(".sidelogo")){sfx.tap();navGo("play")}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".sidelogo")){e.preventDefault();navGo("play")}});
+document.querySelectorAll(".brand").forEach(b=>{b.setAttribute("role","link");b.setAttribute("tabindex","0");b.setAttribute("aria-label","Clueless home");b.title="Home";
+ b.addEventListener("click",()=>{sfx.tap();navGo("play")});b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}})});
+// top chips
+$("dStreak").setAttribute("role","button");$("dStreak").setAttribute("tabindex","0");$("dStreak").title="Win streak · open the Daily Challenge";
+$("dStreak").addEventListener("click",()=>{sfx.tap();navGo("play",{to:"dailyCard",flash:true,keep:true})});
+$("dStreak").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("dStreak").click()}});
+// jump bar
+$("jumpBar").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;sfx.tap();navScroll($(b.dataset.jump),$(b.dataset.jump))});
+// Me stat tiles
+$("mhStats").addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(!t)return;sfx.tap();if(t.dataset.go==="daily")navGo("play",{to:"dailyCard",flash:true,keep:true});else navGo("play",{to:"lbCard",flash:true,keep:true})});
+$("mhStats").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("[data-go]")){e.preventDefault();e.target.closest("[data-go]").click()}});
+// remember where a game was opened from, and come back to it
+let navRet=null;
+document.addEventListener("click",e=>{const c=e.target.closest("#tab-play .modewrap .mode");if(c&&!$("home").hidden)navRet={el:c,y:scrollY,tab:curTab}},true);
+function navReturn(){if(!navRet||$("home").hidden||curTab!==navRet.tab)return;const r=navRet;navRet=null;
+ if(document.querySelector(".overlay.fullgame:not([hidden]),#lsModal:not([hidden])"))return;
+ requestAnimationFrame(()=>{const top=r.el.getBoundingClientRect().top+scrollY-(innerHeight/2)+r.el.offsetHeight/2;scrollTo({top:Math.max(0,top),behavior:"auto"});navFlash(r.el)})}
+// phone / browser back button closes the open game or popup
+const NAV={stack:[],skip:0,popping:false};
+function navWatch(el){let was=el.hidden;new MutationObserver(()=>{const now=el.hidden;if(now===was)return;was=now;
+  if(!now){NAV.stack=NAV.stack.filter(x=>x!==el);NAV.stack.push(el);try{history.pushState({clu:NAV.stack.length},"")}catch(e){}}
+  else{const i=NAV.stack.indexOf(el);if(i>=0){NAV.stack.splice(i,1);if(NAV.popping)NAV.popping=false;else NAV.skip++;clearTimeout(NAV.t);NAV.t=setTimeout(()=>{if(NAV.skip>0){const n=NAV.skip;NAV.skip=0;NAV.ignore=(NAV.ignore||0)+1;try{history.go(-n)}catch(e){}}},0)}
+   if(el.id==="game"||el.classList.contains("fullgame")||el.id==="lsModal")setTimeout(navReturn,60)}
+ }).observe(el,{attributes:true,attributeFilter:["hidden"]})}
+document.querySelectorAll(".overlay").forEach(el=>{if(!["aiLoad","landing","lsSplash"].includes(el.id))navWatch(el)});
+navWatch($("game"));navWatch($("qk"));
+window.addEventListener("popstate",()=>{if(NAV.ignore>0){NAV.ignore--;return}
+ const open=navOpenList();const top=open[open.length-1];if(!top)return;NAV.popping=true;navCloseEl(top);
+ if(!top.hidden){NAV.popping=false;try{history.pushState({clu:NAV.stack.length},"")}catch(e){}}});
+// Esc on the guessing screen and the result card
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+ if(!$("qk").hidden||!$("pfOv").hidden||!$("htpOv").hidden)return;
+ if(!$("result").hidden){e.preventDefault();$("homeBtn").click();return}
+ if(!$("game").hidden&&!document.querySelector(".overlay:not([hidden])")){e.preventDefault();$("backBtn").click()}});
 
 /* ---------- v6: desktop game rail ---------- */
 const hintsEl=document.querySelector("#game .hints"),hintsHome=document.createComment("hints-home");
