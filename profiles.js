@@ -218,7 +218,14 @@
     const grid = document.getElementById("lGrid"); if (!grid || document.getElementById("hPanel")) return;
     const panel = document.createElement("div");
     panel.id = "hPanel"; panel.className = "aved hpanel"; panel.hidden = true;
-    grid.insertAdjacentElement("afterend", panel);
+    // Row under the tiles: [Change avatar] [Find my profile]
+    const edit0 = document.getElementById("lEdit");
+    const row = document.createElement("div"); row.className = "hlrow"; row.id = "hLRow";
+    grid.insertAdjacentElement("afterend", row);
+    if (edit0) row.appendChild(edit0);
+    row.insertAdjacentHTML("beforeend", '<button type="button" class="ledit hfindb" id="hFind">🔑 Find my profile</button>');
+    row.querySelector("#hFind").addEventListener("click", (e) => { e.preventDefault(); S("tap"); findQ = ""; hp(mode === "find" ? null : "find"); });
+    row.insertAdjacentElement("afterend", panel);
     // My tiles: handle before the game's own grid click.
     grid.addEventListener("click", (e) => {
       const b = e.target.closest("#hFind,#hNew"); if (!b) { if (e.target.closest(".ptile[data-id]")) hp(null); return; }
@@ -498,6 +505,14 @@
   .pav.ph{overflow:hidden;padding:0;background:var(--pg)}
   .pav.ph img{width:100%;height:100%;object-fit:cover;display:block}
   .ptile.hx{border-style:dashed;border-color:var(--line)}
+  .hlrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 0}
+  .hlrow .ledit{margin:0;display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;padding:0 12px;font-size:13px}
+  .hlrow .ledit[hidden]{display:none}
+  #landing #lGrid{display:flex;flex-wrap:wrap;justify-content:center;--lg:12px;gap:var(--lg)}
+  #landing #lGrid>.ptile{flex:0 0 calc((100% - 2 * var(--lg)) / 3);height:auto}
+  @media (max-width:480px){#landing #lGrid{--lg:10px}}
+  @media (min-width:640px){#landing #lGrid>.ptile{flex-basis:calc((100% - 3 * var(--lg)) / 4)}}
+  .hlrow .hfindb{color:var(--ink)}
   #landing .ptile .pav.hplus{font-size:44px;font-weight:400;line-height:1}
   .hme{display:grid;gap:8px;text-align:left;padding:16px}
   .hme .label{margin:0}
@@ -511,7 +526,7 @@
   .modal.hsheet{text-align:left;display:grid;gap:12px;width:min(440px,100%)}
   .modal.hsheet h2{margin:0 40px 0 0;font:400 28px/1.05 var(--f-display);text-align:left}
   .hsheet .label{margin:6px 0 0}
-  .hx{position:absolute;top:14px;right:14px}
+  .hsheet>.hx{position:absolute;top:14px;right:14px}
   .hbig{display:grid;place-items:center}
   .hbig .pav,.hview>.pav{width:112px;height:112px;font-size:40px}
   .hview{display:grid;gap:10px;justify-items:center;text-align:center}
@@ -578,9 +593,8 @@
       wireLanding();
       const grid = document.getElementById("lGrid"), add = document.getElementById("lAddBtn"), n = grid ? grid.children.length : 0;
       if (add) add.remove();
-      if (grid && !document.getElementById("hFind")) grid.insertAdjacentHTML("beforeend",
-        `<button type="button" class="ptile hx" id="hFind" style="--d:${n * 0.04}s"><span class="pav" style="--pg:#FFC53D" aria-hidden="true">🔑</span><b>Find my profile</b><small>Got a PIN? Log in</small></button>` +
-        `<button type="button" class="ptile hx" id="hNew" style="--d:${(n + 1) * 0.04}s"><span class="pav hplus" style="--pg:#2BD67B" aria-hidden="true">+</span><b>New profile</b><small>First time here</small></button>`);
+      if (grid && !document.getElementById("hNew")) grid.insertAdjacentHTML("beforeend",
+        `<button type="button" class="ptile hx" id="hNew" style="--d:${n * 0.04}s"><span class="pav hplus" style="--pg:#2BD67B" aria-hidden="true">+</span><b>New profile</b><small>First time here</small></button>`);
       const sub = document.querySelector("#landing .lsub"); if (sub) sub.textContent = H.profs.length ? "Your profiles on this phone. Tap yours to play." : "New here? Make a profile. Played before? Find yours with your PIN.";
       const note = document.getElementById("lNote"); if (note) note.textContent = "🔒 Profiles are private: only your friends and groups can see them.";
       const me = grid && grid.querySelector('.ptile[data-id="me"] small'); if (me) me.textContent = "Guest · this phone only";

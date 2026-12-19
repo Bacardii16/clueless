@@ -2944,6 +2944,48 @@ button.lsrole{cursor:pointer;box-shadow:2px 2px 0 var(--ol)}
 .pkselfbar{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;gap:10px}
 .pkselfbar .ghost{flex:0 0 auto;width:auto;margin:0;padding:0 16px;background:rgba(0,0,0,.5);color:#fff;border-color:#fff}
 .pkselfbar .btn{flex:1;margin:0}
+
+/* ---------- v99 mobile fit ---------- */
+.lgrid{grid-auto-rows:1fr;align-items:stretch}
+.lgrid .ptile{height:100%;justify-content:flex-start;min-width:0}
+.ptile b{text-align:center;text-wrap:balance}
+.ptile small{text-align:center;line-height:1.25}
+.pref>div:first-child{min-width:0;flex:1}
+.pref .appbtn,.pref>button{flex:none;white-space:nowrap}
+.mhren,.mhsw,.mhid .mhrank{white-space:nowrap}
+.mhid .acstat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){
+  .ptile.on,html.night .ptile.on{transform:none}
+  .lgrid{gap:10px}
+  .ptile{padding:14px 4px 10px}
+  .ptile b{font-size:15px;letter-spacing:.02em}
+  .ptile small{font-size:10px}
+  .mhtop{gap:10px;align-items:flex-start}
+  .mhav,.mhav .pav{width:64px!important;height:64px!important}
+  .mhav .pav{font-size:24px!important}.mhav .pav.em{font-size:34px!important}
+  .mhav i{width:24px;height:24px;font-size:11px}
+  .mhid{padding-right:70px}
+  .mhsw{position:absolute;top:0;right:0;padding:6px 10px;font-size:12px}
+  .mhid .mhrank{font-size:10px;letter-spacing:.06em;padding:2px 6px 1px}
+  .mhid h2{font-size:clamp(26px,8vw,40px)}
+  .mhstats{gap:6px}
+  .mhstats div{padding:8px 3px 7px;min-width:0}
+  .mhstats b{font-size:22px}
+  .mhstats span{font-size:9px;letter-spacing:.04em;line-height:1.2}
+  .mhstats span::before{display:block;content:attr(data-e);font-size:13px;margin-bottom:1px}
+  .mhstats div[data-go] span::after{content:""}
+  .pref{gap:10px}
+  .pref .seg{width:140px}
+  .pref .appbtn{font-size:13px;padding:8px 10px;letter-spacing:.03em}
+}
+
+/* ---------- v99 night fixes ---------- */
+html.night .mapwrap path{fill:#4A443C;stroke:#1C1916}
+html.night .mapwrap path.solved{fill:var(--mint)}
+html.night .maplegend i.lg-todo{background:#4A443C}
+.mehero .acstat.ok,html.night .mehero .acstat,html.night .mehero .acstat.ok{color:rgba(255,255,255,.95)}
+html.night #lPlay:disabled{opacity:1;background:var(--surface-2);color:var(--faint);text-shadow:none}
+html.night .volr{accent-color:var(--sun)}
 </style>
 
 <div class="deco" aria-hidden="true">
@@ -5622,7 +5664,7 @@ const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PLAYERS_DEF=[["suku","Suku"],["tiger","Tiger"],["sector5","Sector 5"],["simp","Simp"],["2min","2 Min"],["dahisar","Dahisar ki D"],["me","Me"]];
-const isGlobalKey=k=>k==="who"||k==="me_name"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="jo_sel"||k==="jo_n"||k==="jo_seen"||k==="jo_best"||k==="wl_sel"||k==="wl_rounds"||k==="wl_best"||k==="bl_sel"||k==="bl_wins"||k==="hg_mode"||k==="hg_cat"||k==="hg_seen"||k==="hg_stats"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
+const isGlobalKey=k=>k==="who"||k==="theme"||k==="me_name"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="jo_sel"||k==="jo_n"||k==="jo_seen"||k==="jo_best"||k==="wl_sel"||k==="wl_rounds"||k==="wl_best"||k==="bl_sel"||k==="bl_wins"||k==="hg_mode"||k==="hg_cat"||k==="hg_seen"||k==="hg_stats"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
 const pfxOf=id=>id==="me"?"iaw_":"iaw_p_"+id+"_";
 var PFX="iaw_";
 try{const w=JSON.parse(localStorage.getItem("iaw_who"));if(w)PFX=pfxOf(w)}catch(e){}
@@ -6292,7 +6334,7 @@ function setMode(m){
 }
 
 /* ---------- Night mode ---------- */
-let theme=store.get("theme","off");
+let theme=(()=>{try{let v=localStorage.getItem("iaw_theme");if(v==null&&PFX!=="iaw_"){v=localStorage.getItem(PFX+"theme");if(v!=null)localStorage.setItem("iaw_theme",v)}return v==null?"off":JSON.parse(v)}catch(e){return "off"}})();
 const darkMQ=matchMedia("(prefers-color-scheme: dark)");
 function applyTheme(){document.documentElement.classList.toggle("night",theme==="on"||(theme==="auto"&&darkMQ.matches))}
 function renderThemeSegs(){document.querySelectorAll(".themeseg button").forEach(b=>{const on=b.dataset.theme===theme;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
