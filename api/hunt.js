@@ -6,14 +6,14 @@ import { route, HttpError, body, caller } from "../lib/http.js";
 import { NEW, INIT, HOST_ROLE, joinRole, validRole, shuffleRoles, fixTeams, startNew, tickNew, endNew, viewNew, actionNew, gallery, alertRoom, titleOf } from "../lib/live.js";
 
 const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ";
-const OPTS = { variant: ["classic", "mrx", "out", "assassin", "treasure", "territory", "photo", "spy", "zombie", "ctf", "potato"], mode: ["outdoor", "indoor"], zone: [200, 500, 1000, 2000],
+const OPTS = { variant: ["classic", "mrx", "out", "assassin", "treasure", "territory", "photo", "spy", "zombie", "ctf", "potato", "pichkari"], mode: ["outdoor", "indoor"], zone: [200, 500, 1000, 2000],
   mins: [5, 10, 15, 20, 30, 45, 60, 90], head: [1, 2, 3], ping: [30, 60, 120, 180, 300], items: ["off", "few", "lots"],
   dur: [1, 24, 72, 168], teams: [2, 3, 4], verify: ["gps", "code"], hints: ["on", "off"], cap: [20, 30, 60],
   pack: ["house", "outdoor", "college", "party", "mix"], count: [6, 8, 10], spies: [1, 2], caps: [1, 3, 5], lives: [1, 2, 3],
-  top: Array.from({ length: 41 }, (_, i) => i), base: [0, 1, 2, 3] };
+  top: Array.from({ length: 41 }, (_, i) => i), base: [0, 1, 2, 3], pkmode: ["ffa", "teams", "last", "boss"] };
 // variant "mrx" = Mr. X chase: one runner, everyone else hunts, no power-ups, Mr. X sees the detectives live.
 const DEF = { variant: "classic", mode: "outdoor", zone: 500, mins: 20, head: 2, ping: 60, items: "few", top: 4, base: 0,
-  dur: 24, teams: 2, verify: "gps", hints: "on", cap: 30, pack: "mix", count: 8, spies: 1, caps: 3, lives: 2 };
+  dur: 24, teams: 2, verify: "gps", hints: "on", cap: 30, pack: "mix", count: 8, spies: 1, caps: 3, lives: 2, pkmode: "ffa" };
 // Indoor: spots everyone picks from. Floors run from -base (basements) to top (0 = ground).
 const AREAS = ["Lift", "Stairs", "Corridor", "Lobby", "Room / flat", "Washroom", "Terrace", "Parking", "Other"];
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -60,7 +60,7 @@ function settingsOf(h) {
   for (const k in OPTS) if (!OPTS[k].includes(s[k])) s[k] = DEF[k];
   if (s.variant !== "classic") s.items = "off";
   if (["territory", "zombie", "ctf", "potato"].includes(s.variant)) s.mode = "outdoor";
-  if (s.variant === "ctf") s.teams = 2;
+  if (s.variant === "ctf" || s.variant === "pichkari") s.teams = 2;
   return s;
 }
 
@@ -178,6 +178,7 @@ export default route(["POST"], async (req) => {
     await q("DELETE FROM hunt_players WHERE code IN (SELECT code FROM hunts WHERE updated < now() - interval '2 days')", []);
     await q("DELETE FROM hunt_photos WHERE code IN (SELECT code FROM hunts WHERE updated < now() - interval '2 days')", []);
     await q("DELETE FROM hunt_votes WHERE code IN (SELECT code FROM hunts WHERE updated < now() - interval '2 days')", []);
+    await q("DELETE FROM hunt_sigs WHERE code IN (SELECT code FROM hunts WHERE updated < now() - interval '2 days')", []);
     await q("DELETE FROM hunts WHERE updated < now() - interval '2 days' AND NOT (settings->>'variant' = 'assassin' AND status = 'running' AND end_at > now())", []);
     const variant = OPTS.variant.includes(b.variant) ? b.variant : "classic";
     let c = "";
@@ -409,7 +410,9 @@ export default route(["POST"], async (req) => {
     return state(code, me);
   }
 
-  if (await actionNew(b, h, settingsOf(h), ps, mine, isHost)) return state(code, me);
+  const an = await actionNew(b, h, settingsOf(h), ps, mine, isHost);
+  if (an && an.raw) return an.raw;
+  if (an) return state(code, me);
 
   if (b.action === "end") {
     if (!isHost || h.status !== "running") throw new HttpError(403, "Only the host can end the game");

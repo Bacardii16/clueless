@@ -2,9 +2,9 @@
    Gives the game the same "claude.use(...)" helpers it had on Claude, backed by this site's
    own API and database. Loaded before the game.
 
-   How players work (unchanged from the game): tick your name on the welcome screen. No passwords.
-   Ticked players' progress is saved online, so ticking your name on any phone carries on where you
-   left off. The player list and avatars are shared too. The default "Me" player stays per phone. */
+   How players work (v97): each player has a profile with a short PIN. A phone only shows the profiles
+   unlocked on it. On a new phone, search your name and enter your PIN (profiles.js does that part).
+   Progress is saved online per profile. The default "Me" player stays per phone (a guest). */
 (function () {
   "use strict";
   const TK = "clueless_token";
@@ -50,6 +50,7 @@
     } catch (e) { offline = true; return null; }
   }
   H.ready = session();
+  H.api = (path, opt) => call(() => api(path, opt));
   H.online = () => !offline && !!uid;
   // Last Seen (live hide and seek) talks to /api/hunt.
   H.hunt = async (b) => { await H.ready; return call(() => api("/api/hunt", { method: "POST", body: b })); };
@@ -178,69 +179,19 @@
     },
   };
 
-  // ---- Shared player list + avatars, so the same tiles show on every phone ----
-  const RK = "data/users/group/roster";
-  let rosterBusy = false, rosterT = null, rosterRemoved = [];
-  const localRoster = () => ({ players: jparse(ls.get("iaw_players"), []), pcustom: jparse(ls.get("iaw_pcustom"), {}) });
-  function mergeRoster(local, remote) {
-    const removed = Array.from(new Set([].concat(remote.removed || [], rosterRemoved)));
-    const byId = new Map(), names = new Set();
-    [].concat(remote.players || [], local.players || []).forEach((p) => {
-      if (!p || !p.id || !p.name || removed.includes(p.id) || byId.has(p.id)) return;
-      const n = String(p.name).toLowerCase();
-      if (names.has(n)) return; // same name added on two phones: keep one tile
-      names.add(n); byId.set(p.id, p);
-    });
-    // Avatars and renamed names: per player, the newest change wins (so an old phone can't undo a rename).
-    const rp = remote.pcustom || {}, lp = local.pcustom || {}, pcustom = {};
-    new Set(Object.keys(rp).concat(Object.keys(lp))).forEach((id) => {
-      const a = rp[id], b = lp[id];
-      pcustom[id] = !a ? b : !b ? a : ((b.t || 0) >= (a.t || 0) ? b : a);
-    });
-    return { players: Array.from(byId.values()), pcustom, removed };
-  }
-  let writingRoster = false;
-  function applyRoster(m) {
-    const before = ls.get("iaw_players") + "|" + ls.get("iaw_pcustom");
-    writingRoster = true;
-    ls.set("iaw_players", JSON.stringify(m.players)); ls.set("iaw_pcustom", JSON.stringify(m.pcustom));
-    writingRoster = false;
-    return before !== ls.get("iaw_players") + "|" + ls.get("iaw_pcustom");
-  }
-  async function syncRoster(push) {
-    await H.ready; if (!H.online() || rosterBusy) return;
-    rosterBusy = true;
-    try {
-      const r = await call(() => api("/api/doc?path=" + encodeURIComponent(RK)));
-      const remote = (r.exists && r.data) || {};
-      const m = mergeRoster(localRoster(), remote);
-      const changed = applyRoster(m);
-      if (push || JSON.stringify(m) !== JSON.stringify({ players: remote.players || [], pcustom: remote.pcustom || {}, removed: remote.removed || [] })) {
-        await call(() => api("/api/doc", { method: "PUT", body: { path: RK, data: m } }));
-      }
-      if (changed) refreshTiles();
-    } catch (e) {}
-    rosterBusy = false;
-  }
+  // ---- Avatar changes: profiles.js sends them to the server ----
   function refreshTiles() {
     const land = document.getElementById("landing");
     if (land && !land.hidden && typeof window.renderLanding === "function") window.renderLanding();
     if (typeof window.renderLb === "function" && document.getElementById("lbCard")) window.renderLb();
   }
-  // Notice when the game adds, removes or restyles a player, and share it.
+  H.refreshTiles = refreshTiles;
+  H.writing = false;
   try {
     const orig = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, v) {
-      let gone = [];
-      if (this === window.localStorage && k === "iaw_players" && !writingRoster) {
-        const was = jparse(this.getItem(k), []).map((p) => p && p.id), now = jparse(v, []).map((p) => p && p.id);
-        gone = was.filter((id) => id && !now.includes(id));
-      }
       const out = orig.apply(this, arguments);
-      if (this === window.localStorage && (k === "iaw_players" || k === "iaw_pcustom") && !writingRoster) {
-        rosterRemoved = rosterRemoved.concat(gone);
-        clearTimeout(rosterT); rosterT = setTimeout(() => syncRoster(true), 800);
-      }
+      if (this === window.localStorage && k === "iaw_pcustom" && !H.writing && typeof H.onPcustom === "function") H.onPcustom();
       return out;
     };
   } catch (e) {}
@@ -266,13 +217,22 @@
   };
 
   // ---- Online scores for the leaderboard and the welcome-screen tiles ----
-  let lbCache = null, lbAt = 0, lbBusy = null;
+  let lbCache = null, lbAt = 0, lbBusy = null, lbKey = "";
+  // Shared leaderboard scope: one of your groups, or "friends".
+  H.lbScope = () => { const sc = ls.get("clueless_lbscope") || ""; const g = (H.circle && H.circle.groups) || []; return g.some((x) => x.id === sc) || sc === "friends" ? sc : g[0] ? g[0].id : "friends"; };
+  H.lbReset = () => { lbAt = 0; lbCache = null; };
   function online() {
+    const pid = curWho(), key = pid + "|" + H.lbScope();
+    if (key !== lbKey) { lbCache = null; lbAt = 0; }
     if (lbCache && Date.now() - lbAt < 30000) return Promise.resolve(lbCache);
     if (lbBusy) return lbBusy;
     lbBusy = (async () => {
-      await H.ready; if (!H.online()) return null;
-      try { const r = await call(() => api("/api/leaderboard")); lbCache = r.rows; H.champ = r.champ || null; lbAt = Date.now(); } catch (e) {}
+      await H.ready; if (!H.online()) { lbBusy = null; return null; }
+      if (!H.holds || !H.holds(pid)) { lbBusy = null; lbKey = key; lbCache = []; lbAt = Date.now(); return lbCache; }
+      try {
+        const r = await call(() => api("/api/leaderboard?pid=" + encodeURIComponent(pid) + "&gid=" + encodeURIComponent(H.lbScope())));
+        lbCache = r.rows; H.champ = r.champ || null; lbAt = Date.now(); lbKey = key;
+      } catch (e) {}
       lbBusy = null; return lbCache;
     })();
     return lbBusy;
@@ -283,6 +243,10 @@
   .hlbt{display:inline-flex;gap:4px}
   .hlbt button{font:400 11px var(--f-display,inherit);letter-spacing:.14em;padding:4px 8px;border:2px solid var(--ol,#1b1b1b);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
   .hlbt button.on{background:var(--sun,#ffc53d);color:#1b1b1b}
+  .hlbs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding:2px 0 4px;scrollbar-width:none}
+  .hlbs::-webkit-scrollbar{display:none}
+  .hlbs button{flex:none;font:800 12px var(--f-body,inherit);padding:6px 10px;border-radius:99px;border:2px solid var(--line,#ddd);background:var(--surface,#fff);color:inherit;cursor:pointer;white-space:nowrap}
+  .hlbs button.on{border-color:var(--ol,#1b1b1b);background:var(--sun,#ffc53d);color:#1b1b1b}
   `;
 
   function wire() {
@@ -297,7 +261,7 @@
         if (stt && stt.textContent.indexOf("Open this in Claude") >= 0) stt.textContent = "Saved on this phone only. The server can't be reached right now.";
         if (sub && H.online() && sub.textContent.indexOf("synced to your account") >= 0) {
           const w = curWho();
-          sub.textContent = w === "me" ? "Saved online for this phone." : "Saved online. Tick your name on any phone to carry on.";
+          sub.textContent = w === "me" ? "Guest on this phone. Make a profile to save online." : "Saved online. Unlock your profile with your PIN on any phone to carry on.";
         }
       };
     }
@@ -328,17 +292,28 @@
     // Home leaderboard: This phone | Friends (every phone).
     if (typeof window.renderLb === "function") {
       const origLb = window.renderLb;
-      let tab = ls.get("clueless_lbtab") || "friends";
-      const tabs = () => `<span class="hlbt"><button type="button" data-v="phone" class="${tab === "phone" ? "on" : ""}">THIS PHONE</button><button type="button" data-v="friends" class="${tab === "friends" ? "on" : ""}">FRIENDS</button></span>`;
-      const bind = (box) => box.querySelectorAll(".hlbt button").forEach((b) => (b.onclick = () => {
-        tab = b.dataset.v; ls.set("clueless_lbtab", tab); window.renderLb();
-      }));
+      let tab = ls.get("clueless_lbtab2") || "shared";
+      const tabs = () => `<span class="hlbt"><button type="button" data-v="phone" class="${tab === "phone" ? "on" : ""}">PERSONAL</button><button type="button" data-v="shared" class="${tab === "shared" ? "on" : ""}">SHARED</button></span>`;
+      const scopes = () => {
+        const g = (H.circle && H.circle.groups) || [], cur = H.lbScope();
+        return `<div class="hlbs">` + g.map((x) => `<button type="button" data-sc="${esc(x.id)}" class="${cur === x.id ? "on" : ""}">👥 ${esc(x.name)}</button>`).join("")
+          + `<button type="button" data-sc="friends" class="${cur === "friends" ? "on" : ""}">🤝 Friends</button></div>`;
+      };
+      const bind = (box) => {
+        box.querySelectorAll(".hlbt button").forEach((b) => (b.onclick = () => { tab = b.dataset.v; ls.set("clueless_lbtab2", tab); window.renderLb(); }));
+        box.querySelectorAll(".hlbs button").forEach((b) => (b.onclick = () => { ls.set("clueless_lbscope", b.dataset.sc); window.renderLb(); }));
+      };
       window.renderLb = function () {
         const box = document.getElementById("lbCard");
         if (!box || !H.online() || tab === "phone") {
-          origLb.apply(this, arguments);
+          H.personalOnly = true;
+          try { origLb.apply(this, arguments); } finally { H.personalOnly = false; }
           if (box && H.online()) { const h = box.querySelector(".lbh span"); if (h) h.outerHTML = tabs(); bind(box); }
           return;
+        }
+        if (!H.holds || !H.holds(curWho())) {
+          box.innerHTML = `<div class="lbh"><b>LEADERBOARD</b>${tabs()}</div><p class="lbe">Make a profile (or unlock yours) to see your groups' and friends' leaderboards.</p>`;
+          bind(box); return;
         }
         const nm = (x) => { try { if (typeof window.playersAll === "function" && window.playersAll().some((p) => p.id === x.player)) return window.playerName(x.player); } catch (e) {} return x.nick; };
         const draw = (rows) => {
@@ -347,11 +322,11 @@
           const pav = (id, n) => (typeof window.pAv === "function" ? window.pAv(id, n) : "");
           const wk = typeof window.lbSpan === "function" ? window.lbSpan() === "week" : false;
           const val = (x) => (wk ? x.week || 0 : x.score);
-          let html = `<div class="lbh"><b>LEADERBOARD</b>${tabs()}</div>` + (typeof window.lbSpanBar === "function" ? window.lbSpanBar() : "");
+          let html = `<div class="lbh"><b>LEADERBOARD</b>${tabs()}</div>` + scopes() + (typeof window.lbSpanBar === "function" ? window.lbSpanBar() : "");
           if (wk && H.champ) html += `<p class="lbchamp">👑 Last week: <b>${esc(H.champ.nick)}</b> · ${H.champ.pts} pts</p>`;
           const list = rows ? rows.slice().sort((a, b) => val(b) - val(a)).filter((x) => !wk || val(x) > 0 || x.player === me) : null;
           if (!list) html += `<p class="lbe">Loading…</p>`;
-          else if (!list.length) html += `<p class="lbe">${wk ? "Nobody's scored this week yet. Be first!" : "No scores yet. Play a round to be first on the board."}</p>`;
+          else if (!list.length) html += `<p class="lbe">${wk ? "Nobody's scored this week yet. Be first!" : H.lbScope() === "friends" ? "Add friends from your Me page to see them here." : "No scores yet. Play a round to be first on the board."}</p>`;
           else html += list.slice(0, 10).map((x, i) =>
             `<div class="lbr${i === 0 && val(x) > 0 ? " top" : ""}${x.player === me ? " me" : ""}" data-pid="${esc(x.player)}" data-sc="${x.score}" role="button" tabindex="0"><span class="n">${i + 1}</span>${pav(x.player, x.nick)}<b>${esc(x.nick)}${typeof window.crownOf === "function" ? window.crownOf(x.player) : ""}</b><em>${val(x)}</em></div>`
           ).join("");
@@ -359,13 +334,12 @@
           if (typeof window.lbSpanBind === "function") window.lbSpanBind(box);
         };
         draw(lbCache);
-        online().then((r) => { if (tab === "friends") draw(r || []); });
+        online().then((r) => { if (tab === "shared") draw(r || []); });
       };
     }
 
     H.ready.then(() => {
       if (!H.online()) return;
-      syncRoster(false);
       H.loadShared();
       if (typeof window.renderAcct === "function") window.renderAcct();
       refreshTiles();

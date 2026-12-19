@@ -1,18 +1,23 @@
 // Read or save one document.
-// data/users/group/p_<player>: a ticked player's progress. Shared, so ticking your name on any phone loads it.
+// data/users/group/p_<player>: a profile's progress. Readable and writable only by phones that unlocked it with its PIN.
 // data/users/<phone>/<name>:   things that belong to one phone (the default "Me" player).
 // deepcut/<phone>:             Deep Cut answers from that phone. Everyone can read them, only that phone writes.
 import { q } from "../lib/db.js";
 import { route, HttpError, body, caller } from "../lib/http.js";
+import { holds, migrate } from "../lib/profiles.js";
 
 const USER = /^data\/users\/([A-Za-z0-9_-]{5,64})\/([a-z0-9_]{1,40})$/;
 const DEEP = /^deepcut\/([A-Za-z0-9_-]{6,64})$/;
 const MAX = 900_000;
 
-function rule(path, me, write) {
+async function rule(path, me, write) {
   let m = USER.exec(path);
   if (m) {
-    if (m[1] !== "group" && m[1] !== me.id) throw new HttpError(403, "That isn't yours");
+    if (m[1] === "group") {
+      // A profile's progress: only phones that unlocked that profile with its PIN.
+      const pm = /^p_([a-z0-9]{1,40})$/.exec(m[2]);
+      if (!pm || !(await holds(me.id, pm[1]))) throw new HttpError(403, "Unlock this profile on this phone first");
+    } else if (m[1] !== me.id) throw new HttpError(403, "That isn't yours");
     return { coll: "users" };
   }
   m = DEEP.exec(path);
@@ -41,7 +46,8 @@ export default route(["GET", "PUT"], async (req) => {
   const path = String((req.method === "GET" ? req.query.path : body(req).path) || "");
 
   if (req.method === "GET") {
-    rule(path, me, false);
+    await migrate();
+    await rule(path, me, false);
     const row = (await q("SELECT data FROM docs WHERE path = $1", [path]))[0];
     return { exists: !!row, data: row ? row.data : null };
   }
@@ -50,7 +56,8 @@ export default route(["GET", "PUT"], async (req) => {
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new HttpError(400, "Nothing to save");
   const json = JSON.stringify(data);
   if (json.length > MAX) throw new HttpError(413, "Too big to save");
-  const { coll } = rule(path, me, true);
+  await migrate();
+  const { coll } = await rule(path, me, true);
 
   if (coll === "deepcut") {
     const ids = Array.isArray(data.ids) ? data.ids.map(String).slice(0, 3000) : [];
