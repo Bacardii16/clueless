@@ -519,7 +519,9 @@
   .hrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:14px;background:var(--surface-2);text-align:left;color:var(--ink)}
   .hrow i{font-style:normal;font-size:20px;width:26px;text-align:center;flex:none}
   .hrow span{flex:1;min-width:0;font-weight:800;font-size:15px}
-  .hrow small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hrow small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;overflow-wrap:anywhere;line-height:1.35}
+  .hrow{min-width:0;max-width:100%;box-sizing:border-box}
+  .hrow em{flex:none}
   .hrow em{font-style:normal;font-size:22px;color:var(--muted)}
   .hwarn{color:#E0322B}
   .hbtns{display:grid;gap:0}

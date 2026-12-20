@@ -23,12 +23,21 @@
     const headers = { "content-type": "application/json" };
     const t = ls.get(TK);
     if (t) headers.authorization = "Bearer " + t;
-    const r = await fetch(path, {
-      method: opt.method || "GET", headers, signal: opt.signal,
-      body: opt.body ? JSON.stringify(opt.body) : undefined,
-    });
-    let j = {};
-    try { j = await r.json(); } catch (e) {}
+    // Never wait forever on a bad mobile connection: give up after 15 s.
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), opt.timeout || 15000);
+    if (opt.signal) { if (opt.signal.aborted) ctl.abort(); else opt.signal.addEventListener("abort", () => ctl.abort(), { once: true }); }
+    let r, j = {};
+    try {
+      r = await fetch(path, {
+        method: opt.method || "GET", headers, signal: ctl.signal,
+        body: opt.body ? JSON.stringify(opt.body) : undefined,
+      });
+      try { j = await r.json(); } catch (e) {}
+    } catch (err) {
+      const e = new Error(ctl.signal.aborted && !(opt.signal && opt.signal.aborted) ? "The connection is slow. Try again." : "No internet connection");
+      e.status = 0; e.code = "unavailable"; throw e;
+    } finally { clearTimeout(tm); }
     if (!r.ok) {
       const e = new Error(j.error || "Request failed");
       e.status = r.status;
@@ -50,6 +59,8 @@
     } catch (e) { offline = true; return null; }
   }
   H.ready = session();
+  // Came back online after starting offline: connect again without a reload.
+  window.addEventListener("online", () => { if (!uid) { offline = false; H.ready = session(); } });
   H.api = (path, opt) => call(() => api(path, opt));
   H.online = () => !offline && !!uid;
   // Last Seen (live hide and seek) talks to /api/hunt.

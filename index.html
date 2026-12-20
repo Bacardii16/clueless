@@ -2991,6 +2991,16 @@ html.night .volr{accent-color:var(--sun)}
 .brand .emblem{transform:none!important;width:44px;height:44px}
 .brand .emblem svg.lgo{width:100%;height:100%;display:block;overflow:visible}
 @media (max-width:380px){.topbar .brand .emblem{width:38px;height:38px}}
+
+/* ---------- v101 overflow guard ---------- */
+html,body{max-width:100%;overflow-x:clip}
+.card,.tab>*,.hme{min-width:0}
+
+/* ---------- v101 smoothness ---------- */
+body,html.night body{background-attachment:scroll!important}
+@media (pointer:coarse){.overlay,html.night .overlay,.qkov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.overlay,html.night .overlay{background:rgba(20,18,15,.66)}}
+/* render off-screen game sections lazily (smoother scrolling on phones) */
+.modewrap>div:not(.label):not(.dlabel){content-visibility:auto;contain-intrinsic-size:auto 320px}
 </style>
 
 <div class="deco" aria-hidden="true">
@@ -6152,7 +6162,8 @@ function renderFire(){
 let curTab="play";
 const TABS=[["play","Play",P("M7 4.5v15l12-7.5z")],["map","Map",I.map],["passport","Passport",P("M6 3h12v18H6zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 17.5h6")],["badges","Badges",P("M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 13v4M10 15h4")],["me","Me",P("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6")]];
 function renderTabbar(){
- $("tabbar").innerHTML='<div class="sidelogo" role="link" tabindex="0" aria-label="Clueless home" title="Home">CLUELESS</div>'+(window.__gready?gSideTop():"")+TABS.map(([k,l,ic])=>'<button type="button" data-tab="'+k+'" class="'+(k===curTab?"on":"")+'"'+(k===curTab?' aria-current="page"':'')+'>'+ic+l+(k==="badges"&&store.get("badgeDot",false)?'<span class="dot"></span>':'')+'</button>').join("")+(window.__gready?gSideList():"");
+ const tb=$("tabbar"),h='<div class="sidelogo" role="link" tabindex="0" aria-label="Clueless home" title="Home">CLUELESS</div>'+(window.__gready?gSideTop():"")+TABS.map(([k,l,ic])=>'<button type="button" data-tab="'+k+'" class="'+(k===curTab?"on":"")+'"'+(k===curTab?' aria-current="page"':'')+'>'+ic+l+(k==="badges"&&store.get("badgeDot",false)?'<span class="dot"></span>':'')+'</button>').join("")+(window.__gready?gSideList():"");
+ if(tb.__h!==h){tb.__h=h;tb.innerHTML=h}
 }
 function setTab(k){
  curTab=k;TABS.forEach(([t])=>$("tab-"+t).hidden=t!==k);
@@ -6175,6 +6186,7 @@ function renderDtop(){
  $("dSettings").innerHTML=I.gear;
 }
 function renderHome(){
+ if(!renderHome.__s){renderHome.__s=1;
  $("bosCard").innerHTML='<span class="art">'+artSVG("bos")+'</span><b>Bigger or Smaller</b><small>Easy, endless, 3 lives</small><span class="prog"><i style="width:0"></i></span>';
  $("ppCard").innerHTML='<span class="art">'+artSVG("pp")+'</span><b>Pass & Play</b><small>Battle friends on one phone</small><span class="prog"><i style="width:0"></i></span>';
  $("zbCard0").innerHTML='<span class="art">'+artSVG("zb")+'</span><b>Zombie Tag</b><small>Get bitten, become one. Outlast them</small><span class="prog"><i style="width:0"></i></span>';
@@ -6223,12 +6235,14 @@ function renderHome(){
  $("anaCard").innerHTML='<span class="art">'+artSVG("ana")+'</span><b>Anagram Scramble</b><small>Unjumble the letters fast</small><span class="prog"><i style="width:0"></i></span>';
  $("mpCard").innerHTML='<span class="art">'+artSVG("match")+'</span><b>Match the Pair</b><small>Songs to their movies</small><span class="prog"><i style="width:0"></i></span>';
  $("oooCard").innerHTML='<span class="art">'+artSVG("odd")+'</span><b>Odd One Out</b><small>Spot the one that doesn\'t belong</small><span class="prog"><i style="width:0"></i></span>';
+ }
  renderTabbar();renderFire();renderDtop();
  if(curTab==="play"){
   xpFill("h");
   document.querySelectorAll(".mode[data-mode]").forEach(b=>{
    const m=b.dataset.mode,t=pool(m).length,e=explored(m),on=m===mode;
-   b.innerHTML='<span class="tick">'+I.tick+'</span><span class="art">'+artSVG(m)+'</span><b>'+(m==="mix"?"Mix: "+mixLabel():MODES[m].title)+'</b><small>'+e+'/'+t+' explored'+(m==="mix"&&on?' · tap to edit':'')+'</small><span class="prog"><i style="width:'+(e/t*100)+'%"></i></span>';
+   const hk=m+'|'+(m==="mix"?mixLabel():"")+'|'+e+'|'+t+'|'+(m==="mix"&&on);if(b.__hk!==hk){b.__hk=hk;
+   b.innerHTML='<span class="tick">'+I.tick+'</span><span class="art">'+artSVG(m)+'</span><b>'+(m==="mix"?"Mix: "+mixLabel():MODES[m].title)+'</b><small>'+e+'/'+t+' explored'+(m==="mix"&&on?' · tap to edit':'')+'</small><span class="prog"><i style="width:'+(e/t*100)+'%"></i></span>';}
    b.classList.toggle("on",on);b.setAttribute("aria-checked",on);
   });
   const resume=answer&&!isDaily&&!over&&roundKey===modeKey()&&guesses.length;
@@ -6242,7 +6256,7 @@ function renderHome(){
  if(curTab==="me")renderMe();
  if(window.__gready&&curTab==="games")gRender();
  if(window.__gready&&curTab==="play")pmRender();
- if(typeof renderAcct==="function")renderAcct();
+ if(typeof renderAcct==="function"&&curTab==="me")renderAcct();
 }
 
 /* ---------- Pop Poster: Cluey, Now Showing, leaderboard ---------- */
@@ -6342,7 +6356,7 @@ function setMode(m){
 /* ---------- Night mode ---------- */
 let theme=(()=>{try{let v=localStorage.getItem("iaw_theme");if(v==null&&PFX!=="iaw_"){v=localStorage.getItem(PFX+"theme");if(v!=null)localStorage.setItem("iaw_theme",v)}return v==null?"off":JSON.parse(v)}catch(e){return "off"}})();
 const darkMQ=matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(){document.documentElement.classList.toggle("night",theme==="on"||(theme==="auto"&&darkMQ.matches))}
+function applyTheme(){if(window.__gArtC)__gArtC.clear();document.documentElement.classList.toggle("night",theme==="on"||(theme==="auto"&&darkMQ.matches))}
 function renderThemeSegs(){document.querySelectorAll(".themeseg button").forEach(b=>{const on=b.dataset.theme===theme;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
 try{darkMQ.addEventListener("change",applyTheme)}catch(e){}
 applyTheme();
@@ -7584,7 +7598,8 @@ function gNote(id){if(!GMAP[id])return;const all=store.get("grec",{})||{},m=all[
 function gTitle(id){const c=$(id),b=c&&c.querySelector("b");return b?b.textContent:id}
 function gSub(id){const c=$(id),b=c&&c.querySelector("small");return b?b.textContent:""}
 function gBg(a){try{const cs=getComputedStyle(a),im=cs.backgroundImage;return (im&&im!=="none"?im:cs.backgroundColor).replace(/"/g,"'")}catch(e){return "var(--surface-2)"}}
-function gArt(id){const c=$(id),a=c&&c.querySelector(".art");if(!a)return '<span class="gta"></span>';
+var __gArtC=new Map();function gArt(id){if(__gArtC.has(id))return __gArtC.get(id);const r=gArt0(id);if(r.indexOf("gta\"></span>")<0||r.length>30)__gArtC.set(id,r);return r}
+function gArt0(id){const c=$(id),a=c&&c.querySelector(".art");if(!a)return '<span class="gta"></span>';
  return '<span class="gta" style="--tg:'+gBg(a)+'">'+a.innerHTML.replace(/<span class="tick">.*?<\/span>/,"")+'</span>'}
 function gTile(id,sub){return '<button type="button" class="gtile" data-gl="'+id+'">'+gArt(id)+'<b>'+esc(gTitle(id))+'</b><small>'+esc(sub||gSub(id))+'</small></button>'}
 function gLaunch(id){const c=$(id);if(!c)return;if(id.indexOf("m:")===0)return;c.click()}
@@ -7796,7 +7811,7 @@ if(document.fullscreenEnabled){$("fsPref").hidden=false;$("sideFs").hidden=false
   $("fsPref").hidden=true;$("sideFs").hidden=true;syncSideApp();return}
  let st="unavailable";try{if(deskApi&&deskApi.install)st=await deskApi.install.state()}catch(e){}
  if(st==="available"){$("appPref").hidden=false;$("sideInstall").hidden=false}
- else if(st==="installed"){$("appPref").hidden=false;$("appBtn").hidden=true;$("appSub").textContent="Installed on this computer. Open it from your apps."}
+ else if(st==="installed"){$("appPref").hidden=false;$("appBtn").hidden=true;$("appSub").textContent="Installed. Open it from your home screen or apps."}
  syncSideApp();
 })();
 
