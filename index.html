@@ -5678,7 +5678,7 @@ const BADGES=[
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const PLAYERS_DEF=[["suku","Suku"],["tiger","Tiger"],["sector5","Sector 5"],["simp","Simp"],["2min","2 Min"],["dahisar","Dahisar ki D"],["me","Me"]];
+const PLAYERS_DEF=[["suku","Suku"],["tiger","Tiger"],["sector5","Sector 5"],["simp","Simp"],["2min","2 Min"],["dahisar","Dahisar ki D"],["me","Guest"]];
 const isGlobalKey=k=>k==="who"||k==="theme"||k==="me_name"||k==="gfavs"||k==="grec"||k==="music"||k==="vol"||k==="mtrack"||k==="ch_deck"||k==="hu_deck"||k==="jo_sel"||k==="jo_n"||k==="jo_seen"||k==="jo_best"||k==="wl_sel"||k==="wl_rounds"||k==="wl_best"||k==="bl_sel"||k==="bl_wins"||k==="hg_mode"||k==="hg_cat"||k==="hg_seen"||k==="hg_stats"||k==="hc_mode"||k==="hc_ov"||k==="hc_wk"||k==="hc_sel"||k==="season_crowns"||k==="lb_span"||k==="ls_code"||k==="htp_seen"||k==="gplays"||k==="mx_sel"||k==="tx_sel"||k==="fb_sel"||k==="wc_sel"||k==="rx_sel"||k==="dx_sel"||k==="c4_sel"||k==="mf_sel"||k==="tm_sel"||k==="tm_my"||k==="tt_sel"||k==="bm_sel"||k==="bm_deck"||k==="bm_twist"||k==="td_sel"||k==="td_spicy"||k==="td_deck_t"||k==="td_deck_d"||k==="pc_deck"||k==="pc_sel"||k==="pc_cats"||k==="np_sel"||k==="np_how"||k==="np_cats"||k==="tb_deck"||k==="tb_sel"||k==="rm_sel"||k==="im_deck"||k==="im_sel"||k==="im_cats"||k==="hu_sel"||k==="hu_cats"||k==="hu_dare"||k==="nh_deck"||k==="nh_sel"||k==="nh_spicy"||k==="nh_f"||k==="ch_sel"||k==="ch_dd"||k==="ml_deck"||k==="ml_sel"||k==="ml_spicy"||k==="wk_deck"||k==="wk_sel"||k==="tot_deck"||k==="tot_love"||k==="tot_sel"||k==="dcp"||k==="s7"||k==="s7dares"||k==="s7conf"||k==="s7dareon"||k==="players"||k==="pcustom"||k==="bpwins"||k.startsWith("pp_")||k.startsWith("ai_")||k.startsWith("aiq_");
 const pfxOf=id=>id==="me"?"iaw_":"iaw_p_"+id+"_";
 var PFX="iaw_";
@@ -6366,7 +6366,7 @@ let who=store.get("who",null);
 let acct=store.get("acct",{on:false,nick:""});
 function playersAll(){const extra=(store.get("players",[])||[]).filter(x=>x&&x.id&&x.name),cu=store.get("pcustom",{})||{},meN=store.get("me_name","");
  return PLAYERS_DEF.map(([id,name])=>({id,name})).concat(extra).map(p=>{const n=p.id==="me"?meN:(cu[p.id]&&cu[p.id].n);return n?{id:p.id,name:n}:p})}
-function playerName(id){const p=playersAll().find(x=>x.id===id);return p?p.name:"Me"}
+function playerName(id){const p=playersAll().find(x=>x.id===id);return p?p.name:"Guest"}
 if(who){acct={on:true,nick:playerName(who)}}
 function nickNow(){if(who&&who!=="me"){const n=playerName(who);if(n&&n!==acct.nick){acct.nick=n;store.set("acct",acct)}}return acct.nick}
 let dbH=null,uid=null,syncSt=acct.on?"pending":"off",lastPushed="",pushing=false,pushT=null,remoteSeen=null;
@@ -6602,7 +6602,7 @@ function pRename(id,raw){const n=cleanNick(raw);if(!n){toast("Type a name first"
  const old=playerName(id);if(n===old)return true;
  if(playersAll().some(p=>p.id!==id&&p.name.toLowerCase()===n.toLowerCase())){toast("Someone's already called "+n);sfx.err();return false}
  const def=(PLAYERS_DEF.find(x=>x[0]===id)||[])[1],extra=store.get("players",[])||[],ex=extra.find(x=>x&&x.id===id);
- if(id==="me")store.set("me_name",n==="Me"?"":n);
+ if(id==="me")store.set("me_name",(n==="Me"||n==="Guest")?"":n);
  else if(ex&&!def){ex.name=n;store.set("players",extra)}
  else{const all=store.get("pcustom",{})||{},cur=Object.assign({},all[id]||{},{t:Date.now()});if(n===def)delete cur.n;else cur.n=n;all[id]=cur;store.set("pcustom",all)}
  if(who===id||(id==="me"&&(!who||who==="me"))){acct.nick=n;store.set("acct",acct);_sync()}
@@ -10256,7 +10256,7 @@ const lsT=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/
 const lsAgo=t=>{const s=Math.max(0,Math.round((lsNow()-new Date(t).getTime())/1000));return s<60?s+"s ago":Math.floor(s/60)+"m ago"};
 function lsDist(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 function lsAv(av){av=av||{};const g=String(av.g||"").replace(/[^#0-9a-zA-Z(),.% -]/g,"");if(avOk(av.f))return '<span class="pav face" style="--pg:'+g+'" aria-hidden="true">'+avSVG(av.f)+'</span>';return '<span class="pav'+(av.em?" em":"")+'" style="--pg:'+g+'" aria-hidden="true">'+esc(av.t||"?")+'</span>'}
-function lsMe(){const id=who||"me",p=playersAll().find(x=>x.id===id),name=p?p.name:"Me",c=pCustom(id);return {name,av:{t:pFace(id,name),em:!!(c&&c.e),g:pColor(id),f:c&&avOk(c.f)?c.f:""}}}
+function lsMe(){const id=who||"me",p=playersAll().find(x=>x.id===id),name=p?p.name:"Guest",c=pCustom(id);return {name,av:{t:pFace(id,name),em:!!(c&&c.e),g:pColor(id),f:c&&avOk(c.f)?c.f:""}}}
 function lsShow(sec){["lsWeb","lsPick","lsLobby","lsGame","lsEnd"].forEach(id=>$(id).hidden=id!==sec);if($("lsDock"))$("lsDock").hidden=!(sec==="lsLobby"||sec==="lsGame"||sec==="lsEnd")}
 const lsVarOf=st=>(st&&st.hunt&&st.hunt.settings&&st.hunt.settings.variant)||"classic";
 const lsAlone=st=>st.hunt.status==="ended"||(st.hunt.status==="lobby"&&(st.players||[]).length<=1);

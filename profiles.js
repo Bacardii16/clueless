@@ -567,7 +567,7 @@
       const out = [], seen = new Set(), add = (id, name) => { if (id && !seen.has(id)) { seen.add(id); out.push({ id, name: name || "Player" }); } };
       H.profs.forEach((p) => add(p.id, p.name));
       if (!H.personalOnly && H.circle) H.circle.people.filter((p) => p.visible).forEach((p) => add(p.id, p.name));
-      add("me", meN || "Me");
+      add("me", (meN && meN !== "Me") ? meN : "Guest");
       return out;
     };
 
@@ -599,7 +599,7 @@
         `<button type="button" class="ptile hx" id="hNew" style="--d:${n * 0.04}s"><span class="pav hplus" style="--pg:#2BD67B" aria-hidden="true">+</span><b>New profile</b><small>First time here</small></button>`);
       const sub = document.querySelector("#landing .lsub"); if (sub) sub.textContent = H.profs.length ? "Your profiles on this phone. Tap yours to play." : "New here? Make a profile. Played before? Find yours with your PIN.";
       const note = document.getElementById("lNote"); if (note) note.textContent = "🔒 Profiles are private: only your friends and groups can see them.";
-      const me = grid && grid.querySelector('.ptile[data-id="me"] small'); if (me) me.textContent = "Guest · this phone only";
+      const me = grid && grid.querySelector('.ptile[data-id="me"] small'); if (me) me.textContent = "This phone only";
       const lp = g("lPick"), play = document.getElementById("lPlay"), edit = document.getElementById("lEdit");
       if (lp && !window.playersAll().some((x) => x.id === lp)) {
         window.lPickSet(null);
