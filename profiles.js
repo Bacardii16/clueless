@@ -153,7 +153,7 @@
     el.hidden = false; el.innerHTML = panelHTML();
     const lAved = document.getElementById("lAved"), lEdit = document.getElementById("lEdit");
     if (lAved) lAved.hidden = true; if (lEdit) lEdit.hidden = true;
-    const f = el.querySelector("input"); if (f) setTimeout(() => { try { f.focus(); } catch (e) {} }, 60);
+    const f = el.querySelector("input"); if (f) setTimeout(() => { try { if (!howIsOpen()) f.focus(); } catch (e) {} }, 60);
     if (m === "find" && findQ) search();
     el.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
@@ -223,7 +223,8 @@
     const row = document.createElement("div"); row.className = "hlrow"; row.id = "hLRow";
     grid.insertAdjacentElement("afterend", row);
     if (edit0) row.appendChild(edit0);
-    row.insertAdjacentHTML("beforeend", '<button type="button" class="ledit hfindb" id="hFind">🔑 Find my profile</button>');
+    row.insertAdjacentHTML("beforeend", '<button type="button" class="ledit hfindb" id="hFind">🔑 Find my profile</button><button type="button" class="ledit hfindb" id="hHowB">❓ How login works</button>');
+    row.querySelector("#hHowB").addEventListener("click", (e) => { e.preventDefault(); S("tap"); howOpen(); });
     row.querySelector("#hFind").addEventListener("click", (e) => { e.preventDefault(); S("tap"); findQ = ""; hp(mode === "find" ? null : "find"); });
     row.insertAdjacentElement("afterend", panel);
     // My tiles: handle before the game's own grid click.
@@ -281,7 +282,7 @@
     const p = cur();
     if (!p) {
       card.innerHTML = `<div class="label">Profile & privacy</div><p class="hnote">You're playing as a <b>guest</b> on this phone. Make a profile to save your progress online, join groups and add friends.</p>
-        <div class="hbtns"><button type="button" class="btn" data-hm="new">CREATE PROFILE</button><button type="button" class="ghost" data-hm="find">🔑 I already have one</button></div>`;
+        <div class="hbtns"><button type="button" class="btn" data-hm="new">CREATE PROFILE</button><button type="button" class="ghost" data-hm="find">🔑 I already have one</button><button type="button" class="ghost" data-hm="how">❓ How login works</button></div>`;
       return;
     }
     const C = H.circle || { groups: [], people: [] };
@@ -294,6 +295,7 @@
       ${row("email", "✉️", "Recovery email", p.email ? E(p.email) : "<b class='hwarn'>Not set. Add one so you can reset a forgotten PIN</b>")}
       ${row("groups", "👥", "Groups", C.groups.length ? C.groups.length + " group" + (C.groups.length > 1 ? "s" : "") + " · " + C.groups.map((x) => E(x.name)).join(", ") : "Create one or join with a code")}
       ${row("friends", "🤝", "Friends", fr + " friend" + (fr === 1 ? "" : "s") + (rin ? ` · <b class="hwarn">${rin} request${rin > 1 ? "s" : ""}</b>` : ""))}
+      ${row("how", "❓", "How login works", "PINs, groups and getting back in")}
       ${row("signout", "📱", "Sign out on this phone", "Your profile stays safe online")}
       ${row("delete", "🗑️", "Delete profile", "Removes everything, forever")}`;
   }
@@ -314,6 +316,7 @@
     meRender();
   }
   function openSec(k) {
+    if (k === "how") return howOpen();
     const p = cur();
     if (k === "new" || k === "find") { if (typeof window.openLanding === "function") window.openLanding(); setTimeout(() => hp(k), 50); return; }
     if (!p) return;
@@ -484,7 +487,141 @@
     } catch (e) { T(e.message || "This profile is private"); }
   }
 
+  // ===================== "How login works": five short animated cards =====================
+  // Opens by itself once per phone, the first time someone sees the login screen. Reopen it there or on the Me page.
+  const pavH = (l, c) => `<span class="hwav" style="--c:${c}">${l}</span>`;
+  const HOWTO = [
+    ["#FF5FA2", "Names have PINs now", "Anyone could tap your name before. Now your profile has a <b>secret PIN</b>, so nobody else can play as you.",
+      `<div class="hw1"><div class="hwtile">${pavH("R", "#7B61FF")}<b>Riya</b><i class="hwlock">🔒</i></div><i class="hwtap">👆</i><div class="hwpin"><u>🐯</u><u>7</u><u>x</u></div><i class="hwok">✅</i></div>`],
+    ["#4D7CFE", "Played before?", "Your old points are still there. Tap <b>🔑 Find my profile</b>, type your name and enter your PIN. <b>No PIN yet?</b> Set one and it's yours.",
+      `<div class="hw2"><div class="hwbtn">🔑 Find my profile</div><div class="hwbox"><span>Riya</span></div><div class="hwrow">${pavH("R", "#7B61FF")}<b>Riya</b><small>No PIN yet</small></div><i class="hwtap">👆</i></div>`],
+    ["#2BD67B", "New here?", "Tap <b>New profile</b>, pick a name and make a PIN: <b>1 to 4 of anything</b>. Numbers, letters, even emoji.",
+      `<div class="hw3"><div class="hwtile hwnew">${pavH("+", "#2BD67B")}<b>New profile</b></div><i class="hwtap">👆</i><div class="hwpin"><u>4</u><u>k</u><u>🔥</u><u>😎</u></div><i class="hwok">🎉</i></div>`],
+    ["#FF9F43", "Forgot your PIN?", "Tap <b>Forgot PIN?</b> and we email you a 6-digit code. It needs your email first, so add it in <b>Me → Recovery email</b>.",
+      `<div class="hw4"><i class="hwmail">✉️</i><div class="hwcode">${[..."482915"].map((d, i) => `<u style="--i:${i}">${d}</u>`).join("")}</div><i class="hwok">🔓</i></div>`],
+    ["#9B7BFF", "Where did everyone go?", "Profiles are private now. You only see <b>friends and your groups</b>. Got a group code? Join in <b>Me → Groups</b>.",
+      `<div class="hw5"><div class="hwppl">${[["A", "#FF7A59"], ["S", "#2BB3FF"], ["K", "#2BD67B"]].map(([l, c], i) => `<div style="--i:${i}">${pavH(l, c)}<i>🔒</i></div>`).join("")}</div><div class="hwgc"><small>GROUP CODE</small><b>KHAN-42</b></div></div>`],
+  ];
+  let hwI = 0, hwBack = null, started = false;
+  function howOpen() {
+    let ov = document.getElementById("hHow");
+    if (!ov) {
+      ov = document.createElement("div"); ov.className = "overlay"; ov.id = "hHow"; ov.hidden = true;
+      ov.innerHTML = '<div class="modal hhow" role="dialog" aria-modal="true" aria-labelledby="hwT" tabindex="-1"><div class="hwstage" id="hwStage" aria-hidden="true"></div><div class="hwtxt" aria-live="polite"><h2 id="hwT"></h2><p id="hwP"></p></div><div class="hwdots" id="hwDots"></div><button type="button" class="btn" id="hwNext"></button><button type="button" class="ghost" id="hwPrev"></button></div>';
+      document.body.appendChild(ov);
+      try { if (typeof window.navWatch === "function") window.navWatch(ov); } catch (e) {}
+      document.getElementById("hwDots").innerHTML = HOWTO.map((c, i) => `<button type="button" data-i="${i}" aria-label="Card ${i + 1} of ${HOWTO.length}"></button>`).join("");
+      const go = (i) => { if (i >= HOWTO.length) return howClose(); if (i < 0) return; hwI = i; S("tap"); howDraw(); };
+      document.getElementById("hwNext").addEventListener("click", () => go(hwI + 1));
+      document.getElementById("hwPrev").addEventListener("click", () => (hwI ? go(hwI - 1) : howClose()));
+      document.getElementById("hwDots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
+      let x0 = null, y0 = 0;
+      ov.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      ov.addEventListener("touchend", (e) => {
+        if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if (dx < 0) { if (hwI < HOWTO.length - 1) go(hwI + 1); } else go(hwI - 1);
+      }, { passive: true });
+      // Keep Enter and Escape away from the login screen underneath.
+      ov.addEventListener("keydown", (e) => {
+        e.stopPropagation();
+        if (e.key === "Escape") howClose(); else if (e.key === "ArrowRight" && hwI < HOWTO.length - 1) go(hwI + 1); else if (e.key === "ArrowLeft") go(hwI - 1);
+      });
+      // Closed by the button, Escape or the phone's Back button: either way, don't open by itself again.
+      new MutationObserver(() => { if (ov.hidden) { ls.set("clueless_howto", "1"); document.getElementById("hwStage").innerHTML = ""; if (hwBack && hwBack.focus && document.contains(hwBack)) try { hwBack.focus({ preventScroll: true }); } catch (e) {} hwBack = null; } }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    const a = document.activeElement; hwBack = a && a.tagName === "BUTTON" ? a : null; if (a && a.blur) a.blur();
+    hwI = 0; ov.hidden = false; howDraw();
+  }
+  function howDraw() {
+    const [c, t, p, art] = HOWTO[hwI], last = hwI === HOWTO.length - 1, st = document.getElementById("hwStage");
+    st.style.setProperty("--hwc", c); st.innerHTML = art; // fresh markup restarts the animation
+    document.getElementById("hwT").textContent = t; document.getElementById("hwP").innerHTML = p;
+    document.getElementById("hwNext").textContent = last ? "GOT IT ✓" : "NEXT ▶";
+    document.getElementById("hwPrev").textContent = hwI ? "Back" : "Skip";
+    document.querySelectorAll("#hwDots button").forEach((b, i) => { b.classList.toggle("on", i === hwI); b.setAttribute("aria-current", i === hwI ? "step" : "false"); });
+    try { document.querySelector("#hHow .hhow").focus({ preventScroll: true }); } catch (e) {}
+  }
+  const howClose = () => { const ov = document.getElementById("hHow"); if (ov && !ov.hidden) { S("tap"); ov.hidden = true; } };
+  const howIsOpen = () => { const ov = document.getElementById("hHow"); return !!ov && !ov.hidden; };
+  function howAuto() {
+    const land = document.getElementById("landing"), sh = document.getElementById("hSheet");
+    if (ls.get("clueless_howto") || howIsOpen() || !land || land.hidden || (sh && !sh.hidden) || (H.pendingJoin && cur())) return;
+    howOpen();
+  }
+  H.howOpen = howOpen;
+
   const CSS = `
+  #hHow{z-index:95}
+  .modal.hhow{outline:none;width:min(400px,100%);padding:0 0 16px;overflow:hidden;text-align:center;display:block}
+  .hhow .hwstage{position:relative;height:210px;background:var(--hwc);border-bottom:3px solid var(--ol,#1b1b1b);overflow:hidden;color:#1b1b1b}
+  .hhow .hwstage::before{content:"";position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.17) 0 9deg,transparent 9deg 18deg)}
+  .hwstage>div{position:absolute;inset:0}
+  .hwstage i{font-style:normal;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .hwtxt{padding:16px 20px 0;min-height:152px;box-sizing:border-box}
+  .hhow .hwtxt h2{margin:0 0 8px;font:400 29px/1.05 var(--f-display);text-transform:uppercase}
+  .hwtxt p{margin:0;font-size:16px;font-weight:600;line-height:1.45;color:var(--ink)}
+  .hwtxt p b{font-weight:800}
+  .hwdots{display:flex;justify-content:center;gap:2px;margin:8px 0 6px}
+  .hwdots button{width:28px;height:28px;padding:0;background:none;border:0;display:grid;place-items:center}
+  .hwdots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--surface-2);border:2px solid var(--ol,#1b1b1b);box-sizing:border-box;transition:width .2s}
+  .hwdots button.on::before{width:24px;border-radius:6px;background:var(--sun,#FFC53D)}
+  .hhow>.btn{width:calc(100% - 40px);margin:0 20px}
+  .hhow>.ghost{width:calc(100% - 40px);margin:8px 20px 0}
+  .hwav{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;border:3px solid #1b1b1b;font:400 22px/1 var(--f-display);box-sizing:border-box}
+  .hwtile{position:absolute;left:50%;top:22px;width:104px;margin-left:-52px;height:98px;box-sizing:border-box;background:#fff;border:3px solid #1b1b1b;border-radius:18px;box-shadow:4px 4px 0 #1b1b1b;display:grid;justify-items:center;align-content:center;gap:5px}
+  .hwtile b{font:400 17px/1 var(--f-display)}
+  .hwtile.hwnew{border-style:dashed}.hwnew .hwav{font-size:38px;line-height:.8;padding-bottom:5px}.hwtile.hwnew b{font-size:15px}
+  .hwlock{position:absolute;right:-16px;top:-14px;font-size:34px}
+  .hwtap{position:absolute;font-size:38px;left:50%;top:50%;z-index:3;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.25))}
+  .hwok{position:absolute;right:26px;bottom:18px;font-size:44px}
+  .hwpin{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:7px}
+  .hwpin u,.hwcode u{text-decoration:none;display:grid;place-items:center;width:40px;height:44px;box-sizing:border-box;background:#fff;border:3px solid #1b1b1b;border-radius:11px;box-shadow:2px 2px 0 #1b1b1b;font:400 21px/1 var(--f-display),"Apple Color Emoji","Noto Color Emoji",sans-serif}
+  .hwbtn{position:absolute;left:50%;top:20px;width:210px;margin-left:-105px;box-sizing:border-box;background:#FFC53D;border:3px solid #1b1b1b;border-radius:13px;box-shadow:3px 3px 0 #1b1b1b;font-weight:800;font-size:15px;padding:9px 4px}
+  .hwbox{position:absolute;left:50%;top:78px;width:230px;margin-left:-115px;height:44px;box-sizing:border-box;background:#fff;border:3px solid #1b1b1b;border-radius:12px;text-align:left;padding:8px 12px;font:800 17px/22px var(--f-body,inherit)}
+  .hwbox span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;border-right:2.5px solid #1b1b1b;width:2.5em}
+  .hwrow{position:absolute;left:50%;top:132px;width:230px;margin-left:-115px;height:56px;box-sizing:border-box;background:#fff;border:3px solid #1b1b1b;border-radius:14px;box-shadow:3px 3px 0 #1b1b1b;display:flex;align-items:center;gap:9px;padding:0 10px;text-align:left}
+  .hwrow .hwav{width:34px;height:34px;font-size:16px;flex:none}.hwrow b{flex:1;font:400 18px/1 var(--f-display)}.hwrow small{font-weight:800;font-size:12px;color:#555}
+  .hwmail{position:absolute;left:50%;top:14px;margin-left:-44px;font-size:78px;line-height:1.15}
+  .hwcode{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:5px}.hwcode u{width:36px}
+  .hw4 .hwok{right:22px;top:22px;bottom:auto}
+  .hwppl{position:absolute;left:0;right:0;top:26px;display:flex;justify-content:center;gap:16px}
+  .hwppl>div{position:relative}.hwppl .hwav{width:64px;height:64px;font-size:30px}.hwppl i{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+  .hwgc{position:absolute;left:50%;bottom:20px;width:170px;margin-left:-85px;box-sizing:border-box;background:#FFC53D;border:3px solid #1b1b1b;border-radius:14px;box-shadow:3px 3px 0 #1b1b1b;padding:7px 6px 8px}
+  .hwgc small{display:block;font-weight:800;font-size:10.5px;letter-spacing:.08em}.hwgc b{font:400 25px/1.05 var(--f-display);letter-spacing:.05em}
+  /* The resting state above is the finished picture, so it still makes sense with animations off. */
+  .hw1 .hwtap,.hw3 .hwtap,.hw2 .hwtap,.hwppl i{opacity:0}
+  @media (prefers-reduced-motion:no-preference){
+  .hwstage *{animation-duration:5s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-fill-mode:backwards}
+  .hw1 .hwtap{animation-name:hw1t}.hw1 .hwtile{animation-name:hw1s}.hw1 .hwlock{animation-name:hw1l}
+  .hw1 .hwpin u:nth-child(1){animation-name:hwp1}.hw1 .hwpin u:nth-child(2){animation-name:hwp2}.hw1 .hwpin u:nth-child(3){animation-name:hwp3}.hw1 .hwok,.hw3 .hwok{animation-name:hwok}
+  .hw3 .hwtap{animation-name:hw3t}.hw3 .hwtile{animation-name:hw3s}
+  .hw3 .hwpin u:nth-child(1){animation-name:hwp0}.hw3 .hwpin u:nth-child(2){animation-name:hwp1}.hw3 .hwpin u:nth-child(3){animation-name:hwp2}.hw3 .hwpin u:nth-child(4){animation-name:hwp3}
+  .hw2 .hwbtn{animation-name:hw2b}.hw2 .hwbox{animation-name:hw2x}.hw2 .hwbox span{animation-name:hw2y;animation-timing-function:steps(4)}.hw2 .hwrow{animation-name:hw2r}.hw2 .hwtap{animation-name:hw2t}
+  .hw4 .hwmail{animation-name:hw4m}.hw4 .hwcode u{animation-name:hw4c;animation-delay:calc(var(--i)*.13s)}.hw4 .hwok{animation-name:hwok}
+  .hwppl .hwav{animation-name:hw5p;animation-delay:calc(var(--i)*.12s)}.hwppl i{animation-name:hw5l;animation-delay:calc(var(--i)*.12s)}.hwgc{animation-name:hw5g}
+  }
+  @keyframes hw1t{0%{opacity:0;transform:translate(60px,60px)}10%,20%{opacity:1;transform:translate(6px,-14px)}15%{opacity:1;transform:translate(6px,-14px) scale(.8)}32%,100%{opacity:0;transform:translate(70px,50px)}}
+  @keyframes hw1s{0%,16%{transform:none}18%,24%{transform:translateX(-7px) rotate(-3deg)}21%,27%{transform:translateX(7px) rotate(3deg)}30%,100%{transform:none}}
+  @keyframes hw1l{0%,14%{opacity:0;transform:scale(2.4)}20%,100%{opacity:1;transform:none}}
+  @keyframes hwp0{0%,28%{opacity:0;transform:scale(.3)}33%,100%{opacity:1;transform:none}}
+  @keyframes hwp1{0%,38%{opacity:0;transform:scale(.3)}43%,100%{opacity:1;transform:none}}
+  @keyframes hwp2{0%,47%{opacity:0;transform:scale(.3)}52%,100%{opacity:1;transform:none}}
+  @keyframes hwp3{0%,56%{opacity:0;transform:scale(.3)}61%,100%{opacity:1;transform:none}}
+  @keyframes hwok{0%,66%{opacity:0;transform:scale(.2) rotate(-40deg)}73%{opacity:1;transform:scale(1.25)}78%,100%{opacity:1;transform:none}}
+  @keyframes hw3t{0%{opacity:0;transform:translate(60px,60px)}10%,20%{opacity:1;transform:translate(4px,-20px)}15%{opacity:1;transform:translate(4px,-20px) scale(.8)}30%,100%{opacity:0;transform:translate(60px,50px)}}
+  @keyframes hw3s{0%,12%,20%,100%{transform:none}16%{transform:scale(.92)}}
+  @keyframes hw2b{0%,8%,16%,100%{transform:none}12%{transform:scale(.93)}}
+  @keyframes hw2x{0%,14%{opacity:0;transform:translateY(-12px)}20%,100%{opacity:1;transform:none}}
+  @keyframes hw2y{0%,24%{width:0}44%,100%{width:2.5em}}
+  @keyframes hw2r{0%,47%{opacity:0;transform:translateY(16px)}53%,68%{opacity:1;transform:none}71%{opacity:1;transform:scale(.94)}75%,100%{opacity:1;transform:none;background:#C9F7DC}}
+  @keyframes hw2t{0%{opacity:0;transform:translate(70px,20px)}7%,15%{opacity:1;transform:translate(40px,-62px)}22%,56%{opacity:0;transform:translate(80px,0)}64%,72%{opacity:1;transform:translate(30px,48px)}80%,100%{opacity:0;transform:translate(80px,60px)}}
+  @keyframes hw4m{0%{opacity:0;transform:translate(-190px,30px) rotate(-22deg)}16%{opacity:1;transform:none}20%{transform:rotate(9deg)}24%{transform:rotate(-7deg)}28%,100%{opacity:1;transform:none}}
+  @keyframes hw4c{0%,30%{opacity:0;transform:translateY(-46px) scale(.3)}37%{opacity:1;transform:translateY(5px)}41%,100%{opacity:1;transform:none}}
+  @keyframes hw5p{0%,8%{filter:none;transform:none}18%,54%{filter:grayscale(1) brightness(.75);transform:scale(.86)}62%{filter:none;transform:scale(1.14)}68%,100%{filter:none;transform:none}}
+  @keyframes hw5l{0%,10%{opacity:0;transform:scale(2)}18%,52%{opacity:1;transform:none}58%,100%{opacity:0;transform:scale(1.6)}}
+  @keyframes hw5g{0%,34%{opacity:0;transform:translateY(60px)}42%,48%{opacity:1;transform:none}52%{transform:scale(1.1)}56%,100%{opacity:1;transform:none}}
+  @media (max-height:640px){.hhow .hwstage{height:196px}.hwtxt{min-height:140px;padding-top:12px}.hhow .hwtxt h2{font-size:26px}.hwtxt p{font-size:15px}}
   .hpanel{display:grid;gap:10px}
   .hpanel h3{margin:0}
   .hin{width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:2.5px solid var(--line);background:var(--surface);padding:0 14px;font:700 17px var(--f-body,inherit);color:var(--ink)}
@@ -610,6 +747,9 @@
       if (mode && edit) edit.hidden = true;
       return out;
     };
+    // Already signed in when the cards arrived? Show them the first time this screen is opened to switch player.
+    const origOL = window.openLanding;
+    if (typeof origOL === "function") window.openLanding = function () { const o = origOL.apply(this, arguments); setTimeout(() => { if (started && !mode) howAuto(); }, 350); return o; };
     window.lPickSet = (id) => { try { window.eval("lPick=" + JSON.stringify(id)); } catch (e) {} };
 
     // Switching player: load that profile's friends and groups.
@@ -656,6 +796,7 @@
         T("Clueless now has PINs. Unlock your profile to keep playing");
       } else if (H.holds(w)) await loadCircle(w);
       refresh();
+      started = true; howAuto();
       if (H.pendingJoin) setTimeout(joinPrompt, 800);
     })();
   }

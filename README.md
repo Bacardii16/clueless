@@ -48,6 +48,7 @@ Your key stays on the server. Players never see it.
 
 Optional settings (same place):
 - `AI_DAILY_LIMIT`: AI requests each phone can make per day. Default `60`.
+- `AI_20Q_LIMIT`: 20 Questions answers each phone can get per day (short and cheap). Default `200`, about 10 games.
 - `AI_MODEL_QUICK` / `AI_MODEL_DEFAULT`: change the AI models. Defaults `claude-haiku-5-5` and `claude-sonnet-5-5`.
 
 ### 5. Share it
@@ -64,6 +65,11 @@ Each player has their own **profile** with a short **PIN** (1 to 4 of anything: 
 - **Leaderboard:** **Personal** shows the profiles on this phone. **Shared** shows a group's (or your friends') scores.
 - **Players from before PINs:** they were moved into profiles with no PIN yet, all in a group called "Clueless OG". The first time someone opens their old profile they set its PIN. Tell your friends to do this soon, so nobody else claims their name.
 - **Wrong PINs:** 5 wrong tries locks that profile on that phone for 15 minutes; 20 wrong tries from anywhere locks it for an hour. "Forgot PIN" still works.
+- **Statue:** red light, green light. The phone's motion sensor counts steps on green and catches movement on red. A player calls the light, or it runs by itself.
+- **Marco Polo:** one seeker hunts by beeps (GPS). Shouting MARCO makes every hidden phone answer POLO.
+- **How login works:** five animated cards in `profiles.js` (`HOWTO`). They open once per phone on the login screen, and again from there or from the Me page.
+- **Filmy Chain:** connect two movies through shared actors. The movie and cast list (412 Hindi movies from 2005 on, from Wikipedia) is built into the page. Two-phone races use `api/race.js` and the table `races`; both phones need the same version of the site.
+- **Air Hockey on two phones:** `api/duel.js` only introduces the phones (table `duels`, codes last 15 minutes). The game then runs directly between them. Some mobile networks block that, so the same Wi-Fi or a hotspot is safest.
 - **Pichkari Wars (camera game):** everyone takes one photo of themselves in the lobby (face and shirt). In the game you aim your camera at friends and tap 💦. The phone works out who's in the crosshair from shirt colour, body and face; if two people look alike it asks who you hit. Photos never leave the phone, only a small "fingerprint" and a tiny thumbnail. The first time, it downloads the camera brain (about 20 MB) from jsDelivr and Google, then it's cached.
 - **Deep Cut:** answers from every phone count towards how rare an answer is.
 - **7 Up 7 Down:** dares and confessions anyone adds are shared with everyone, tagged "FROM A FRIEND".
